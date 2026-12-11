@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>57-Node Procedural Justice Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+:root {
+  --bg: #F5F2EB;
+  --paper: #FAF8F3;
+  --ink: #141414;
+  --muted: #6E6A61;
+  --rule: #E2DDD2;
+  --rule-strong: #141414;
+  --vermilion: #C84B31;
+  --vermilion-soft: #FBEAE6;
+  --slate: #1F4E5F;
+  --slate-soft: #E7EFF2;
+  --pine: #2B6E52;
+  --pine-soft: #E6F2EC;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --measure: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 2.75rem);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.section-block {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 3rem var(--gutter);
+}
+
+.section-heading {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.75rem;
+}
+
+.section-subcopy {
+  font-size: 0.96rem;
+  color: var(--muted);
+  line-height: 1.58;
+  max-width: 56ch;
+  margin: 0 0 1.25rem;
+}
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+  margin-bottom: 1.25rem;
+}
+
+.field-grp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.field-grp label {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+input[type="text"], select {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  padding: 0.55rem 0.75rem;
+  height: 38px;
+}
+
+.tab-btn {
+  height: 38px;
+  padding: 0 0.9rem;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  cursor: pointer;
+}
+.tab-btn:hover { background: #EBE6DC; }
+.tab-btn.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.split-2col {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .split-2col { grid-template-columns: 1fr; }
+}
+
+.canvas-frame {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+}
+
+.canvas-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.85rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+
+#network-svg {
+  width: 100%;
+  height: 490px;
+  display: block;
+  cursor: grab;
+  background: var(--paper);
+}
+#network-svg:active { cursor: grabbing; }
+
+.canvas-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.6rem 0.85rem;
+  border-top: 1px solid var(--rule);
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+}
+
+.inspector-box {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.badge-mono {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.5rem;
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+  border: 1px solid rgba(200, 75, 49, 0.3);
+}
+.badge-slate {
+  background: var(--slate-soft);
+  color: var(--slate);
+  border-color: rgba(31, 78, 95, 0.3);
+}
+.badge-pine {
+  background: var(--pine-soft);
+  color: var(--pine);
+  border-color: rgba(43, 110, 82, 0.3);
+}
+
+.edge-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 205px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.edge-item-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.42rem 0.6rem;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.edge-item-btn:hover {
+  border-color: var(--ink);
+  background: #EBE6DC;
+}
+</style>
+</head>
+<body>
+
+<section class="section-block" id="network-topology">
+  <h3 class="section-heading">57-node procedural justice network.</h3>
+  <p class="section-subcopy">
+    Interactive Clarion Sentinel relational graph mapping 7 core cases, 18 agencies, 19 failure modes, 10 statutory reforms, and 3 anchors across the Seattle Police Department betweenness bridge.
+  </p>
+
+  <div class="controls-bar">
+    <div class="field-grp">
+      <label for="net-search">Search Node or Agency</label>
+      <input type="text" id="net-search" placeholder="e.g. SPD, Harborview, 658959…" oninput="updateNetworkFilters()">
+    </div>
+    <div class="field-grp">
+      <label for="net-pathway">Diagnostic Pathway</label>
+      <select id="net-pathway" onchange="updateNetworkFilters()">
+        <option value="all">Full 80-Edge Topology</option>
+        <option value="spd">SPD Chokepoint (6 of 7 Cases)</option>
+        <option value="competency">RCW 10.77 / 71.05 Competency Loop</option>
+        <option value="economic">Economic Incentivization Root Cause</option>
+        <option value="reforms">Failure Modes → Statutory Reforms</option>
+      </select>
+    </div>
+    <div style="display:flex; gap:0.35rem;">
+      <button type="button" class="tab-btn active" id="btn-net-cluster" onclick="setNetworkLayout('clustered')">Clustered</button>
+      <button type="button" class="tab-btn" id="btn-net-force" onclick="setNetworkLayout('force')">Force-Directed</button>
+      <button type="button" class="tab-btn" onclick="resetNetworkView()">Reset</button>
+    </div>
+  </div>
+
+  <div class="split-2col">
+    <div class="canvas-frame">
+      <div class="canvas-status">
+        <span>Click any node to isolate its 1-hop neighborhood. Drag or scroll to pan/zoom.</span>
+        <span style="font-weight:600; color:var(--ink);" id="net-count-pill">57 Nodes / 80 Edges</span>
+      </div>
+      <svg id="network-svg" role="img" aria-label="Interactive 57-node relational network"></svg>
+      <div class="canvas-legend">
+        <span><strong style="color:#1F4E5F;">●</strong> Cases (7)</span>
+        <span><strong style="color:#D99000;">■</strong> Agencies (18)</span>
+        <span><strong style="color:#C84B31;">▲</strong> Failure Modes (19)</span>
+        <span><strong style="color:#2B6E52;">⬢</strong> Reforms (10)</span>
+        <span><strong style="color:#141414;">◆</strong> Anchors (3)</span>
+      </div>
+    </div>
+
+    <aside class="inspector-box" aria-live="polite">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="badge-mono badge-slate" id="net-insp-type">Agency</span>
+        <span style="font-family:var(--mono); font-size:0.7rem; color:var(--muted);" id="net-insp-id">NODE A1</span>
+      </div>
+      <h3 style="font-family:var(--serif); font-size:1.3rem; font-weight:500; margin:0;" id="net-insp-title">Seattle Police Dept (SPD)</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin:0; line-height:1.52;" id="net-insp-role"></p>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.45rem;">
+        <div style="background:var(--bg); border:1px solid var(--rule); padding:0.5rem;">
+          <span style="display:block; font-family:var(--mono); font-size:0.58rem; color:var(--muted);">DEGREE</span>
+          <span style="font-family:var(--serif); font-size:1.2rem;" id="net-insp-deg">9</span>
+        </div>
+        <div style="background:var(--bg); border:1px solid var(--rule); padding:0.5rem;">
+          <span style="display:block; font-family:var(--mono); font-size:0.58rem; color:var(--muted);">BETWEENNESS</span>
+          <span style="font-family:var(--serif); font-size:1.2rem;" id="net-insp-bet">0.0040</span>
+        </div>
+        <div style="background:var(--bg); border:1px solid var(--rule); padding:0.5rem;">
+          <span style="display:block; font-family:var(--mono); font-size:0.58rem; color:var(--muted);">REACH</span>
+          <span style="font-family:var(--serif); font-size:1.2rem;" id="net-insp-reach">7.4%</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono); font-size:0.62rem; text-transform:uppercase; color:var(--muted); margin-bottom:0.35rem;">Connected Edges (<span id="net-insp-ecount">0</span>)</div>
+        <ul class="edge-list" id="net-insp-edges"></ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+const NETWORK_NODES = [
+  { id:`C1`, label:`Case 658931 (Mar 2021)`, short:`658931`, type:`Case`, degree:9, betweenness:0.0000, reach:`20.4%`, role:`Primary municipal operational collapse case. Warrantless bedroom arrest and 24-hr King County Jail detention with No Complaint Filed.` },
+  { id:`C2`, label:`Case 658959 (Mar 2021)`, short:`658959`, type:`Case`, degree:11, betweenness:0.0000, reach:`29.6%`, role:`Medicalization pipeline case. Highest reach efficiency. In absentia dismissal and 22-day undocumented Harborview transfer.` },
+  { id:`C3`, label:`Case 660121 (May 2021)`, short:`660121`, type:`Case`, degree:9, betweenness:0.0000, reach:`20.4%`, role:`Database automation failure. Confirmed 48-hr municipal-county sync lag on expired order triggered multi-vehicle tactical arrest.` },
+  { id:`C4`, label:`21-1-04347-2 SEA (Jul 2021)`, short:`21-1-04347-2`, type:`Case`, degree:15, betweenness:0.0000, reach:`35.2%`, role:`Most connected & highest-reach felony case. Covert street arrest, warrantless iPhone seizure, ex parte 45-day restoration order, Feb 2026 Leavey restoration.` },
+  { id:`C5`, label:`Case 664676 (Mar 2022)`, short:`664676`, type:`Case`, degree:12, betweenness:0.0000, reach:`27.8%`, role:`Housing intersector collapse + Economic Incentivization root cause. Only root-cause coded case; overnight hold with No Complaint Filed.` },
+  { id:`C6`, label:`22-1-04242-3 SEA (2022–2026)`, short:`22-1-04242-3`, type:`Case`, degree:11, betweenness:0.0000, reach:`27.8%`, role:`Extended 10-month pretrial confinement & 4-year competency loop without voicemail discovery; pre-signed restoration order.` },
+  { id:`C7`, label:`SCIDpda-2026 / 25-2-17456-5`, short:`25-2-17456-5`, type:`Case`, degree:7, betweenness:0.0000, reach:`14.8%`, role:`Civil retaliation / housing displacement post-KIRO News interview. Bad-faith refusal of money-order tender.` },
+  { id:`A1`, label:`Seattle Police Dept (SPD)`, short:`SPD`, type:`Agency`, degree:9, betweenness:0.0040, reach:`7.4%`, role:`Sole meaningful betweenness bridge. Involved in 6 of 7 core cases; primary inter-system chokepoint.` },
+  { id:`A2`, label:`King County Jail`, short:`KC Jail`, type:`Agency`, degree:6, betweenness:0.0007, reach:`3.7%`, role:`Secondary bridge. Detention gateway converting unfiled bookings into CBA bed-line data metrics.` },
+  { id:`A3`, label:`Seattle Municipal Court`, short:`SMC`, type:`Agency`, degree:4, betweenness:0.0000, reach:`1.9%`, role:`Municipal adjudication node for misdemeanor-level cases.` },
+  { id:`A4`, label:`King County Prosecutor`, short:`KC Prosecutor`, type:`Agency`, degree:3, betweenness:0.0000, reach:`1.9%`, role:`Prosecutorial filing & discovery node; 1,300+ days without voicemail production.` },
+  { id:`A5`, label:`King County Superior Court`, short:`KCSC`, type:`Agency`, degree:4, betweenness:0.0004, reach:`3.7%`, role:`Felony & civil forum connecting to OCRP, WSH, and competency restoration tracks.` },
+  { id:`A6`, label:`OCRP (Competency Restoration)`, short:`OCRP`, type:`Agency`, degree:3, betweenness:0.0000, reach:`1.9%`, role:`Outpatient Competency Restoration Program implicated across 3 cases.` },
+  { id:`A7`, label:`Harborview Medical Center`, short:`Harborview`, type:`Agency`, degree:2, betweenness:0.0000, reach:`1.9%`, role:`Medicalization transfer site in Case 658959; 22-day hold, forced Haldol/Risperdal, 95% neutrophil CSF audit.` },
+  { id:`A8`, label:`Western State Hospital`, short:`WSH`, type:`Agency`, degree:2, betweenness:0.0000, reach:`1.9%`, role:`Long-term inpatient competency confinement site with 58–200 day bed-wait delays.` },
+  { id:`A9`, label:`Governor's Office`, short:`Governor`, type:`Agency`, degree:2, betweenness:0.0000, reach:`1.9%`, role:`Protected-party / political sensitivity node referenced in high-reach felony cases.` },
+  { id:`A10`, label:`SCIDpda`, short:`SCIDpda`, type:`Agency`, degree:2, betweenness:0.0000, reach:`3.7%`, role:`Housing management PDA node; decoy door-knock entry and post-interview eviction.` },
+  { id:`A11`, label:`Telecare Corp`, short:`Telecare`, type:`Agency`, degree:1, betweenness:0.0000, reach:`1.9%`, role:`Downstream behavioral/housing breakdown recipient connected from SCIDpda.` },
+  { id:`A12`, label:`Public Defender / DPD`, short:`Pub. Defender`, type:`Agency`, degree:1, betweenness:0.0000, reach:`1.9%`, role:`Peripheral institutional node; stand-in defenders raised RCW 10.77 competency without factual investigation.` },
+  { id:`A13`, label:`DSHS (WA Social & Health)`, short:`DSHS`, type:`Agency`, degree:3, betweenness:0.0002, reach:`2.5%`, role:`State competency evaluation & restoration agency; subject of Show Cause & sanctions threat.` },
+  { id:`A14`, label:`Community House MH`, short:`Comm. House`, type:`Agency`, degree:2, betweenness:0.0000, reach:`1.9%`, role:`Outpatient clinical support entity linked to Case 21-1-04347-2.` },
+  { id:`A15`, label:`Mental Health Court (SMC)`, short:`MHC`, type:`Agency`, degree:2, betweenness:0.0000, reach:`1.9%`, role:`Diversion forum receiving unexecuted "Dismiss and Refer" orders.` },
+  { id:`A16`, label:`Seattle Mayor's Office`, short:`Mayor Office`, type:`Agency`, degree:2, betweenness:0.0000, reach:`1.9%`, role:`Municipal executive & protected-party designation.` },
+  { id:`A17`, label:`WA State Patrol (WSP)`, short:`WSP`, type:`Agency`, degree:2, betweenness:0.0000, reach:`1.9%`, role:`State criminal history repository retaining non-conviction arrest footprints.` },
+  { id:`A18`, label:`State Auditor / WA ESD`, short:`SAO / ESD`, type:`Agency`, degree:2, betweenness:0.0000, reach:`1.9%`, role:`State oversight & unemployment agency linked to $647M fraud and Accellion breach.` },
+  { id:`F1`, label:`Institutional Opacity`, short:`Inst. Opacity`, type:`Failure Mode`, degree:3, betweenness:0.0000, reach:`0.0%`, role:`Highest institutional footprint failure mode. Cross-track endemic pathology obscuring clerk vs. portal truth.` },
+  { id:`F2`, label:`Admin. Substitution`, short:`Admin. Subst.`, type:`Failure Mode`, degree:3, betweenness:0.0000, reach:`0.0%`, role:`Endemic competency-track failure substituting RCW 10.77 clinical framing for factual adjudication.` },
+  { id:`F3`, label:`No Complaint Filed`, short:`No Complaint`, type:`Failure Mode`, degree:2, betweenness:0.0000, reach:`0.0%`, role:`Recurring filing failure: liberty deprivation followed by prosecutorial non-filing.` },
+  { id:`F4`, label:`Diagnostic Looping`, short:`Diag. Looping`, type:`Failure Mode`, degree:2, betweenness:0.0000, reach:`0.0%`, role:`Clinical capture pattern sustaining multi-year continuances (60+ hearings).` },
+  { id:`F5`, label:`Competency Bypass`, short:`Comp. Bypass`, type:`Failure Mode`, degree:1, betweenness:0.0000, reach:`0.0%`, role:`Case-specific clinical bypass routing Case 658959 out of criminal court via in absentia hearing.` },
+  { id:`F6`, label:`Warrantless Seizure`, short:`Warrantless`, type:`Failure Mode`, degree:1, betweenness:0.0000, reach:`0.0%`, role:`4th Amendment failure involving warrantless seizure of iPhone 11 Pro.` },
+  { id:`F7`, label:`Database Sync Lag (48h)`, short:`DB Sync Lag`, type:`Failure Mode`, degree:1, betweenness:0.0000, reach:`0.0%`, role:`Technical substrate of wrongful tactical detention due to expired order lag.` },
+  { id:`F8`, label:`Economic Incentivization`, short:`Econ. Incent.`, type:`Failure Mode`, degree:1, betweenness:0.0000, reach:`0.0%`, role:`SOLE root-cause mechanism: converting detention windows into bed-line metrics for union bonus talks.` },
+  { id:`F9`, label:`Weaponized Protective Orders`, short:`Weapon. Orders`, type:`Failure Mode`, degree:2, betweenness:0.0000, reach:`0.0%`, role:`Ex parte no-contact order abuse across housing and municipal arrest tracks.` },
+  { id:`F10`, label:`Restoration Order No Counsel`, short:`No Counsel Ord.`, type:`Failure Mode`, degree:2, betweenness:0.0000, reach:`0.0%`, role:`Ex parte or pre-signed 45-day inpatient restoration orders entered without defense counsel.` },
+  { id:`F11`, label:`Unidentified Agent Arrest`, short:`Covert Arrest`, type:`Failure Mode`, degree:1, betweenness:0.0000, reach:`0.0%`, role:`Street arrest by unidentified personnel in unmarked vehicles.` },
+  { id:`F12`, label:`Absence of Counsel at Junctures`, short:`Counsel Gap`, type:`Failure Mode`, degree:2, betweenness:0.0000, reach:`0.0%`, role:`Uncounseled hallway interrogation and unrepresented preliminary appearances.` },
+  { id:`F13`, label:`Undocumented Med Transfer`, short:`Orderless Xfer`, type:`Failure Mode`, degree:2, betweenness:0.0000, reach:`0.0%`, role:`Windowless-van transfer from jail to Harborview ER without judicial order.` },
+  { id:`F14`, label:`CSF Diagnostic Override`, short:`95% CSF Gap`, type:`Failure Mode`, degree:1, betweenness:0.0000, reach:`0.0%`, role:`95% neutrophilic lumbar puncture overridden by speculative neurosyphilis diagnosis.` },
+  { id:`F15`, label:`Unproduced Voicemail / BWC`, short:`Discovery Void`, type:`Failure Mode`, degree:2, betweenness:0.0000, reach:`0.0%`, role:`1,300+ days without initiating voicemail audio/transcript and blank BWC/CAD PRA returns.` },
+  { id:`F16`, label:`Narrative Inversion (V2K/Tech)`, short:`Tech Inversion`, type:`Failure Mode`, degree:2, betweenness:0.0000, reach:`0.0%`, role:`Data-breach, digital-stalking, and V2K disclosures relabeled as "delusional themes."` },
+  { id:`F17`, label:`Dual-Memory Portal Split`, short:`Dual Memory`, type:`Failure Mode`, degree:2, betweenness:0.0000, reach:`0.0%`, role:`Public portal displays "Archived / Cause: n/a" while County Clerk dockets track 60+ active hearings.` },
+  { id:`F18`, label:`Unexecuted Dismiss & Refer`, short:`Refer Limbo`, type:`Failure Mode`, degree:1, betweenness:0.0000, reach:`0.0%`, role:`Administrative limbo where MHC referral was never executed while arrest trace persisted.` },
+  { id:`F19`, label:`Retaliatory Eviction & Tender`, short:`Eviction Retal.`, type:`Failure Mode`, degree:1, betweenness:0.0000, reach:`0.0%`, role:`Eviction served days after KIRO News safety interview; money orders accepted then claimed unpaid.` },
+  { id:`R1`, label:`Competency Oversight Reform`, short:`Comp. Oversight`, type:`Reform`, degree:3, betweenness:0.0000, reach:`0.0%`, role:`Most demanded reform. Audits RCW 10.77 referrals, bans pre-signed orders, ends competency-as-bypass.` },
+  { id:`R2`, label:`Digital Evidence Protocols`, short:`Digital Evid.`, type:`Reform`, degree:2, betweenness:0.0000, reach:`0.0%`, role:`High-priority CrR 4.7 reform closing warrantless seizure and unproduced voicemail/BWC gaps.` },
+  { id:`R3`, label:`Transparency Safeguards`, short:`Transparency`, type:`Reform`, degree:2, betweenness:0.0000, reach:`0.0%`, role:`Addresses Institutional Opacity and eliminates Public Portal vs. Clerk Docket divergence.` },
+  { id:`R4`, label:`Real-Time Digital Tracking`, short:`Real-Time Track`, type:`Reform`, degree:2, betweenness:0.0000, reach:`0.0%`, role:`Targets SPD's zero-feedback arrest loop — the network's sole primary betweenness chokepoint.` },
+  { id:`R5`, label:`Human-in-the-Loop Review`, short:`Human-in-Loop`, type:`Reform`, degree:2, betweenness:0.0000, reach:`0.0%`, role:`Mandatory live verification before executing CAD/protective-order arrests.` },
+  { id:`R6`, label:`Cross-Database Purge`, short:`DB Purge`, type:`Reform`, degree:2, betweenness:0.0000, reach:`0.0%`, role:`RCW 10.97.060 automated expungement of non-conviction arrest traces.` },
+  { id:`R7`, label:`Judicial Signature Requirement`, short:`Judicial Sig.`, type:`Reform`, degree:1, betweenness:0.0000, reach:`1.9%`, role:`Prohibits jail-to-hospital psychiatric transfers without signed judicial order.` },
+  { id:`R8`, label:`PDA Oversight Reform`, short:`PDA Oversight`, type:`Reform`, degree:1, betweenness:0.0000, reach:`0.0%`, role:`Statutory accountability over quasi-governmental Public Development Authorities.` },
+  { id:`R9`, label:`Protected-Party Accountability`, short:`Prot. Party Ref.`, type:`Reform`, degree:1, betweenness:0.0000, reach:`0.0%`, role:`Conflict-of-interest screening when municipal officials appear as protected parties.` },
+  { id:`R10`, label:`Tech-Harm Forensic Intake`, short:`Tech-Harm Intake`, type:`Reform`, degree:1, betweenness:0.0000, reach:`0.0%`, role:`Establishes objective forensic review for breach/electronic harassment disclosures.` },
+  { id:`X1`, label:`2020 Unrest & 1.6M Breach`, short:`2020/Breach`, type:`Anchor`, degree:3, betweenness:0.0001, reach:`10.0%`, role:`Bedrock environmental catalyst: 2020 Seattle civil disorder, $647M WA ESD fraud, and Jan 2021 Accellion breach.` },
+  { id:`X2`, label:`26-2-01443-4 Quiet Title`, short:`26-2-01443-4`, type:`Anchor`, degree:3, betweenness:0.0000, reach:`8.0%`, role:`Proactive Majorat / Quiet Title action vs. State, Port, King County & KCRHA.` },
+  { id:`X3`, label:`2:26-cv-0026-TL Federal`, short:`2:26-cv-0026-TL`, type:`Anchor`, degree:3, betweenness:0.0000, reach:`12.0%`, role:`Federal W.D. Wash. habeas & 42 U.S.C. § 1983 posture consolidating due-process claims.` }
+];
+
+const NETWORK_EDGES = [
+  { source:`C1`, target:`A1`, rel:`Involves entity`, pathway:`spd` },
+  { source:`C1`, target:`A2`, rel:`Involves entity`, pathway:`spd` },
+  { source:`C1`, target:`A3`, rel:`Involves entity`, pathway:`all` },
+  { source:`C1`, target:`A17`, rel:`Involves entity`, pathway:`all` },
+  { source:`C1`, target:`F3`, rel:`Exposes systemic flaw`, pathway:`all` },
+  { source:`C1`, target:`F9`, rel:`Suffers procedural breakdown`, pathway:`all` },
+  { source:`C1`, target:`F12`, rel:`Suffers procedural breakdown`, pathway:`all` },
+  { source:`C1`, target:`F16`, rel:`Exposes systemic flaw`, pathway:`all` },
+  { source:`X1`, target:`C1`, rel:`Catalyzes`, pathway:`all` },
+  { source:`C2`, target:`A1`, rel:`Involves entity`, pathway:`spd` },
+  { source:`C2`, target:`A2`, rel:`Involves entity`, pathway:`spd` },
+  { source:`C2`, target:`A3`, rel:`Involves entity`, pathway:`all` },
+  { source:`C2`, target:`A7`, rel:`Involves entity`, pathway:`competency` },
+  { source:`C2`, target:`A12`, rel:`Involves entity`, pathway:`competency` },
+  { source:`C2`, target:`F2`, rel:`Exposes systemic flaw`, pathway:`competency` },
+  { source:`C2`, target:`F5`, rel:`Suffers procedural breakdown`, pathway:`competency` },
+  { source:`C2`, target:`F13`, rel:`Suffers procedural breakdown`, pathway:`competency` },
+  { source:`C2`, target:`F14`, rel:`Exposes systemic flaw`, pathway:`competency` },
+  { source:`C3`, target:`A1`, rel:`Involves entity`, pathway:`spd` },
+  { source:`C3`, target:`A2`, rel:`Involves entity`, pathway:`spd` },
+  { source:`C3`, target:`A3`, rel:`Involves entity`, pathway:`all` },
+  { source:`C3`, target:`A15`, rel:`Involves entity`, pathway:`competency` },
+  { source:`C3`, target:`F7`, rel:`Exposes systemic flaw`, pathway:`spd` },
+  { source:`C3`, target:`F18`, rel:`Suffers procedural breakdown`, pathway:`competency` },
+  { source:`C3`, target:`F15`, rel:`Suffers procedural breakdown`, pathway:`all` },
+  { source:`C4`, target:`A1`, rel:`Involves entity`, pathway:`spd` },
+  { source:`C4`, target:`A2`, rel:`Involves entity`, pathway:`spd` },
+  { source:`C4`, target:`A5`, rel:`Involves entity`, pathway:`competency` },
+  { source:`C4`, target:`A6`, rel:`Involves entity`, pathway:`competency` },
+  { source:`C4`, target:`A8`, rel:`Involves entity`, pathway:`competency` },
+  { source:`C4`, target:`A13`, rel:`Involves entity`, pathway:`competency` },
+  { source:`C4`, target:`A14`, rel:`Involves entity`, pathway:`competency` },
+  { source:`C4`, target:`A16`, rel:`Involves entity`, pathway:`all` },
+  { source:`C4`, target:`F4`, rel:`Suffers procedural breakdown`, pathway:`competency` },
+  { source:`C4`, target:`F6`, rel:`Suffers procedural breakdown`, pathway:`spd` },
+  { source:`C4`, target:`F10`, rel:`Suffers procedural breakdown`, pathway:`competency` },
+  { source:`C4`, target:`F11`, rel:`Suffers procedural breakdown`, pathway:`spd` },
+  { source:`C5`, target:`A1`, rel:`Involves entity`, pathway:`spd` },
+  { source:`C5`, target:`A2`, rel:`Involves entity`, pathway:`economic` },
+  { source:`C5`, target:`A3`, rel:`Involves entity`, pathway:`all` },
+  { source:`C5`, target:`A15`, rel:`Involves entity`, pathway:`competency` },
+  { source:`C5`, target:`F3`, rel:`Exposes systemic flaw`, pathway:`economic` },
+  { source:`C5`, target:`F8`, rel:`Exposes systemic flaw`, pathway:`economic` },
+  { source:`C5`, target:`F9`, rel:`Suffers procedural breakdown`, pathway:`all` },
+  { source:`C6`, target:`A1`, rel:`Involves entity`, pathway:`spd` },
+  { source:`C6`, target:`A4`, rel:`Involves entity`, pathway:`all` },
+  { source:`C6`, target:`A5`, rel:`Involves entity`, pathway:`competency` },
+  { source:`C6`, target:`A6`, rel:`Involves entity`, pathway:`competency` },
+  { source:`C6`, target:`A9`, rel:`Involves entity`, pathway:`all` },
+  { source:`C6`, target:`A13`, rel:`Involves entity`, pathway:`competency` },
+  { source:`C6`, target:`F2`, rel:`Exposes systemic flaw`, pathway:`competency` },
+  { source:`C6`, target:`F4`, rel:`Suffers procedural breakdown`, pathway:`competency` },
+  { source:`C6`, target:`F15`, rel:`Suffers procedural breakdown`, pathway:`all` },
+  { source:`C7`, target:`A10`, rel:`Involves entity`, pathway:`all` },
+  { source:`C7`, target:`A5`, rel:`Involves entity`, pathway:`all` },
+  { source:`C7`, target:`F19`, rel:`Suffers procedural breakdown`, pathway:`all` },
+  { source:`C7`, target:`F1`, rel:`Exposes systemic flaw`, pathway:`all` },
+  { source:`A1`, target:`A2`, rel:`Sustains structural gap`, pathway:`spd` },
+  { source:`A2`, target:`A7`, rel:`Sustains structural gap`, pathway:`competency` },
+  { source:`A10`, target:`A11`, rel:`Points to`, pathway:`all` },
+  { source:`A18`, target:`X1`, rel:`Catalyzes`, pathway:`all` },
+  { source:`A17`, target:`F7`, rel:`Sustains structural gap`, pathway:`spd` },
+  { source:`A4`, target:`F17`, rel:`Sustains structural gap`, pathway:`all` },
+  { source:`F2`, target:`R1`, rel:`Remedied by`, pathway:`reforms` },
+  { source:`F4`, target:`R1`, rel:`Remedied by`, pathway:`reforms` },
+  { source:`F10`, target:`R1`, rel:`Remedied by`, pathway:`reforms` },
+  { source:`F6`, target:`R2`, rel:`Remedied by`, pathway:`reforms` },
+  { source:`F15`, target:`R2`, rel:`Remedied by`, pathway:`reforms` },
+  { source:`F1`, target:`R3`, rel:`Remedied by`, pathway:`reforms` },
+  { source:`F17`, target:`R3`, rel:`Remedied by`, pathway:`reforms` },
+  { source:`F11`, target:`R4`, rel:`Remedied by`, pathway:`reforms` },
+  { source:`F7`, target:`R5`, rel:`Remedied by`, pathway:`reforms` },
+  { source:`F3`, target:`R6`, rel:`Remedied by`, pathway:`reforms` },
+  { source:`F13`, target:`R7`, rel:`Remedied by`, pathway:`reforms` },
+  { source:`F19`, target:`R8`, rel:`Remedied by`, pathway:`reforms` },
+  { source:`F9`, target:`R9`, rel:`Remedied by`, pathway:`reforms` },
+  { source:`F16`, target:`R10`, rel:`Remedied by`, pathway:`reforms` },
+  { source:`C7`, target:`X2`, rel:`Escalates to`, pathway:`all` },
+  { source:`C4`, target:`X3`, rel:`Escalates to`, pathway:`all` },
+  { source:`C6`, target:`X3`, rel:`Escalates to`, pathway:`all` }
+];
+
+let netState = { layout: `clustered`, selectedNodeId: `A1`, search: ``, pathway: `all` };
+let d3Sim = null;
+let currentZoomTransform = d3.zoomIdentity;
+const forcePositionCache = new Map();
+const ACTIVE_EDGES = NETWORK_EDGES.slice(0, 80);
+
+function getNodeColor(type) {
+  if (type === `Case`) return `#1F4E5F`;
+  if (type === `Agency`) return `#D99000`;
+  if (type === `Failure Mode`) return `#C84B31`;
+  if (type === `Reform`) return `#2B6E52`;
+  return `#141414`;
+}
+
+function getNodeShape(type, r) {
+  if (type === `Case`) return `M ${-r},0 A ${r},${r} 0 1,0 ${r},0 A ${r},${r} 0 1,0 ${-r},0`;
+  if (type === `Agency`) { const s = r * 0.92; return `M ${-s},${-s} L ${s},${-s} L ${s},${s} L ${-s},${s} Z`; }
+  if (type === `Failure Mode`) { const h = r * 1.15; return `M 0,${-h} L ${h * 0.95},${h * 0.78} L ${-h * 0.95},${h * 0.78} Z`; }
+  if (type === `Reform`) {
+    const pts = [];
+    for (let i = 0; i < 6; i++) {
+      const ang = (Math.PI / 3) * i - Math.PI / 6;
+      pts.push(`${(r * 1.05 * Math.cos(ang)).toFixed(1)},${(r * 1.05 * Math.sin(ang)).toFixed(1)}`);
+    }
+    return `M ${pts.join(` L `)} Z`;
+  }
+  const d = r * 1.15;
+  return `M 0,${-d} L ${d},0 L 0,${d} L ${-d},0 Z`;
+}
+
+function computeClusters(width, height) {
+  const cols = {
+    'Anchor': { x: width * 0.10, list: [] },
+    'Case': { x: width * 0.27, list: [] },
+    'Agency': { x: width * 0.49, list: [] },
+    'Failure Mode': { x: width * 0.71, list: [] },
+    'Reform': { x: width * 0.90, list: [] }
+  };
+  NETWORK_NODES.forEach(n => { if (cols[n.type]) cols[n.type].list.push(n); });
+  Object.keys(cols).forEach(type => {
+    const group = cols[type];
+    const len = group.list.length;
+    const padY = 40;
+    const avail = height - padY * 2;
+    group.list.forEach((n, idx) => {
+      n.fx = null; n.fy = null;
+      const stagger = (type === `Agency` || type === `Failure Mode`) ? ((idx % 2 === 0 ? -1 : 1) * 24) : 0;
+      n.cx = group.x + stagger;
+      n.cy = len === 1 ? height / 2 : padY + (idx / (len - 1)) * avail;
+    });
+  });
+}
+
+function renderNetworkGraph(resetZoom = false) {
+  const svgEl = document.getElementById(`network-svg`);
+  if (!svgEl || typeof d3 === `undefined`) return;
+  const rect = svgEl.getBoundingClientRect();
+  const width = Math.max(rect.width || 720, 560);
+  const height = 490;
+  const svg = d3.select(svgEl);
+  svg.selectAll(`*`).remove();
+  svg.attr(`viewBox`, `0 0 ${width} ${height}`);
+
+  if (resetZoom) currentZoomTransform = d3.zoomIdentity;
+
+  const q = netState.search.trim().toLowerCase();
+  const visibleEdges = ACTIVE_EDGES.filter(e => netState.pathway === `all` || e.pathway === netState.pathway);
+  const pathwayNodeIds = new Set();
+  if (netState.pathway !== `all`) {
+    visibleEdges.forEach(e => {
+      pathwayNodeIds.add(typeof e.source === `string` ? e.source : e.source.id);
+      pathwayNodeIds.add(typeof e.target === `string` ? e.target : e.target.id);
+    });
+  }
+  const visibleNodes = NETWORK_NODES.filter(n => {
+    const searchMatch = !q || n.label.toLowerCase().includes(q) || n.role.toLowerCase().includes(q) || n.id.toLowerCase().includes(q);
+    const pathMatch = netState.pathway === `all` || pathwayNodeIds.has(n.id);
+    return searchMatch && pathMatch;
+  });
+  const visibleIdSet = new Set(visibleNodes.map(n => n.id));
+  const finalEdges = visibleEdges.filter(e => {
+    const s = typeof e.source === `string` ? e.source : e.source.id;
+    const t = typeof e.target === `string` ? e.target : e.target.id;
+    return visibleIdSet.has(s) && visibleIdSet.has(t);
+  });
+
+  const countPill = document.getElementById(`net-count-pill`);
+  if (countPill) countPill.textContent = `${visibleNodes.length} Nodes / ${finalEdges.length} Edges`;
+
+  const neighborIds = new Set();
+  if (netState.selectedNodeId) {
+    neighborIds.add(netState.selectedNodeId);
+    finalEdges.forEach(e => {
+      const s = typeof e.source === `string` ? e.source : e.source.id;
+      const t = typeof e.target === `string` ? e.target : e.target.id;
+      if (s === netState.selectedNodeId) neighborIds.add(t);
+      if (t === netState.selectedNodeId) neighborIds.add(s);
+    });
+  }
+
+  computeClusters(width, height);
+  const gRoot = svg.append(`g`).attr(`transform`, currentZoomTransform);
+
+  const zoom = d3.zoom()
+    .scaleExtent([0.55, 2.8])
+    .on(`zoom`, (event) => {
+      currentZoomTransform = event.transform;
+      gRoot.attr(`transform`, currentZoomTransform);
+    });
+  svg.call(zoom).call(zoom.transform, currentZoomTransform);
+
+  if (netState.layout === `clustered`) {
+    const headers = [
+      { x: width * 0.10, t: `ANCHORS` },
+      { x: width * 0.27, t: `CASES (7)` },
+      { x: width * 0.49, t: `AGENCIES (18)` },
+      { x: width * 0.71, t: `FAILURE MODES` },
+      { x: width * 0.90, t: `REFORMS (10)` }
+    ];
+    gRoot.selectAll(`.col-hdr`).data(headers).enter().append(`text`)
+      .attr(`x`, d => d.x).attr(`y`, 18).attr(`text-anchor`, `middle`)
+      .attr(`font-family`, `IBM Plex Mono, monospace`).attr(`font-size`, `9px`).attr(`font-weight`, `600`)
+      .attr(`fill`, `#6E6A61`).text(d => d.t);
+  }
+
+  const simNodes = visibleNodes.map(n => {
+    const cached = forcePositionCache.get(n.id);
+    return Object.assign({}, n, {
+      x: netState.layout === `clustered` ? n.cx : (cached ? cached.x : n.cx),
+      y: netState.layout === `clustered` ? n.cy : (cached ? cached.y : n.cy)
+    });
+  });
+
+  const nodeById = new Map(simNodes.map(n => [n.id, n]));
+  const simLinks = finalEdges.map(e => ({
+    source: nodeById.get(typeof e.source === `string` ? e.source : e.source.id),
+    target: nodeById.get(typeof e.target === `string` ? e.target : e.target.id),
+    rel: e.rel
+  })).filter(l => l.source && l.target);
+
+  const linkG = gRoot.append(`g`).selectAll(`path`).data(simLinks).enter().append(`path`)
+    .attr(`fill`, `none`)
+    .attr(`stroke`, d => {
+      const active = netState.selectedNodeId && (d.source.id === netState.selectedNodeId || d.target.id === netState.selectedNodeId);
+      return active ? `#1F4E5F` : `#C8C2B6`;
+    })
+    .attr(`stroke-width`, d => {
+      const active = netState.selectedNodeId && (d.source.id === netState.selectedNodeId || d.target.id === netState.selectedNodeId);
+      return active ? 1.8 : 0.9;
+    })
+    .attr(`stroke-opacity`, d => {
+      if (!netState.selectedNodeId) return 0.55;
+      return (d.source.id === netState.selectedNodeId || d.target.id === netState.selectedNodeId) ? 0.95 : 0.14;
+    });
+
+  const nodeG = gRoot.append(`g`).selectAll(`g`).data(simNodes).enter().append(`g`)
+    .style(`cursor`, `pointer`)
+    .on(`click`, (event, d) => { event.stopPropagation(); selectNetworkNode(d.id); });
+
+  nodeG.append(`path`)
+    .attr(`d`, d => {
+      const baseR = d.id === `A1` ? 11 : (d.type === `Case` ? 9.5 : 7.5);
+      return getNodeShape(d.type, baseR);
+    })
+    .attr(`fill`, d => getNodeColor(d.type))
+    .attr(`stroke`, d => d.id === netState.selectedNodeId ? `#C84B31` : `#FAF8F3`)
+    .attr(`stroke-width`, d => d.id === netState.selectedNodeId ? 3 : 1.5)
+    .attr(`opacity`, d => (!netState.selectedNodeId || neighborIds.has(d.id)) ? 1 : 0.25);
+
+  nodeG.append(`text`)
+    .attr(`x`, 12).attr(`y`, 3)
+    .attr(`font-family`, `IBM Plex Mono, monospace`)
+    .attr(`font-size`, d => d.id === netState.selectedNodeId || d.id === `A1` ? `10px` : `9px`)
+    .attr(`font-weight`, d => d.id === netState.selectedNodeId ? `600` : `500`)
+    .attr(`fill`, `#141414`)
+    .attr(`opacity`, d => {
+      if (!netState.selectedNodeId) return d.degree >= 3 || d.type === `Case` || d.type === `Anchor` ? 0.92 : 0.68;
+      return neighborIds.has(d.id) ? 1 : 0.15;
+    })
+    .text(d => d.short);
+
+  function updatePositions() {
+    linkG.attr(`d`, d => {
+      if (netState.layout === `clustered`) {
+        const dx = (d.target.x - d.source.x) * 0.5;
+        return `M${d.source.x},${d.source.y} C${d.source.x + dx},${d.source.y} ${d.target.x - dx},${d.target.y} ${d.target.x},${d.target.y}`;
+      }
+      return `M${d.source.x},${d.source.y} L${d.target.x},${d.target.y}`;
+    });
+    nodeG.attr(`transform`, d => `translate(${d.x},${d.y})`);
+    if (netState.layout === `force`) {
+      simNodes.forEach(n => forcePositionCache.set(n.id, { x: n.x, y: n.y }));
+    }
+  }
+
+  if (d3Sim) d3Sim.stop();
+  if (netState.layout === `clustered`) {
+    updatePositions();
+  } else {
+    const hasCached = simNodes.every(n => forcePositionCache.has(n.id));
+    d3Sim = d3.forceSimulation(simNodes)
+      .force(`link`, d3.forceLink(simLinks).id(d => d.id).distance(72).strength(0.35))
+      .force(`charge`, d3.forceManyBody().strength(-135))
+      .force(`center`, d3.forceCenter(width / 2, height / 2))
+      .force(`collide`, d3.forceCollide(19))
+      .alpha(hasCached ? 0.08 : 0.85)
+      .on(`tick`, updatePositions);
+
+    nodeG.call(d3.drag()
+      .on(`start`, (event, d) => { if (!event.active) d3Sim.alphaTarget(0.25).restart(); d.fx = d.x; d.fy = d.y; })
+      .on(`drag`, (event, d) => { d.fx = event.x; d.fy = event.y; })
+      .on(`end`, (event, d) => { if (!event.active) d3Sim.alphaTarget(0); d.fx = null; d.fy = null; })
+    );
+  }
+
+  svg.on(`click`, () => {
+    netState.selectedNodeId = null;
+    renderNetworkGraph(false);
+  });
+}
+
+function selectNetworkNode(nodeId) {
+  netState.selectedNodeId = nodeId;
+  renderNetworkGraph(false);
+  renderNetworkInspector(nodeId);
+}
+
+function renderNetworkInspector(nodeId) {
+  const node = NETWORK_NODES.find(n => n.id === nodeId) || NETWORK_NODES[7];
+  if (!node) return;
+  const typeEl = document.getElementById(`net-insp-type`);
+  typeEl.textContent = node.type;
+  typeEl.className = `badge-mono ${node.type === `Case` ? `badge-slate` : node.type === `Reform` ? `badge-pine` : ``}`;
+  document.getElementById(`net-insp-id`).textContent = `NODE ${node.id}`;
+  document.getElementById(`net-insp-title`).textContent = node.label;
+  document.getElementById(`net-insp-role`).textContent = node.role;
+  document.getElementById(`net-insp-deg`).textContent = String(node.degree);
+  document.getElementById(`net-insp-bet`).textContent = node.betweenness.toFixed(4);
+  document.getElementById(`net-insp-reach`).textContent = node.reach;
+
+  const connected = ACTIVE_EDGES.filter(e => e.source === node.id || e.target === node.id);
+  document.getElementById(`net-insp-ecount`).textContent = String(connected.length);
+  const nodeMap = new Map(NETWORK_NODES.map(n => [n.id, n]));
+  document.getElementById(`net-insp-edges`).innerHTML = connected.map(e => {
+    const isOut = e.source === node.id;
+    const otherId = isOut ? e.target : e.source;
+    const other = nodeMap.get(otherId);
+    if (!other) return ``;
+    return `<li><button type="button" class="edge-item-btn" onclick="selectNetworkNode('${other.id}')">
+      <span><strong>${isOut ? `→` : `←`} ${other.short}</strong> <span style="color:var(--muted);">(${other.type})</span></span>
+      <span class="badge-mono" style="font-size:0.56rem;">${e.rel}</span>
+    </button></li>`;
+  }).join(``);
+}
+
+function updateNetworkFilters() {
+  netState.search = document.getElementById(`net-search`).value;
+  netState.pathway = document.getElementById(`net-pathway`).value;
+  renderNetworkGraph(false);
+}
+
+function setNetworkLayout(mode) {
+  netState.layout = mode;
+  document.getElementById(`btn-net-cluster`).classList.toggle(`active`, mode === `clustered`);
+  document.getElementById(`btn-net-force`).classList.toggle(`active`, mode === `force`);
+  renderNetworkGraph(false);
+}
+
+function resetNetworkView() {
+  document.getElementById(`net-search`).value = ``;
+  document.getElementById(`net-pathway`).value = `all`;
+  netState.search = ``;
+  netState.pathway = `all`;
+  netState.selectedNodeId = `A1`;
+  forcePositionCache.clear();
+  renderNetworkGraph(true);
+  renderNetworkInspector(`A1`);
+}
+
+let resizeTimer = null;
+window.addEventListener(`resize`, () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => renderNetworkGraph(false), 180);
+});
+
+document.addEventListener(`DOMContentLoaded`, () => {
+  renderNetworkGraph(true);
+  renderNetworkInspector(`A1`);
+});
+</script>
+</body>
+</html>
+```[cite: 2]

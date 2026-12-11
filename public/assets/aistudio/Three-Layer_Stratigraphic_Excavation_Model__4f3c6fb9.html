@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three-Layer Stratigraphic Excavation Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F2EB;
+  --paper: #FAF8F3;
+  --ink: #141414;
+  --muted: #6E6A61;
+  --rule: #E2DDD2;
+  --rule-strong: #141414;
+  --vermilion: #C84B31;
+  --vermilion-soft: #FBEAE6;
+  --slate: #1F4E5F;
+  --slate-soft: #E7EFF2;
+  --pine: #2B6E52;
+  --pine-soft: #E6F2EC;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --measure: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 2.75rem);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.section-block {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 3rem var(--gutter);
+}
+
+.section-heading {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.75rem;
+}
+
+.section-subcopy {
+  font-size: 0.96rem;
+  color: var(--muted);
+  line-height: 1.58;
+  max-width: 56ch;
+  margin: 0 0 1.35rem;
+}
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+  margin-bottom: 1.25rem;
+}
+
+.field-grp {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.field-grp label {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+select {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  padding: 0.55rem 0.75rem;
+  height: 38px;
+}
+
+.tab-btn {
+  height: 38px;
+  padding: 0 0.9rem;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  cursor: pointer;
+}
+.tab-btn:hover { background: #EBE6DC; }
+.tab-btn.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.split-2col {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .split-2col { grid-template-columns: 1fr; }
+}
+
+.strata-frame {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  padding: 1.15rem;
+}
+
+.strata-layer {
+  cursor: pointer;
+  transition: opacity 0.18s ease;
+}
+.strata-layer:hover { opacity: 0.9; }
+
+.inspector-box {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.badge-mono {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.5rem;
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+  border: 1px solid rgba(200, 75, 49, 0.3);
+}
+.badge-slate {
+  background: var(--slate-soft);
+  color: var(--slate);
+  border-color: rgba(31, 78, 95, 0.3);
+}
+.badge-pine {
+  background: var(--pine-soft);
+  color: var(--pine);
+  border-color: rgba(43, 110, 82, 0.3);
+}
+</style>
+</head>
+<body>
+
+<section class="section-block">
+  <h3 class="section-heading">Three-Layer Stratigraphic Excavation Model</h3>
+  <p class="section-subcopy">
+    Click any geological stratum or select an audited docket below to inspect how public headlines diverge from clerk registers and bedrock laboratory evidence.
+  </p>
+
+  <div class="controls-bar">
+    <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+      <button type="button" class="tab-btn active" id="btn-stratum-surface" onclick="selectStratum('surface')">01 · Surface (Crust)</button>
+      <button type="button" class="tab-btn" id="btn-stratum-intermediate" onclick="selectStratum('intermediate')">02 · Intermediate (Mantle)</button>
+      <button type="button" class="tab-btn" id="btn-stratum-core" onclick="selectStratum('core')">03 · Core (Bedrock)</button>
+    </div>
+    <div class="field-grp">
+      <label for="strata-case-select">Applied Docket Cross-Section</label>
+      <select id="strata-case-select" onchange="renderStratumInspector()">
+        <option value="658931">Case #658931 (Mar 2021 — Ghost Detention)</option>
+        <option value="658959">Case #658959 (Mar–Apr 2021 — Harborview CSF)</option>
+        <option value="21-1-04347-2">Case #21-1-04347-2 (2021–2026 — Ex Parte Felony)</option>
+        <option value="22-1-04242-3">Case #22-1-04242-3 (2022–2026 — Voicemail Void)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="split-2col">
+    <div class="strata-frame">
+      <div style="font-family:var(--mono); font-size:0.62rem; text-transform:uppercase; color:var(--muted); margin-bottom:0.55rem;">
+        Interactive Geological Cross-Section — Click Any Layer
+      </div>
+      <svg viewBox="0 0 600 390" style="width:100%; height:auto; display:block;" role="img" aria-label="Three-layer stratigraphic excavation model">
+        <g class="strata-layer" id="svg-layer-surface" onclick="selectStratum('surface')">
+          <rect x="14" y="14" width="572" height="104" fill="#E7EFF2" stroke="#1F4E5F" stroke-width="2"/>
+          <text x="32" y="42" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#1F4E5F">TIER 01 · SURFACE LAYER (CRUST)</text>
+          <text x="32" y="68" font-family="Newsreader, serif" font-size="18" font-weight="500" fill="#141414">The Headline, News Events &amp; Environmental Context</text>
+          <text x="32" y="92" font-family="Inter, sans-serif" font-size="12" fill="#6E6A61">Modules 01, 02, 05, 06 · Forensic Reconstruction &amp; Motive Analysis</text>
+          <rect x="466" y="30" width="102" height="24" fill="#C9A227"/>
+          <text x="517" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#141414">PUBLIC FACADE</text>
+        </g>
+        <path d="M300 122 L300 138 M294 133 L300 140 L306 133" stroke="#6E6A61" stroke-width="1.5" fill="none"/>
+        <g class="strata-layer" id="svg-layer-intermediate" onclick="selectStratum('intermediate')">
+          <rect x="14" y="144" width="572" height="104" fill="#F5E6C4" stroke="#785008" stroke-width="1.5"/>
+          <text x="32" y="172" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#785008">TIER 02 · INTERMEDIATE STRATUM (MANTLE)</text>
+          <text x="32" y="198" font-family="Newsreader, serif" font-size="18" font-weight="500" fill="#141414">Anomalies, Procedural Silence &amp; Due Process Bypass</text>
+          <text x="32" y="222" font-family="Inter, sans-serif" font-size="12" fill="#6E6A61">Modules 03, 04, 07, 08 · Systemic Gap Analysis &amp; Dual-Memory Split</text>
+          <rect x="458" y="160" width="110" height="24" fill="#FAF8F3" stroke="#785008" stroke-width="1"/>
+          <text x="513" y="176" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#785008">COLLISION ZONE</text>
+        </g>
+        <path d="M300 252 L300 268 M294 263 L300 270 L306 263" stroke="#6E6A61" stroke-width="1.5" fill="none"/>
+        <g class="strata-layer" id="svg-layer-core" onclick="selectStratum('core')">
+          <rect x="14" y="274" width="572" height="104" fill="#FBEAE6" stroke="#C84B31" stroke-width="1.5"/>
+          <text x="32" y="302" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#C84B31">TIER 03 · CORE STRATUM (BEDROCK)</text>
+          <text x="32" y="328" font-family="Newsreader, serif" font-size="18" font-weight="500" fill="#141414">Concealed Vulnerabilities, Diagnostic Loops &amp; Reform</text>
+          <text x="32" y="352" font-family="Inter, sans-serif" font-size="12" fill="#6E6A61">Modules 09, 10 · Cognitive Liberty &amp; Sovereign Restitution</text>
+          <rect x="458" y="290" width="110" height="24" fill="#C84B31"/>
+          <text x="513" y="306" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#FFFFFF">SUBSTRATE TRUTH</text>
+        </g>
+      </svg>
+    </div>
+
+    <aside class="inspector-box" aria-live="polite">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="badge-mono badge-slate" id="stratum-badge">Tier 01 · Surface Layer</span>
+        <span style="font-family:var(--mono); font-size:0.7rem; color:var(--muted);" id="stratum-mods">Modules 01, 02, 05, 06</span>
+      </div>
+      <h3 style="font-family:var(--serif); font-size:1.3rem; font-weight:500; margin:0;" id="stratum-title"></h3>
+      <p style="font-size:0.86rem; color:var(--muted); margin:0; line-height:1.55;" id="stratum-desc"></p>
+      <div style="background:var(--bg); border-left:3px solid var(--vermilion); padding:0.85rem 1rem;">
+        <div style="font-family:var(--mono); font-size:0.62rem; text-transform:uppercase; color:var(--vermilion); margin-bottom:0.25rem;" id="stratum-case-lbl">Applied Cross-Section</div>
+        <p style="margin:0; font-size:0.84rem; line-height:1.5;" id="stratum-case-text"></p>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.55rem;">
+        <div style="background:var(--bg); border:1px solid var(--rule); padding:0.6rem;">
+          <span style="display:block; font-family:var(--mono); font-size:0.58rem; text-transform:uppercase; color:var(--muted);">Public Portal Memory</span>
+          <span style="font-size:0.78rem; font-weight:500;" id="stratum-pub"></span>
+        </div>
+        <div style="background:var(--bg); border:1px solid var(--rule); padding:0.6rem;">
+          <span style="display:block; font-family:var(--mono); font-size:0.58rem; text-transform:uppercase; color:var(--muted);">Clerk Operational Memory</span>
+          <span style="font-size:0.78rem; font-weight:500;" id="stratum-op"></span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+const STRATA_CONTENT = {
+  surface: {
+    badge: `Tier 01 · Surface Layer (Crust)`,
+    mods: `Modules 01, 02, 05, 06`,
+    title: `The Headline, News Events & Environmental Context`,
+    desc: `Anchors each legal docket to real-world news events, political triggers, and institutional culture at the exact moment of intervention. Employs Forensic Reconstruction and Contextual Motive Analysis to prevent viewing an arrest or eviction in a bureaucratic vacuum.`,
+    cases: {
+      '658931': `Records the pandemic-era emergency posture in March 2021, SPD's refusal to log 911 assault/stalking calls citing COVID closures, and the immediate wake of the January 2021 WA State Auditor Accellion breach exposing 1.6M+ unemployment claimants.`,
+      '658959': `Captures the March 2021 municipal policing climate three days after the 658931 no-complaint release, framing a consensual $40 loan and fenced-lot detour as a criminal theft and NCO enforcement crisis.`,
+      '21-1-04347-2': `Anchors the July 23, 2021 street arrest to post-2020 political sensitivity involving municipal executive security, UW, and Harborview Medical Center.`,
+      '22-1-04242-3': `Maps the August 2022–2026 political prosecution backdrop ("Threats to Governor") and SCIDpda residential context overlapping Corrections Guild CBA retention and wage negotiations.`
+    },
+    pub: `Presents arrests, competency evaluations, and dismissals as neutral, routine public-safety administration.`,
+    op: `Environmental shocks (Accellion breach, 2020 unrest, KIRO News safety interview) directly precede enforcement spikes.`
+  },
+  intermediate: {
+    badge: `Tier 02 · Intermediate Stratum (Mantle)`,
+    mods: `Modules 03, 04, 07, 08`,
+    title: `Anomalies, Procedural Silence & Due Process Bypass`,
+    desc: `Isolates the collision zone where due process collapses—documenting missing complaints, cancelled hearings, in absentia orders, unproduced discovery, and the Dual-Memory divergence between public web portals and internal County Clerk dockets.`,
+    cases: {
+      '658931': `Warrantless bedroom arrest and device seizure without Miranda warnings on March 7, followed by "No Complaint Filed" dismissal on March 8 while retaining a permanent law-enforcement arrest footprint.`,
+      '658959': `Abrupt cancellation of the March 22 review hearing, an in absentia dismissal on March 24, and an orderless windowless-van transfer from King County Jail to Harborview ER lacking any judicial signature.`,
+      '21-1-04347-2': `Ex parte 45-day inpatient restoration order signed by Judge Melinda Young on Sept 13, 2021 without counsel or completed evaluation, followed by 58–200 day DSHS bed-wait delays and Show Cause orders.`,
+      '22-1-04242-3': `Initiating voicemail recording, transcript, and call metadata never produced across 1,300+ days; Sept 2022 restoration order pre-signed one full day before the scheduled judicial hearing.`
+    },
+    pub: `State lookup portal displays Case 21-1-04347-2 as "Archived — No Docket Info" and Case 22-1-04242-3 as "Cause: n/a".`,
+    op: `County Clerk dockets record 60+ active hearings (Aug 2021–Feb 2026), absorbed trial dates, and DSHS Show Cause / sanctions threats.`
+  },
+  core: {
+    badge: `Tier 03 · Core Stratum (Bedrock)`,
+    mods: `Modules 09, 10`,
+    title: `Concealed Vulnerabilities, Diagnostic Loops & Reform`,
+    desc: `Exposes concealed technical and structural drivers—including CSF laboratory discordance, V2K/electronic harassment pathologization, and CBA bed-line economic incentivization—and maps actionable statutory remedies yielding Cognitive Liberty and Sovereign Restitution.`,
+    cases: {
+      '658931': `Exposes how non-conviction bookings persist across WSP/SPD databases as fuel for the Extraction Bridge; prescribes RCW 10.97.060 deletion, Evidence Unit property audits, and RCW 42.56 PRA enforcement.`,
+      '658959': `Exposes lumbar puncture panel HMC-LAB-2021-0329 (87 WBCs/µL, 95% neutrophils) overridden by a speculative "neurosyphilis" label and 10-day over-detention past Apple Health discharge; prescribes RCW 71.05.217 & § 1983.`,
+      '21-1-04347-2': `Exposes multi-year RCW 10.77 tolling collapsing upon Dr. Jamie Leavey's Feb 2026 competency restoration; prescribes CrR 3.3 / State v. Hand dismissal and CrR 3.6 suppression of the iPhone 11 Pro.`,
+      '22-1-04242-3': `Exposes 10-month custody overlap with Corrections Guild CBA retention MOAs and diagnostic labeling of V2K/breach claims; prescribes CrR 4.7/Brady dismissal and Tech-Harm Forensic Intake protocols.`
+    },
+    pub: `Clinical labels ("delusional themes", "in early remission") and competency continuances appear as therapeutic care.`,
+    op: `95% neutrophilic CSF discordance, 18:1 network outdegree asymmetry, and bed-line CBA incentives drive downward derivation.`
+  }
+};
+
+let selectedStratum = `surface`;
+
+function selectStratum(layerKey) {
+  selectedStratum = layerKey;
+  [`surface`, `intermediate`, `core`].forEach(k => {
+    const btn = document.getElementById(`btn-stratum-${k}`);
+    if (btn) btn.classList.toggle(`active`, k === layerKey);
+    const grp = document.getElementById(`svg-layer-${k}`);
+    if (grp) {
+      const rect = grp.querySelector(`rect`);
+      if (rect) rect.setAttribute(`stroke-width`, k === layerKey ? `3` : `1.25`);
+      grp.style.opacity = k === layerKey ? `1` : `0.62`;
+    }
+  });
+  renderStratumInspector();
+}
+
+function renderStratumInspector() {
+  const data = STRATA_CONTENT[selectedStratum] || STRATA_CONTENT.surface;
+  const caseId = document.getElementById(`strata-case-select`).value;
+  const badge = document.getElementById(`stratum-badge`);
+  badge.textContent = data.badge;
+  badge.className = `badge-mono ${selectedStratum === `surface` ? `badge-slate` : selectedStratum === `core` ? `` : `badge-pine`}`;
+  document.getElementById(`stratum-mods`).textContent = data.mods;
+  document.getElementById(`stratum-title`).textContent = data.title;
+  document.getElementById(`stratum-desc`).textContent = data.desc;
+  document.getElementById(`stratum-case-lbl`).textContent = `Applied Cross-Section · Case #${caseId}`;
+  document.getElementById(`stratum-case-text`).textContent = data.cases[caseId] || ``;
+  document.getElementById(`stratum-pub`).textContent = data.pub;
+  document.getElementById(`stratum-op`).textContent = data.op;
+}
+
+document.addEventListener(`DOMContentLoaded`, () => {
+  selectStratum(`surface`);
+});
+</script>
+</body>
+</html>
+```[cite: 1]

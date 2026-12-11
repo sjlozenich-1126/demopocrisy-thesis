@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Institutional Failure Motifs — Demopocrisy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f1ea;
+  --paper: #faf8f3;
+  --ink: #1c1c1c;
+  --muted: #6b6860;
+  --rule: #d4cfc3;
+  --rule-strong: #1c1c1c;
+  --signal: #ff3b00;
+  --accent: #b42318;
+  --accent-soft: #fbeae8;
+  --slate: #1f4e5f;
+  --slate-soft: #e7eff2;
+  --gold: #c9a227;
+  --gold-soft: #f5e6c4;
+  --pine: #2b6e52;
+  --pine-soft: #e6f2ec;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --measure: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Strict Swiss International Style 0px geometry */
+*, *::before, *::after {
+  box-sizing: border-box;
+  border-radius: 0px !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.section {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 3.5rem var(--gutter) 4rem;
+}
+
+.sec-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.85rem;
+}
+.sec-title em { font-style: italic; }
+
+.sec-lede {
+  font-size: 1.02rem;
+  color: var(--muted);
+  max-width: 64ch;
+  margin: 0 0 2rem;
+  line-height: 1.55;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1.35rem;
+  align-items: start;
+}
+@media (max-width: 920px) {
+  .split { grid-template-columns: 1fr; }
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* ─── Matrix ─── */
+.matrix-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.matrix-table th {
+  background: var(--bg);
+  border-bottom: 1.5px solid var(--ink);
+  border-right: 1px solid var(--rule);
+  padding: 0.55rem 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+}
+.matrix-table td {
+  border-bottom: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  padding: 0.25rem;
+}
+.matrix-btn {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.25rem;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.matrix-btn:hover { border-color: var(--ink); }
+.matrix-btn.cell-active {
+  box-shadow: inset 0 0 0 2px var(--ink);
+  font-weight: 600;
+}
+.cell-strong { background: var(--accent-soft); color: var(--accent); }
+.cell-moderate { background: var(--gold-soft); color: #785008; }
+.cell-none { color: var(--muted); }
+
+/* ─── Inspector ─── */
+.inspector {
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-height: 0;
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.45rem;
+  background: var(--gold-soft);
+  color: #785008;
+  border: 1px solid rgba(120, 80, 8, 0.25);
+}
+.tag-slate { background: var(--slate-soft); color: var(--slate); border-color: rgba(31, 78, 95, 0.25); }
+.tag-brick { background: var(--accent-soft); color: var(--accent); border-color: rgba(180, 35, 24, 0.25); }
+
+.insp-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.28rem;
+  margin: 0;
+  letter-spacing: -0.015em;
+  line-height: 1.22;
+}
+.insp-desc {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.55;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+@media (max-width: 480px) { .spec-grid { grid-template-columns: 1fr; } }
+
+.spec-item {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  padding: 0.55rem 0.65rem;
+}
+.spec-key {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+}
+.spec-val { font-size: 0.82rem; font-weight: 500; }
+
+.aside-note {
+  background: var(--bg);
+  border-top: 1px solid var(--rule-strong);
+  padding: 0.85rem;
+  margin-top: auto;
+  font-size: 0.8125rem;
+  line-height: 1.48;
+}
+
+/* ─── Six-Phase Sequence ─── */
+.phase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+.phase-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--ink);
+  padding: 1rem 1.1rem;
+}
+.phase-num {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--signal);
+  font-weight: 600;
+}
+.phase-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.05rem;
+  margin: 0.2rem 0 0.4rem;
+}
+.phase-body { font-size: 0.8rem; color: var(--muted); margin: 0; line-height: 1.45; }
+</style>
+</head>
+<body>
+
+<section class="section" id="motifs">
+  <h3 class="sec-title">Institutional failure <em>motifs</em>.</h3>
+  <p class="sec-lede">Cross-reference RCW 10.77/71.05 competency loops, database lag, undocumented hospital transfers, diagnostic substitution, and tech-facilitated harassment across all audited dockets.</p>
+
+  <div class="split">
+    <div class="table-wrap">
+      <table class="matrix-table" id="motif-matrix-table">
+        <thead>
+          <tr>
+            <th style="min-width:145px;">Chronological docket</th>
+            <th>RCW 10.77 / 71.05</th>
+            <th>Database lag</th>
+            <th>Hospital transfer</th>
+            <th>Diagnostic (CSF)</th>
+            <th>Tech / discovery</th>
+          </tr>
+        </thead>
+        <tbody id="motif-matrix-body"></tbody>
+      </table>
+    </div>
+    <aside class="inspector" id="matrix-cell-inspector" aria-live="polite">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="tag tag-brick" id="cell-severity-tag">Strong Empirical Signal</span>
+        <span class="mono" style="font-size:0.7rem; color:var(--muted);" id="cell-docket-date">Mar 2021</span>
+      </div>
+      <h3 class="insp-title" id="cell-title">Case #658959 × Undocumented Hospital Transfer</h3>
+      <p class="insp-desc" id="cell-finding"></p>
+      <div class="spec-grid">
+        <div class="spec-item">
+          <span class="spec-key">Involved agencies</span>
+          <span class="spec-val" id="cell-agencies" style="font-size:0.78rem;"></span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-key">Prescribed reform</span>
+          <span class="spec-val" id="cell-reform" style="font-size:0.78rem;"></span>
+        </div>
+      </div>
+      <div class="aside-note">
+        <div style="font-family:var(--mono); font-size:0.58rem; text-transform:uppercase; color:var(--muted); margin-bottom:0.25rem;">Institutional psychoanalysis</div>
+        <p id="cell-psycho" style="margin:0; font-size:0.8rem;"></p>
+      </div>
+    </aside>
+  </div>
+
+  <div style="margin-top:2.25rem;">
+    <div style="font-family:var(--mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:0.85rem;">Six-phase institutional defense sequence</div>
+    <div class="phase-grid">
+      <div class="phase-card">
+        <div class="phase-num">PHASE 01</div>
+        <h3 class="phase-title">Narcissistic Panic</h3>
+        <p class="phase-body">Converting citizen reports of data breaches and technical anomalies into psychiatric intake categories (“delusional themes, paranoia”).</p>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">PHASE 02</div>
+        <h3 class="phase-title">Aggressive Over-Control</h3>
+        <p class="phase-body">Deploying leather restraints and involuntary RCW 71.05 holds at Harborview behind a clinical “mask of compassion.”</p>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">PHASE 03</div>
+        <h3 class="phase-title">Exploitative Normalization</h3>
+        <p class="phase-body">Metabolizing pretrial detentions into “bed-line data” to satisfy jail staffing metrics and union CBA bonus agreements.</p>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">PHASE 04</div>
+        <h3 class="phase-title">Disposal / Splitting</h3>
+        <p class="phase-body">Executing rapid 24-hour arrest/release/no-complaint cycles (#658931, #664676) to extract transactional metrics without adjudication.</p>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">PHASE 05</div>
+        <h3 class="phase-title">Intellectualized Deflection</h3>
+        <p class="phase-body">Channeling substantive legal challenges into perpetual RCW 10.77 restoration loops, substituting a “Theatre of Fairness” for trial.</p>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">PHASE 06</div>
+        <h3 class="phase-title">Paranoia &amp; Retained Control</h3>
+        <p class="phase-body">Retaining provisional diagnostic qualifiers (“in early remission”) after Dr. Leavey’s Feb 2026 restoration to keep an administrative tether.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const MOTIF_COLS = [
+  { id:`competency`, label:`RCW 10.77 / 71.05 Competency` },
+  { id:`db_lag`, label:`Database Lag & Portal Split` },
+  { id:`hospital`, label:`Undocumented Hospital Transfer` },
+  { id:`diagnostic`, label:`Diagnostic Substitution (CSF)` },
+  { id:`tech`, label:`Tech Harassment & Discovery Void` }
+];
+
+const MATRIX_DATA = [
+  { docket:`658931`, date:`Mar 7–8, 2021`, forum:`SMC`,
+    cells:{
+      competency:{ level:`none`, tag:`Not Invoked`, text:`Dismissed within 24 hours via prosecutor "No Complaint Filed" notice prior to competency track initiation.`, agencies:`SMC, KC Jail`, reform:`Cross-Database Purge`, psycho:`Phase 4 (Disposal / Splitting): rapid 24-hr arrest/release cycle.` },
+      db_lag:{ level:`strong`, tag:`Strong · Trace`, text:`Non-conviction arrest footprint permanently retained in WSP/SPD systems despite zero formal charges; ex parte NCO enforced without Miranda.`, agencies:`SPD, WSP, SMC`, reform:`RCW 10.97.060 Purge`, psycho:`Phase 3 (Exploitative Normalization): unfiled booking enters Extraction Bridge.` },
+      hospital:{ level:`none`, tag:`None`, text:`Detained ~24 hours in King County Jail without medical facility transfer.`, agencies:`King County Jail`, reform:`Real-Time Digital Tracking`, psycho:`Phase 4 (Disposal): overnight custodial intake.` },
+      diagnostic:{ level:`none`, tag:`None`, text:`No clinical CSF or competency evaluation entered on this 24-hour docket.`, agencies:`SMC`, reform:`Transparency Safeguards`, psycho:`Pre-clinical intake baseline.` },
+      tech:{ level:`strong`, tag:`Strong · Breach`, text:`Followed Jan 2021 SAO Accellion breach (1.6M+ claimants); SPD refused 911 assault/stalking logs citing pandemic closures and seized personal devices without warrant.`, agencies:`SPD, SAO/ESD`, reform:`Digital Evidence Protocols`, psycho:`Phase 1 (Narcissistic Panic): technical breach trauma sidelined at intake.` }
+    }},
+  { docket:`658959`, date:`Mar 10–Apr 15, 2021`, forum:`SMC / HMC`,
+    cells:{
+      competency:{ level:`strong`, tag:`Strong · Bypass`, text:`March 22 review cancelled after refusal of unrepresented eval; March 24 hearing held in absentia dismissing criminal charges while triggering RCW 71.05 hold.`, agencies:`SMC, Pub. Defender`, reform:`Competency Oversight`, psycho:`Phase 5 (Intellectualized Deflection): competency substituted for factual inquiry.` },
+      db_lag:{ level:`moderate`, tag:`Moderate`, text:`Modified NCO papers and exculpatory text/loan context ignored across SPD-SMC intake; missing dispatch and transfer records.`, agencies:`SPD, SMC`, reform:`Human-in-the-Loop`, psycho:`Phase 1 (Narcissistic Panic): context bypassed at booking.` },
+      hospital:{ level:`strong`, tag:`Strong · 22 Days`, text:`Orderless windowless-van transfer from jail to Harborview ER; leather restraints; forced Haloperidol/Risperdal; held 10 extra days past April 5 Apple Health discharge recommendation.`, agencies:`KC Jail, Harborview`, reform:`Judicial Signature Req.`, psycho:`Phase 2 (Aggressive Over-Control): physical restraints behind "mask of compassion."` },
+      diagnostic:{ level:`strong`, tag:`Strong · 95% CSF`, text:`Lumbar puncture HMC-LAB-2021-0329 showed 87 nucleated WBCs/µL with 95% neutrophils + negative viral/TB panels, yet assigned speculative "neurosyphilis" label.`, agencies:`Harborview Medical`, reform:`Competency Oversight`, psycho:`Phase 2 (Over-Control): neutrophilic trauma overridden by clinical label.` },
+      tech:{ level:`strong`, tag:`Strong · V2K`, text:`Reports of V2K, threatening messages, and breach spillover relabeled as "delusional themes" / "grandiosity" to justify psychiatric confinement.`, agencies:`Harborview, DPD`, reform:`Tech-Harm Forensic Intake`, psycho:`Phase 1 (Narcissistic Panic): technological disclosures coded as pathology.` }
+    }},
+  { docket:`660121`, date:`May 15–17, 2021`, forum:`SMC`,
+    cells:{
+      competency:{ level:`strong`, tag:`Strong · Limbo`, text:`Dismissed via redacted March 2021 Dr. Jennifer Savion, PsyD eval; Judge Chess entered an unexecuted "Dismiss and Refer" to Mental Health Court.`, agencies:`SMC, MHC`, reform:`Competency Oversight`, psycho:`Phase 4 (Disposal): unexecuted diversion creates residual administrative tether.` },
+      db_lag:{ level:`strong`, tag:`Strong · 48h Lag`, text:`Confirmed 48-hour municipal-county sync lag left an expired protective order active in CAD systems, triggering a multi-vehicle tactical arrest despite homeowner text invite.`, agencies:`SPD, WSP, KC Jail`, reform:`Real-Time Tracking + HITL`, psycho:`Phase 3 (Normalization): automated database fossilization executes arrest.` },
+      hospital:{ level:`none`, tag:`None`, text:`2-day King County Jail custody without inpatient hospital transfer.`, agencies:`King County Jail`, reform:`Cross-Database Purge`, psycho:`Custodial loop only.` },
+      diagnostic:{ level:`moderate`, tag:`Moderate`, text:`Relied on redacted prior-case Savion PsyD evaluation rather than evaluating homeowner text invitation or misidentified neighbor 911 call.`, agencies:`SMC, MHC`, reform:`Competency Oversight`, psycho:`Phase 5 (Deflection): recycled clinical report replaces fact-finding.` },
+      tech:{ level:`strong`, tag:`Strong · PRA Void`, text:`PRA requests to SPD and King County Jail for BWC footage, CAD dispatch logs, and booking forms were delayed, unanswered, or returned blank.`, agencies:`SPD, KC Jail`, reform:`Digital Evidence Protocols`, psycho:`Phase 1 (Opacity): evidentiary logs withheld post-dismissal.` }
+    }},
+  { docket:`21-1-04347-2`, date:`Jul 2021–Feb 2026`, forum:`KCSC`,
+    cells:{
+      competency:{ level:`strong`, tag:`Strong · 60+ Hrg`, text:`Judge Young entered ex parte Sept 13, 2021 45-day restoration order without counsel/eval; 60+ hearings over 4+ years until Dr. Leavey restored competency in Feb 2026.`, agencies:`KCSC, OCRP, DSHS`, reform:`Competency Oversight`, psycho:`Phase 6 (Paranoia & Retained Control): multi-year tolling bypasses speedy trial.` },
+      db_lag:{ level:`strong`, tag:`Strong · Portal`, text:`Washington State public portal displayed "Archived — No Docket Info" while County Clerk dockets logged 60+ active hearings and Aug 4, 2026 trial date.`, agencies:`KCSC`, reform:`Transparency Safeguards`, psycho:`Phase 5 (Theatre of Fairness): public invisibility vs. internal control.` },
+      hospital:{ level:`strong`, tag:`Strong · WSH`, text:`45-day inpatient confinement at Western State Hospital (Nov 2021–Jan 2022) preceded by 58–200 day DSHS bed-wait delays triggering Show Cause & sanctions threats.`, agencies:`WSH, DSHS, KCSC`, reform:`Competency Oversight`, psycho:`Phase 2 (Over-Control): prolonged inpatient/bed-wait custody.` },
+      diagnostic:{ level:`moderate`, tag:`Moderate`, text:`Successive 2021–2025 competency labels sustained pretrial hold until Feb 2026 Leavey evaluation confirmed intact legal capacity.`, agencies:`DSHS, Comm. House`, reform:`Competency Oversight`, psycho:`Phase 6 (Retained Control): provisional qualifiers persist post-restoration.` },
+      tech:{ level:`strong`, tag:`Strong · Seizure`, text:`Covert July 23 arrest by unidentified agents; warrantless seizure of iPhone 11 Pro; digital evidence unauthenticated across 4.5 years.`, agencies:`SPD, Mayor Office`, reform:`Digital Evidence Protocols`, psycho:`Phase 1 (Panic): digital artifacts seized without warrant or trial testing.` }
+    }},
+  { docket:`664676`, date:`Mar 30–31, 2022`, forum:`SMC`,
+    cells:{
+      competency:{ level:`moderate`, tag:`Moderate · MHC`, text:`Attempted routing of uncharged, housing-unstable defendant into Mental Health Court without a filed criminal complaint.`, agencies:`SMC, MHC`, reform:`Tech-Harm Forensic Intake`, psycho:`Phase 4 (Disposal): diversion used without probable cause.` },
+      db_lag:{ level:`strong`, tag:`Strong · Abstract`, text:`Clerical docket abstract erroneously listed 2023 incarceration dates; overnight hold converted into KCPOG bonus-negotiation bed-line metrics.`, agencies:`KC Jail, SPD`, reform:`Cross-Database Purge`, psycho:`Phase 3 (Exploitative Normalization): bookings monetized as CBA bed-line assets.` },
+      hospital:{ level:`none`, tag:`None`, text:`Overnight jail custody; dismissed unrepresented without inpatient transfer.`, agencies:`King County Jail`, reform:`Transparency Safeguards`, psycho:`Short-cycle detention extraction.` },
+      diagnostic:{ level:`moderate`, tag:`Moderate`, text:`V2K and housing-instability disclosures sidelined without formal forensic review.`, agencies:`SMC, MHC`, reform:`Tech-Harm Forensic Intake`, psycho:`Phase 1 (Panic): technical reports ignored.` },
+      tech:{ level:`strong`, tag:`Strong · V2K/CBA`, text:`Reported electronic/V2K harassment claims lacked any forensic intake protocol; detention overlapped KCPOG recruitment bonus metrics.`, agencies:`SPD, KC Jail`, reform:`Tech-Harm Forensic Intake`, psycho:`Phase 3 (Normalization): Economic Incentivization root cause.` }
+    }},
+  { docket:`22-1-04242-3`, date:`Aug 2022–Feb 2026`, forum:`KCSC`,
+    cells:{
+      competency:{ level:`strong`, tag:`Strong · 4-Yr`, text:`Sept 2022 45-day restoration order pre-signed 1 day before hearing; 283-day loop on companion 22-1-05705-7; 10+ mo hold until Feb 2026 Dr. Leavey restoration.`, agencies:`KCSC, DSHS, OCRP`, reform:`Competency Oversight`, psycho:`Phase 5 (Deflection): pre-signed template orders replace evidentiary hearing.` },
+      db_lag:{ level:`strong`, tag:`Strong · Cause n/a`, text:`Public portal listed "Cause: n/a" while operational docket held "Threats to Governor" charge across 1,300+ days.`, agencies:`KCSC, Governor`, reform:`Transparency Safeguards`, psycho:`Phase 5 (Narrative Suppression): charge masked on public layer.` },
+      hospital:{ level:`moderate`, tag:`Moderate · Wait`, text:`Consecutive inpatient restoration orders issued despite Nov 2022 court sanctions threat against DSHS for systemic bed-wait failures.`, agencies:`DSHS, WSH`, reform:`Competency Oversight`, psycho:`Phase 2 (Over-Control): accelerated pipeline despite self-documented collapse.` },
+      diagnostic:{ level:`strong`, tag:`Strong · Delusion`, text:`2022 evaluation declared incompetency due to "delusions" when defendant presented 911/real-estate correlation evidence; overturned by Feb 2026 98-min Leavey interview.`, agencies:`DSHS, KCSC`, reform:`Competency Oversight`, psycho:`Phase 6 (Retained Control): factual correlation pathologized as delusion.` },
+      tech:{ level:`strong`, tag:`Strong · 1,300d`, text:`Initiating voicemail recording, transcript, and metadata never produced across ~4 years; decoy social-worker knock bypassed electronic key-fob locks.`, agencies:`KC Prosecutor, SCIDpda`, reform:`Digital Evidence Protocols`, psycho:`Phase 1 & 5: core digital evidence withheld while uncounseled hallway interrogation used.` }
+    }},
+  { docket:`25-2-17456-5`, date:`2025–2026`, forum:`KCSC Civil`,
+    cells:{
+      competency:{ level:`none`, tag:`Civil Track`, text:`Civil unlawful detainer proceeding; downstream Telecare Corp referral noted in SNA topology.`, agencies:`SCIDpda, Telecare`, reform:`PDA Oversight`, psycho:`Secondary containment island post-pretrial isolation.` },
+      db_lag:{ level:`strong`, tag:`Strong · Ledger`, text:`Physical money orders accepted by housing management and subsequently claimed unpaid in eviction filing.`, agencies:`SCIDpda, KCSC`, reform:`PDA Oversight`, psycho:`Phase 3 (Normalization): physical payment receipts treated as invalid.` },
+      hospital:{ level:`none`, tag:`Downstream`, text:`No direct hospital transfer, though SCIDpda topology links to Telecare Corp behavioral entity.`, agencies:`SCIDpda, Telecare`, reform:`PDA Oversight`, psycho:`Housing-clinical intersection.` },
+      diagnostic:{ level:`moderate`, tag:`Moderate`, text:`Prior competency stigma carried over into civil housing posture despite 2026 restoration.`, agencies:`SCIDpda`, reform:`Transparency Safeguards`, psycho:`Phase 6 (Retained Stigma): residual clinical framing affects housing.` },
+      tech:{ level:`strong`, tag:`Strong · Timing`, text:`Eviction papers served within days of public KIRO News safety interview (retaliatory timing pattern).`, agencies:`SCIDpda`, reform:`PDA Oversight`, psycho:`Retaliatory escalation against public advocacy.` }
+    }},
+  { docket:`26-2-01443-4`, date:`Jan 2026–2027`, forum:`KCSC Civil`,
+    cells:{
+      competency:{ level:`none`, tag:`Restored`, text:`Proactive civil sovereign counter-claim filed Jan 8, 2026; competency confirmed intact in Feb 2026.`, agencies:`KCSC (Judge Darvas)`, reform:`Transparency Safeguards`, psycho:`Exit vector contesting bureaucratic unconscious.` },
+      db_lag:{ level:`moderate`, tag:`Moderate`, text:`Challenges historical parcel, covenant, and jurisdictional records across State, Port of Seattle, King County, and KCRHA.`, agencies:`State, Port, KCRHA`, reform:`Protected-Party Accountability`, psycho:`Counter-archival reclamation of public record.` },
+      hospital:{ level:`none`, tag:`None`, text:`Civil quiet title action; no clinical hold.`, agencies:`KCSC`, reform:`PDA Oversight`, psycho:`Sovereign exit.` },
+      diagnostic:{ level:`none`, tag:`None`, text:`Asserts legal standing and hereditary covenants directly.`, agencies:`KCSC`, reform:`Protected-Party Accountability`, psycho:`Rejection of diagnostic deflection.` },
+      tech:{ level:`moderate`, tag:`Moderate`, text:`Synthesizes forensic repository audit (75+ exhibits) into formal civil evidentiary posture for Jan 11, 2027 trial.`, agencies:`State, King County`, reform:`Digital Evidence Protocols`, psycho:`Counter-memory operationalization.` }
+    }},
+  { docket:`2:26-cv-0026-TL`, date:`2026`, forum:`Federal`,
+    cells:{
+      competency:{ level:`strong`, tag:`Strong · Habeas`, text:`Challenges multi-year RCW 10.77 restoration tolling, ex parte Sept 2021 order, and pre-signed Sept 2022 orders under federal due process.`, agencies:`W.D. Wash.`, reform:`Competency Oversight`, psycho:`Federal constitutional review of Theatre of Fairness.` },
+      db_lag:{ level:`strong`, tag:`Strong · § 1983`, text:`Consolidates 48-hr CAD sync lag, unpurged WSP arrest footprints, and Public Portal vs. Clerk Docket divergence.`, agencies:`W.D. Wash., WSP`, reform:`Cross-Database Purge`, psycho:`Exposes concealed operational decision layer.` },
+      hospital:{ level:`strong`, tag:`Strong · § 1983`, text:`Advances 42 U.S.C. § 1983 claims for 22-day orderless Harborview confinement, forced Haloperidol/Risperdal, and 10-day Medicaid over-detention.`, agencies:`W.D. Wash., HMC`, reform:`Judicial Signature Req.`, psycho:`Federal scrutiny of coerced treatment.` },
+      diagnostic:{ level:`strong`, tag:`Strong · CSF`, text:`Presents HMC-LAB-2021-0329 (95% neutrophils) and Feb 2026 Leavey restoration as objective proof of diagnostic substitution.`, agencies:`W.D. Wash., DSHS`, reform:`Competency Oversight`, psycho:`Evidentiary reversal of clinical labeling.` },
+      tech:{ level:`strong`, tag:`Strong · 4th Am.`, text:`Challenges warrantless iPhone 11 Pro seizure, 1,300+ days of unproduced voicemail discovery, and tech-harm intake refusal.`, agencies:`W.D. Wash., SPD`, reform:`Digital Evidence Protocols`, psycho:`Asserts Cognitive Liberty in federal forum.` }
+    }}
+];
+
+let selectedCell = { rowIdx: 1, colId: `hospital` };
+
+function renderMotifMatrix() {
+  const tbody = document.getElementById(`motif-matrix-body`);
+  if (!tbody) return;
+  tbody.innerHTML = MATRIX_DATA.map((row, rIdx) => {
+    const tds = MOTIF_COLS.map(col => {
+      const cell = row.cells[col.id];
+      const isActive = selectedCell.rowIdx === rIdx && selectedCell.colId === col.id;
+      const cls = cell.level === `strong` ? `cell-strong` : cell.level === `moderate` ? `cell-moderate` : `cell-none`;
+      return `<td><button type="button" class="matrix-btn ${cls} ${isActive ? `cell-active` : ``}" onclick="selectMatrixCell(${rIdx}, '${col.id}')"><span>${cell.tag}</span></button></td>`;
+    }).join(``);
+    return `<tr>
+      <td><div class="mono" style="font-size:0.75rem;">${row.docket}</div>
+      <div style="font-size:0.7rem; color:var(--muted);">${row.date} · ${row.forum}</div></td>
+      ${tds}
+    </tr>`;
+  }).join(``);
+  renderMatrixInspector();
+}
+
+function selectMatrixCell(rowIdx, colId) {
+  selectedCell = { rowIdx, colId };
+  renderMotifMatrix();
+}
+
+function renderMatrixInspector() {
+  const row = MATRIX_DATA[selectedCell.rowIdx];
+  const col = MOTIF_COLS.find(c => c.id === selectedCell.colId);
+  if (!row || !col) return;
+  const cell = row.cells[col.id];
+  const sevTag = document.getElementById(`cell-severity-tag`);
+  const dateEl = document.getElementById(`cell-docket-date`);
+  const titleEl = document.getElementById(`cell-title`);
+  const findEl = document.getElementById(`cell-finding`);
+  const agEl = document.getElementById(`cell-agencies`);
+  const refEl = document.getElementById(`cell-reform`);
+  const psyEl = document.getElementById(`cell-psycho`);
+  if (sevTag) {
+    sevTag.textContent = cell.level === `strong` ? `Strong Empirical Signal` : cell.level === `moderate` ? `Moderate / Contributing` : `Not Triggered`;
+    sevTag.className = `tag ${cell.level === `strong` ? `tag-brick` : cell.level === `moderate` ? `` : `tag-slate`}`;
+  }
+  if (dateEl) dateEl.textContent = `${row.date} · ${row.forum}`;
+  if (titleEl) titleEl.textContent = `Case #${row.docket} × ${col.label}`;
+  if (findEl) findEl.textContent = cell.text;
+  if (agEl) agEl.textContent = cell.agencies;
+  if (refEl) refEl.textContent = cell.reform;
+  if (psyEl) psyEl.textContent = cell.psycho;
+}
+
+document.addEventListener(`DOMContentLoaded`, () => {
+  renderMotifMatrix();
+});
+</script>
+</body>
+</html>

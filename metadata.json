@@ -1,0 +1,6 @@
+{
+  "name": "Demopocrisy: The Standard Edition",
+  "description": "A scholarly narrative thesis and archival research edition investigating due process failures, administrative substitution, and the Bureaucratic Unconscious in King County proceedings (2021–2026).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

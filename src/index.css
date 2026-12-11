@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "EB Garamond", "Garamond", "Georgia", serif;
+  --font-display: "Cormorant Garamond", "Garamond", "Georgia", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Artifact Color Scheme Tokens */
+  --color-canvas: #F5F2EB;
+  --color-paper: #FAF8F3;
+  --color-ink: #141414;
+  --color-muted: #6E6A61;
+  --color-rule: #E2DDD2;
+  --color-rule-strong: #141414;
+
+  --color-vermilion: #C84B31;
+  --color-vermilion-soft: #FBEAE6;
+  --color-brick: #B42318;
+  --color-slate: #1F4E5F;
+  --color-slate-soft: #E7EFF2;
+  --color-pine: #2B6E52;
+  --color-pine-soft: #E6F2EC;
+  --color-ochre: #785008;
+  --color-gold: #C9A227;
+  --color-ochre-soft: #F5E6C4;
+
+  --color-electric-lime: #ABD822;
+}
+
+/* Archival warm-stone texture & classical reading typography */
+body {
+  font-family: var(--font-serif);
+  background-color: #F5F2EB;
+  color: #141414;
+  background-image:
+    radial-gradient(#1F4E5F10 0.75px, transparent 0.75px),
+    radial-gradient(#7850080c 0.75px, #F5F2EB 0.75px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #1F4E5F;
+  font-family: var(--font-display);
+}
+
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 3.6rem;
+  line-height: 0.85;
+  padding-top: 4px;
+  padding-right: 8px;
+  padding-bottom: 2px;
+  color: #C84B31;
+  font-weight: 600;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar aligned with archival rule palette */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F2EB;
+  border-left: 1px solid #E2DDD2;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4CFC3;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1F4E5F;
+}
+
+/* Night study surface adaptation */
+.theme-night {
+  background-color: #141414 !important;
+  background-image: none !important;
+  color: #F5F2EB !important;
+}
+.theme-night .bg-\[\#FAF8F3\],
+.theme-night .bg-\[\#F5F2EB\] {
+  background-color: #1C1C1C !important;
+  color: #F5F2EB !important;
+}
+.theme-night .text-\[\#141414\] {
+  color: #F5F2EB !important;
+}
+.theme-night .text-\[\#6E6A61\] {
+  color: #B4AFA4 !important;
+}
+.theme-night .text-\[\#1F4E5F\] {
+  color: #7DB2C4 !important;
+}
+.theme-night .border-\[\#E2DDD2\] {
+  border-color: #2E2D29 !important;
+}
+.theme-night .border-\[\#141414\] {
+  border-color: #55524B !important;
+}
+
+/* Clean archival print formatting */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.75in 0.85in;
+  }
+
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #141414 !important;
+    font-size: 11pt !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #1F4E5F !important;
+    break-after: avoid;
+  }
+
+  p, tr, blockquote {
+    break-inside: avoid;
+  }
+
+  a, button {
+    text-decoration: none !important;
+  }
+}
