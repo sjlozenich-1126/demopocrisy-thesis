@@ -52,20 +52,20 @@ export interface Chapter {
       caption: string;
     };
   }[];
-  interactiveDiagram?: 'motifs' | 'stratigraphy' | 'telemetry' | 'network';
+  interactiveDiagram?: 'motifs' | 'bypass' | 'stratigraphy' | 'telemetry' | 'jurisprudence' | 'labAudit' | 'network' | 'reclamation';
   marginalia: Annotation[];
 }
 
 export const RESEARCH_METADATA = {
-  editionTitle: "The Standard Edition of the Complete Forensic and Psychological Works",
-  volume: "Volume XXIV (2021–2026)",
+  editionTitle: "The Comprehensive and Coherent Edition of the Forensic, Systemic, and Psychoanalytic Works",
+  volume: "Volume I (2021–2026)",
   monographTitle: "DEMOPOCRISY: Systemic Mapping and Procedural Analysis of Due Process Failures in King County Judicial Proceedings",
   subtitle: "An Empirical, Mathematical, and Comparative Analysis of Administrative Compression, Competency Restoration Loops, and Federal Constitutional Conflicts",
   author: "Shane Jonathan Lozenich",
   collective: "Demopocrisy Research Collective / Legal Systemic Mapping Group",
   date: "Revised & Expanded Edition — October 2026",
   meanDiscrepancy: 89.75,
-  casesAudited: 8,
+  casesAudited: 9,
   juryTrialsHeld: 0,
   cumulativeDetentionDays: "365+",
   noComplaintDismissals: 4,
@@ -74,7 +74,7 @@ export const RESEARCH_METADATA = {
   networkEdges: 80,
   spdCentrality: "0.0040 (Highest Betweenness)",
   colorFrequencyAnchor: "#ABD822", // Electric Lime
-  headerAccentColor: "#1F4E5F", // Artifact Slate accent
+  headerAccentColor: "#7A1F1F", // Restrained Oxblood accent
 };
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -124,7 +124,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     governingPrecedents: ["Sell v. United States, 539 U.S. 166 (2003)", "Washington v. Harper, 494 U.S. 210 (1990)", "Riggins v. Nevada, 504 U.S. 127 (1992)"],
     summary: "Following an arrest where the defendant retrieved belongings and accepted a consensual $40 loan, a stand-in defender immediately invoked competency at arraignment. After case dismissal, the defendant was subjected to an undocumented inter-agency transfer in street clothes to Harborview Hospital, physically restrained in leather straps, and injected with Haloperidol and Risperdal, triggering severe acute dystonia.",
     proceduralCollapse: "Custodial arrest with unidentified personnel in camouflage → Competency invoked as procedural shortcut → Criminal dismissal → Undocumented inter-agency hospital transfer → 22-day involuntary hold exceeding insurer release recommendations.",
-    evidentiaryLandscape: "Lumbar puncture CSF panel (HMC-LAB-2021-0329) showed 87 nucleated WBCs with 95% neutrophils—clinically indicating acute inflammation, directly contradicting the lymphocytic profile required for neurosyphilis. Yet clinicians assigned neurosyphilis, AIDS, and psychosis without confirmatory labs.",
+    evidentiaryLandscape: "Lumbar puncture CSF panel (HMC-LAB-2021-0329) showed 87 nucleated WBCs with 95% neutrophils—clinically indicating acute inflammation, directly contradicting the lymphocytic profile required for neurosyphilis. Yet clinicians assigned neurosyphilis and psychosis without confirmatory labs.",
     proposedReforms: ["Mandatory written judicial authorization for medical transfers", "Independent forensic audit of clinical overrides of biological data", "Enforceable informed-consent thresholds"],
     sourceClassification: "Official Docket"
   },
@@ -341,11 +341,11 @@ export const CHAPTERS: Chapter[] = [
     marginalia: [
       {
         id: "m-1",
-        anchorText: "Standard Edition",
+        anchorText: "collective persona",
         type: "editorial",
         note: "Editor's Note [Strachey]: Compare Freud's formulation in 'Group Psychology and the Analysis of the Ego' (1921), S.E., 18:67, wherein the collective subject reconstitutes its ego-ideal through an externalized object.",
         author: "James Strachey [Ed.]",
-        pageRef: "Vol. XXIV, p. 3"
+        pageRef: "Vol. I, p. 3"
       },
       {
         id: "m-2",
@@ -398,7 +398,7 @@ export const CHAPTERS: Chapter[] = [
         title: "II. The Paradox of the Functional Delusional",
         paragraphs: [
           "To maintain this containment loop, courts routinely bypass basic procedural safeguards. In Case No. 21-1-04347-2 SEA, Judge Melinda Young signed a 45-day inpatient restoration order in absentia without defense counsel present, an open hearing, or a prior clinical evaluation. In Case No. 22-1-04242-3 SEA, court records show a competency restoration order was pre-signed a full day prior to its scheduled judicial hearing.",
-          "This administrative machinery breaks down when subjected to rigorous clinical examination. A February 2026 forensic evaluation by DSHS evaluator Dr. Jamie Leavey (Psy.D.) demonstrated the 'paradox of the functional delusional.' Following a 98-minute clinical interview, Dr. Leavey observed linear, goal-directed speech and intact functional legal reasoning—such as understanding attorney roles, the adversarial posture of prosecution, and jury unanimity requirements. Despite peripheral grandiose beliefs (such as ancestral ties to the Declaration of Independence or a 'Hohenstein-Nixon' estate), Dr. Leavey formally evaluated the subject as legally competent, proving that unusual beliefs do not equate to legal incompetence."
+          "This administrative machinery breaks down when subjected to rigorous clinical examination. A February 2026 forensic evaluation by DSHS evaluator Dr. Jamie Leavey (Psy.D.) demonstrated the 'paradox of the functional delusional.' Following a 98-minute clinical interview, Dr. Leavey observed linear, goal-directed speech and intact functional legal reasoning—such as understanding attorney roles, the adversarial posture of prosecution, and jury unanimity requirements. Dr. Leavey formally evaluated the subject as legally competent, proving that unusual beliefs do not equate to legal incompetence."
         ]
       },
       {
@@ -409,6 +409,7 @@ export const CHAPTERS: Chapter[] = [
         ]
       }
     ],
+    interactiveDiagram: "bypass",
     marginalia: [
       {
         id: "m-5",
@@ -481,7 +482,7 @@ export const CHAPTERS: Chapter[] = [
         type: "editorial",
         note: "Editor's Note [Strachey]: Note the archaeological metaphor, conscious of Freud's famous comparison of psychoanalytic reconstruction to the excavation of buried Troy in 'Studies on Hysteria' (1895).",
         author: "James Strachey [Ed.]",
-        pageRef: "Vol. XXIV, p. 19"
+        pageRef: "Vol. I, p. 19"
       },
       {
         id: "m-9",
@@ -582,6 +583,7 @@ export const CHAPTERS: Chapter[] = [
         ]
       }
     ],
+    interactiveDiagram: "jurisprudence",
     marginalia: [
       {
         id: "m-12",
@@ -624,19 +626,19 @@ export const CHAPTERS: Chapter[] = [
             ["CSF Cell Count & Differential", "87 nucleated cells/μL, 95% Neutrophils", "Lymphocytic predominance (< 5 WBCs normal)", "Contradicts neurosyphilis; indicates acute bacterial inflammation or traumatic tap."],
             ["CSF Glucose & Protein", "Glucose 62 mg/dL (Normal); Protein 47 mg/dL", "Low glucose in bacterial meningitis; elevated protein in neurosyphilis", "Normal glucose argues against bacterial meningitis; mild protein is non-specific."],
             ["CSF Serology / VDRL", "Positive 1:4; FTA-ABS Reactive", "Specific treponemal reaction", "Lab note explicitly warns: antibodies may reflect blood contamination or blood-brain barrier breakdown."],
-            ["Infectious PCR Panels", "Varicella, HSV-1/2, TB, AFB: All Negative", "Negative baseline", "Ruled out systemic active viral/mycobacterial central nervous system infection."],
-            ["HIV Confirmatory Status", "No HIV antibody test, No CD4 count, No viral load", "Confirmatory Western blot / 4th Gen EIA", "AIDS diagnosis assigned on problem list with zero supporting diagnostic records."]
+            ["Infectious PCR Panels", "Varicella, HSV-1/2, TB, AFB: All Negative", "Negative baseline", "Ruled out systemic active viral/mycobacterial central nervous system infection."]
           ]
         }
       },
       {
         title: "II. Diagnostic Inflation and Legal Incompetency",
         paragraphs: [
-          "The medical record shows a clear pattern of diagnostic inflation: (1) A neurosyphilis diagnosis based on tests that the lab itself warned were subject to false-positive interpretation; (2) An AIDS diagnosis without any HIV confirmatory testing; (3) A sepsis diagnosis without evidence of infection or organ dysfunction; (4) A psychosis diagnosis without documented psychiatric evaluation or toxicology; and (5) Aggressive treatment (penicillin, antipsychotics, antiretrovirals) based on incomplete or contradictory data.",
+          "The medical record shows a clear pattern of diagnostic inflation: (1) A neurosyphilis diagnosis based on tests that the lab itself warned were subject to false-positive interpretation; (2) A sepsis diagnosis without evidence of infection or organ dysfunction; (3) A psychosis diagnosis without documented psychiatric evaluation or toxicology; and (4) Aggressive treatment (penicillin, antipsychotics) based on incomplete or contradictory data.",
           "Crucially, these unsubstantiated clinical diagnoses were immediately fed back into municipal and superior court files. Under the doctrine of Epistemic Inversion, the court accepted the clinical narrative of severe neuropsychiatric disorder without examining the contradictory underlying laboratory data, cementing the subject's legal incompetency."
         ]
       }
     ],
+    interactiveDiagram: "labAudit",
     marginalia: [
       {
         id: "m-14",
@@ -743,6 +745,7 @@ export const CHAPTERS: Chapter[] = [
         ]
       }
     ],
+    interactiveDiagram: "reclamation",
     marginalia: [
       {
         id: "m-18",
@@ -758,7 +761,7 @@ export const CHAPTERS: Chapter[] = [
         type: "editorial",
         note: "Editor's Note [Strachey]: Evoking Plato's Phaedrus dialogue (the charioteer steering the two horses of the soul), here translated into the subject governing their own legal record rather than submitting to bureaucratic processing.",
         author: "James Strachey [Ed.]",
-        pageRef: "Vol. XXIV, p. 81"
+        pageRef: "Vol. I, p. 81"
       }
     ]
   }

@@ -8,152 +8,128 @@ interface HeaderProps {
   marginaliaCount: number;
 }
 
+const NAV_ITEMS = [
+  { id: 'frontispiece', label: 'Frontispiece', folio: 'p. 1 — Front page' },
+  { id: 'chapters', label: 'Monograph', folio: '§ 01 — The monograph' },
+  { id: 'analysis', label: 'Case Analysis', folio: '§ 02 — Case dossiers' },
+  { id: 'filings', label: 'Court Filings', folio: '§ 03 — Filed records' },
+  { id: 'stratigraphy', label: 'Atlas', folio: '§ 04 — Plate atlas' },
+  { id: 'concordance', label: 'Concordance', folio: '§ 05 — Apparatus' },
+];
+
 export const Header: React.FC<HeaderProps> = ({
   currentTab,
   onSelectTab,
   onOpenSearch,
 }) => {
+  const activeFolio =
+    NAV_ITEMS.find((n) => n.id === currentTab)?.folio || 'p. 1 — Front page';
+
   return (
-    <header className="no-print sticky top-0 z-40 bg-[#FAF8F3]/95 backdrop-blur-sm border-b border-[#141414] px-6 py-3 transition-colors">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-6">
-        {/* Zone 1: Brand wordmark / Volume Title */}
-        <div className="flex items-center gap-3 shrink-0">
+    <header className="no-print sticky top-0 z-40 bg-[#F4F1EA]/90 backdrop-blur-md transition-colors">
+      {/* Main Header Bar (64px matching Framer Desktop bar) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4 sm:gap-6">
+        {/* Left: Twin-stroke brand mark + Newsreader wordmark + Oxblood superscript edition */}
+        <div className="flex items-center gap-6 lg:gap-9 min-w-0">
           <button
+            type="button"
             onClick={() => onSelectTab('frontispiece')}
-            className="text-left group cursor-pointer focus:outline-none"
-            title="Return to Standard Edition Frontispiece"
+            className="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none min-w-0 shrink-0"
+            title="The Comprehensive and Coherent Edition of the Forensic, Systemic, and Psychoanalytic Works Volume I"
           >
-            <span className="block text-[10px] font-mono uppercase tracking-[0.16em] text-[#C84B31] font-semibold">
-              The Standard Edition · Vol. XXIV
+            {/* Slanted parallel twin strokes (13.3deg) */}
+            <span className="flex items-center gap-[3.5px] shrink-0" aria-hidden="true">
+              <span className="block w-[2px] h-4 bg-[#141414] rotate-[13.3deg] origin-center" />
+              <span className="block w-[2px] h-4 bg-[#141414] rotate-[13.3deg] origin-center" />
             </span>
-            <span className="font-display text-xl tracking-tight text-[#141414] group-hover:text-[#1F4E5F] transition-colors font-semibold">
-              DEMOPOCRISY
+
+            <span className="flex items-start gap-1">
+              <span className="font-display text-[21px] sm:text-[23px] tracking-[-0.03em] text-[#141414] leading-none font-normal">
+                Demopocrisy
+              </span>
+              <span className="font-sans text-[10.5px] font-semibold tracking-[0.09em] uppercase text-[#7A1F1F] leading-none mt-0.5">
+                I
+              </span>
             </span>
           </button>
+
+          {/* Center-Left Inline Nav Links */}
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-6 font-sans text-[13px] font-medium">
+            {NAV_ITEMS.map((item) => {
+              const isActive = currentTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onSelectTab(item.id)}
+                  className={`relative whitespace-nowrap shrink-0 py-1 transition-colors cursor-pointer ${
+                    isActive
+                      ? 'text-[#141414]'
+                      : 'text-[#5E5B55] hover:text-[#141414]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span
+                    className={`absolute left-0 right-0 -bottom-[1px] h-[1.5px] transition-opacity ${
+                      isActive ? 'bg-[#7A1F1F] opacity-100' : 'bg-[#141414] opacity-0'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </nav>
         </div>
 
-        {/* Zone 2: Navigation Links (Single line, 7 items, clean editorial rules) */}
-        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[13px] font-serif">
-          <button
-            onClick={() => onSelectTab('frontispiece')}
-            className={`whitespace-nowrap shrink-0 transition-colors pb-0.5 border-b-2 cursor-pointer ${
-              currentTab === 'frontispiece'
-                ? 'border-[#C84B31] text-[#141414] font-semibold'
-                : 'border-transparent text-[#6E6A61] hover:text-[#141414]'
-            }`}
-          >
-            Frontispiece
-          </button>
+        {/* Right: Active Folio indicator + Sharp Ink Search Action */}
+        <div className="flex items-center gap-4 shrink-0">
+          <span className="hidden xl:inline-block font-serif italic text-[13px] text-[#5E5B55] whitespace-nowrap">
+            {activeFolio}
+          </span>
 
           <button
-            onClick={() => onSelectTab('chapters')}
-            className={`whitespace-nowrap shrink-0 transition-colors pb-0.5 border-b-2 cursor-pointer ${
-              currentTab === 'chapters'
-                ? 'border-[#C84B31] text-[#141414] font-semibold'
-                : 'border-transparent text-[#6E6A61] hover:text-[#141414]'
-            }`}
-          >
-            Monograph
-          </button>
-
-          <button
-            onClick={() => onSelectTab('analysis')}
-            className={`whitespace-nowrap shrink-0 transition-colors pb-0.5 border-b-2 cursor-pointer ${
-              currentTab === 'analysis'
-                ? 'border-[#C84B31] text-[#141414] font-semibold'
-                : 'border-transparent text-[#6E6A61] hover:text-[#141414]'
-            }`}
-          >
-            Case Analysis
-          </button>
-
-          <button
-            onClick={() => onSelectTab('filings')}
-            className={`whitespace-nowrap shrink-0 transition-colors pb-0.5 border-b-2 cursor-pointer ${
-              currentTab === 'filings'
-                ? 'border-[#C84B31] text-[#141414] font-semibold'
-                : 'border-transparent text-[#6E6A61] hover:text-[#141414]'
-            }`}
-          >
-            Court Filings
-          </button>
-
-          <button
-            onClick={() => onSelectTab('cases')}
-            className={`whitespace-nowrap shrink-0 transition-colors pb-0.5 border-b-2 cursor-pointer ${
-              currentTab === 'cases'
-                ? 'border-[#C84B31] text-[#141414] font-semibold'
-                : 'border-transparent text-[#6E6A61] hover:text-[#141414]'
-            }`}
-          >
-            Case Vault
-          </button>
-
-          <button
-            onClick={() => onSelectTab('stratigraphy')}
-            className={`whitespace-nowrap shrink-0 transition-colors pb-0.5 border-b-2 cursor-pointer ${
-              currentTab === 'stratigraphy'
-                ? 'border-[#C84B31] text-[#141414] font-semibold'
-                : 'border-transparent text-[#6E6A61] hover:text-[#141414]'
-            }`}
-          >
-            Atlas
-          </button>
-
-          <button
-            onClick={() => onSelectTab('concordance')}
-            className={`whitespace-nowrap shrink-0 transition-colors pb-0.5 border-b-2 cursor-pointer ${
-              currentTab === 'concordance'
-                ? 'border-[#C84B31] text-[#141414] font-semibold'
-                : 'border-transparent text-[#6E6A61] hover:text-[#141414]'
-            }`}
-          >
-            Concordance
-          </button>
-        </nav>
-
-        {/* Zone 3: Primary Action / Research Search */}
-        <div className="flex items-center gap-3 shrink-0">
-          <button
+            type="button"
             onClick={onOpenSearch}
-            className="flex items-center gap-2 px-3.5 py-1.5 text-xs font-mono text-[#141414] bg-[#F5F2EB] hover:bg-[#EBE6DC] border border-[#141414] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="flex items-center gap-2 px-3.5 sm:px-4 h-9 sm:h-10 text-[12.5px] font-sans font-medium text-[#F4F1EA] bg-[#141414] hover:bg-[#7A1F1F] border border-[#141414] hover:border-[#7A1F1F] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             aria-label="Open Scholarly Concordance Search"
           >
-            <Search className="w-3.5 h-3.5 text-[#C84B31]" />
-            <span className="hidden sm:inline font-medium uppercase tracking-[0.04em]">
-              Concordance
-            </span>
-            <span className="sm:hidden font-medium uppercase">Search</span>
-            <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-[#FAF8F3] text-[#6E6A61] border border-[#E2DDD2]">
+            <Search className="w-3.5 h-3.5 shrink-0" />
+            <span className="hidden sm:inline">Search archive</span>
+            <span className="sm:hidden">Search</span>
+            <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-[#F4F1EA]/15 text-[#F4F1EA] border border-[#F4F1EA]/25 leading-none">
               ⌘K
             </kbd>
           </button>
         </div>
       </div>
 
-      {/* Responsive mobile nav bar */}
-      <div className="lg:hidden flex items-center gap-4 overflow-x-auto pt-2.5 mt-2.5 border-t border-[#E2DDD2] text-xs font-serif">
-        {[
-          { id: 'frontispiece', label: 'Frontispiece' },
-          { id: 'chapters', label: 'Monograph' },
-          { id: 'analysis', label: 'Case Analysis' },
-          { id: 'filings', label: 'Court Filings' },
-          { id: 'cases', label: 'Case Vault' },
-          { id: 'stratigraphy', label: 'Atlas' },
-          { id: 'concordance', label: 'Concordance' },
-        ].map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => onSelectTab(tab.id)}
-            className={`whitespace-nowrap shrink-0 pb-1 border-b-2 cursor-pointer ${
-              currentTab === tab.id
-                ? 'border-[#C84B31] text-[#141414] font-semibold'
-                : 'border-transparent text-[#6E6A61]'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
+      {/* Responsive Tablet / Mobile Navigation Strip */}
+      <div className="lg:hidden border-t border-[#D9D4C7] px-4 sm:px-8">
+        <div className="max-w-7xl mx-auto flex items-center gap-5 overflow-x-auto py-2 text-[12.5px] font-sans font-medium">
+          {NAV_ITEMS.map((tab) => {
+            const isActive = currentTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => onSelectTab(tab.id)}
+                className={`whitespace-nowrap shrink-0 pb-1 border-b-[1.5px] transition-colors cursor-pointer ${
+                  isActive
+                    ? 'border-[#7A1F1F] text-[#141414]'
+                    : 'border-transparent text-[#5E5B55] hover:text-[#141414]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Signature Broadsheet Double Hairline Rule */}
+      <div className="w-full pointer-events-none" aria-hidden="true">
+        <div className="border-t-[2px] border-[#141414]" />
+        <div className="h-[2px] bg-transparent" />
+        <div className="border-b border-[#141414]" />
       </div>
     </header>
   );

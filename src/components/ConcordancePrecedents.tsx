@@ -65,28 +65,28 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
   ];
 
   return (
-    <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 font-serif text-[#141414]">
-      {/* Title */}
+    <div className="max-w-7xl mx-auto py-6 sm:py-10 px-4 sm:px-6 font-serif text-[#141414]">
+      {/* Title (Space 2 Broadsheet Header) */}
       <div className="border-b border-[#141414] pb-6 mb-8">
-        <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#C84B31] font-semibold mb-2">
-          Critical Apparatus · Vol. XXIV Reference Section
+        <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#7A1F1F] font-semibold mb-2">
+          Critical Apparatus · Volume I Reference Section
         </p>
-        <h1 className="text-2xl sm:text-4xl font-display text-[#1F4E5F] font-medium tracking-tight mb-3">
+        <h1 className="text-3xl sm:text-4xl font-display text-[#141414] font-light tracking-[-0.015em] mb-3">
           Concordance, Legal Precedents &amp; Reform Directives
         </h1>
-        <p className="text-sm italic text-[#6E6A61] max-w-3xl leading-relaxed">
+        <p className="text-sm sm:text-base italic text-[#5E5B55] max-w-3xl leading-relaxed">
           The scholarly collation apparatus of the Demopocrisy thesis, documenting key epistemological terms, federal Supreme Court constitutional baselines, and five statutory reform directives designed to dismantle administrative substitution.
         </p>
       </div>
 
       {/* Tabs */}
-      <div className="no-print flex flex-wrap items-center gap-2 mb-8 border-b border-[#E2DDD2] pb-4 text-xs">
+      <div className="no-print flex flex-wrap items-center gap-2 mb-8 border-b border-[#D9D4C7] pb-4 text-xs">
         <button
           onClick={() => setActiveTab('concordance')}
-          className={`flex items-center gap-2 px-4 py-2 border font-mono text-[11px] uppercase tracking-[0.04em] transition-colors cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2 border font-sans text-[11px] uppercase tracking-[0.07em] transition-colors cursor-pointer ${
             activeTab === 'concordance'
-              ? 'bg-[#141414] border-[#141414] text-[#FAF8F3] font-semibold'
-              : 'bg-[#FAF8F3] border-[#141414] text-[#141414] hover:bg-[#EBE6DC]'
+              ? 'bg-[#141414] border-[#141414] text-[#FAF8F4] font-medium'
+              : 'bg-[#FAF8F4] border-[#D9D4C7] text-[#5E5B55] hover:text-[#141414] hover:border-[#141414]'
           }`}
         >
           <BookMarked className="w-3.5 h-3.5" />
@@ -95,10 +95,10 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
 
         <button
           onClick={() => setActiveTab('precedents')}
-          className={`flex items-center gap-2 px-4 py-2 border font-mono text-[11px] uppercase tracking-[0.04em] transition-colors cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2 border font-sans text-[11px] uppercase tracking-[0.07em] transition-colors cursor-pointer ${
             activeTab === 'precedents'
-              ? 'bg-[#141414] border-[#141414] text-[#FAF8F3] font-semibold'
-              : 'bg-[#FAF8F3] border-[#141414] text-[#141414] hover:bg-[#EBE6DC]'
+              ? 'bg-[#141414] border-[#141414] text-[#FAF8F4] font-medium'
+              : 'bg-[#FAF8F4] border-[#D9D4C7] text-[#5E5B55] hover:text-[#141414] hover:border-[#141414]'
           }`}
         >
           <Scale className="w-3.5 h-3.5" />
@@ -107,10 +107,10 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
 
         <button
           onClick={() => setActiveTab('reforms')}
-          className={`flex items-center gap-2 px-4 py-2 border font-mono text-[11px] uppercase tracking-[0.04em] transition-colors cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2 border font-sans text-[11px] uppercase tracking-[0.07em] transition-colors cursor-pointer ${
             activeTab === 'reforms'
-              ? 'bg-[#141414] border-[#141414] text-[#FAF8F3] font-semibold'
-              : 'bg-[#FAF8F3] border-[#141414] text-[#141414] hover:bg-[#EBE6DC]'
+              ? 'bg-[#141414] border-[#141414] text-[#FAF8F4] font-medium'
+              : 'bg-[#FAF8F4] border-[#D9D4C7] text-[#5E5B55] hover:text-[#141414] hover:border-[#141414]'
           }`}
         >
           <ShieldCheck className="w-3.5 h-3.5" />
@@ -124,31 +124,31 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
           {CONCORDANCE_TERMS.map((item) => (
             <div
               key={item.term}
-              className="p-5 border border-[#141414] bg-[#FAF8F3] flex flex-col justify-between"
+              className="p-4 sm:p-5 border border-[#D9D4C7] border-t-[2px] border-t-[#141414] bg-[#FAF8F4] flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between text-xs text-[#6E6A61] mb-1.5">
-                  <span className="font-mono text-[10.5px] uppercase tracking-wider font-semibold text-[#785008]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5E5B55] mb-1.5">
+                  <span className="font-sans text-[10.5px] uppercase tracking-[0.08em] font-semibold text-[#5E5B55]">
                     {item.category}
                   </span>
-                  <span className="font-mono text-[10.5px] bg-[#E7EFF2] px-2 py-0.5 border border-[#1F4E5F]/25 text-[#1F4E5F] font-medium tabular-nums">
+                  <span className="font-mono text-[10.5px] bg-[#ECE8DD] px-2 py-0.5 border border-[#D9D4C7] text-[#141414] font-medium tabular-nums">
                     {item.count} occurrences
                   </span>
                 </div>
 
-                <h3 className="text-xl font-display font-semibold text-[#1F4E5F] mb-2">
+                <h3 className="text-xl font-display font-normal text-[#141414] mb-2">
                   {item.term}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-[#141414] leading-relaxed text-justify mb-4">
+                <p className="text-xs sm:text-sm text-[#141414] leading-relaxed text-left sm:text-justify mb-4">
                   {item.definition}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[#E2DDD2] flex items-center justify-between text-xs">
+              <div className="pt-3 border-t border-[#D9D4C7] flex items-center justify-between text-xs">
                 <button
                   onClick={() => onSelectTermQuery(item.term)}
-                  className="text-[#C84B31] hover:text-[#141414] underline font-medium cursor-pointer"
+                  className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#7A1F1F] hover:text-[#141414] underline underline-offset-4 font-medium cursor-pointer"
                 >
                   Locate all passages in text →
                 </button>
@@ -164,41 +164,41 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
           {PRECEDENT_AUTHORITIES.map((pr) => (
             <div
               key={pr.caseName}
-              className="p-5 border border-[#141414] bg-[#FAF8F3] space-y-3"
+              className="p-4 sm:p-5 border border-[#D9D4C7] border-t-[2px] border-t-[#141414] bg-[#FAF8F4] space-y-3"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E2DDD2] pb-2">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#D9D4C7] pb-2">
                 <div>
-                  <h3 className="text-lg font-display font-bold text-[#1F4E5F]">
+                  <h3 className="text-lg font-display font-medium text-[#141414]">
                     {pr.caseName}
                   </h3>
-                  <span className="text-xs font-mono text-[#785008] font-medium">{pr.citation}</span>
+                  <span className="text-xs font-mono text-[#5E5B55] font-medium">{pr.citation}</span>
                 </div>
 
-                <span className="px-2.5 py-1 text-[11px] font-mono bg-[#FBEAE6] border border-[#C84B31]/30 text-[#C84B31] font-semibold self-start sm:self-center">
+                <span className="px-2.5 py-1 text-[10.5px] font-sans uppercase tracking-[0.07em] bg-[#EFE3DF] border border-[#7A1F1F]/30 text-[#7A1F1F] font-semibold self-start sm:self-center">
                   {pr.axis}
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#141414] leading-relaxed text-justify">
-                <strong className="text-[#1F4E5F]">Controlling Constitutional Doctrine:</strong> {pr.rule}
+              <p className="text-xs sm:text-sm text-[#141414] leading-relaxed text-left sm:text-justify">
+                <strong className="text-[#141414]">Controlling Constitutional Doctrine:</strong> {pr.rule}
               </p>
 
-              <div className="pt-2 flex items-center justify-between text-xs text-[#6E6A61]">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5E5B55]">
                 <span>
                   King County conflict: <em>Bypassed through clinical substitution or administrative backlog</em>
                 </span>
                 <button
                   onClick={() => handleCopyCitation(pr.caseName, `${pr.caseName}, ${pr.citation}`)}
-                  className="flex items-center gap-1 font-mono text-[11px] text-[#141414] hover:text-[#C84B31] cursor-pointer font-medium"
+                  className="flex items-center gap-1 font-sans text-[11px] uppercase tracking-[0.06em] text-[#141414] hover:text-[#7A1F1F] cursor-pointer font-medium"
                 >
                   {copiedCite === pr.caseName ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-[#2B6E52]" />
-                      <span className="text-[#2B6E52]">Copied</span>
+                      <Check className="w-3.5 h-3.5 text-[#141414]" />
+                      <span className="text-[#141414]">Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 text-[#785008]" />
+                      <Copy className="w-3.5 h-3.5 text-[#7A1F1F]" />
                       <span>Copy Citation</span>
                     </>
                   )}
@@ -212,11 +212,11 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
       {/* TAB 3: STATUTORY REFORMS */}
       {activeTab === 'reforms' && (
         <div className="space-y-6">
-          <div className="bg-[#FAF8F3] border border-[#141414] border-t-2 border-t-[#2B6E52] p-5">
-            <h2 className="text-xs font-mono uppercase tracking-wider font-semibold text-[#2B6E52] mb-1">
+          <div className="bg-[#FAF8F4] border border-[#D9D4C7] border-t-2 border-t-[#141414] p-5">
+            <h2 className="text-[11px] font-sans uppercase tracking-[0.09em] font-semibold text-[#141414] mb-1">
               Legislative &amp; Policy Reform Directives
             </h2>
-            <p className="text-xs sm:text-sm text-[#6E6A61] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#5E5B55] leading-relaxed">
               These five concrete legislative proposals are directly derived from the failure modes mapped across the King County case network. They establish statutory boundaries to eliminate administrative shortcuts and ensure constitutional compliance.
             </p>
           </div>
@@ -225,27 +225,27 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
             {statutoryReforms.map((ref) => (
               <div
                 key={ref.num}
-                className="p-6 border border-[#141414] bg-[#FAF8F3] space-y-3"
+                className="p-4 sm:p-6 border border-[#D9D4C7] border-t-[2px] border-t-[#141414] bg-[#FAF8F4] space-y-3"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2DDD2] pb-2">
-                  <span className="text-xs font-mono font-bold text-[#C84B31]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D9D4C7] pb-2">
+                  <span className="text-[11px] font-mono font-bold text-[#7A1F1F]">
                     DIRECTIVE {ref.num} OF 5
                   </span>
-                  <span className="text-xs font-serif italic text-[#6E6A61]">
+                  <span className="text-xs font-serif italic text-[#5E5B55]">
                     {ref.statute}
                   </span>
                 </div>
 
-                <h3 className="text-xl font-display font-semibold text-[#1F4E5F]">
+                <h3 className="text-xl font-display font-normal text-[#141414]">
                   {ref.title}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-[#141414] leading-relaxed text-justify">
+                <p className="text-xs sm:text-sm text-[#141414] leading-relaxed text-left sm:text-justify">
                   {ref.description}
                 </p>
 
-                <div className="p-3 bg-[#F5F2EB] border border-[#E2DDD2] text-xs text-[#141414]">
-                  <strong className="text-[#1F4E5F]">Targeted Case Breakdown:</strong> {ref.addressedFailure}
+                <div className="p-3 bg-[#ECE8DD]/65 border border-[#D9D4C7] text-xs text-[#141414]">
+                  <strong className="text-[#7A1F1F]">Targeted Case Breakdown:</strong> {ref.addressedFailure}
                 </div>
               </div>
             ))}

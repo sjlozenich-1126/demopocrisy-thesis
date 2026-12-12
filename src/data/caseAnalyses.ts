@@ -37,7 +37,10 @@ export interface CaseAnalysisDossier {
   narrativeSections: CaseNarrativeSection[];
   citations: CaseLegalCitation[];
   relatedChapterIndices: number[];
-  discrepancyScore?: number;
+  discrepancyScore: number;
+  operationalPipeline: string;
+  governingFederalPrecedents: string[];
+  prescribedStatutoryReforms: string[];
 }
 
 export const CASE_ANALYSES: CaseAnalysisDossier[] = [
@@ -57,6 +60,17 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
     closureDate: '6/12/2021',
     finalDisposition: 'Case Dismissed, No Complaint Filed',
     discrepancyScore: 88,
+    operationalPipeline:
+      'Arrest → In-custody booking → Arraignment → No complaint filed → Dismissal without prejudice → Permanent uncorrected database arrest trace.',
+    governingFederalPrecedents: [
+      'Gerstein v. Pugh, 420 U.S. 103 (1975)',
+      'County of Riverside v. McLaughlin, 500 U.S. 44 (1991)',
+    ],
+    prescribedStatutoryReforms: [
+      'Real-time digital booking-to-prosecutor tracking',
+      '48-hour mandatory automatic release triggers',
+      'Automatic database purge following no-complaint dismissals',
+    ],
     relatedChapterIndices: [0, 1, 2],
     executiveSummary: [
       'In March 2021, Shane Jonathan Lozenich was arrested in Seattle for an alleged violation of a domestic-violence no-contact order, held overnight in King County Jail, and brought before Judge Catherine McDowall for an in-custody arraignment. The Seattle City Attorney’s Office never filed a formal criminal complaint. The case was dismissed without prejudice, and the matter was closed on the docket on June 12, 2021. What remains is an arrest record without an underlying charging instrument.',
@@ -141,20 +155,6 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
           'The City of Seattle v. Shane Lozenich is a case study in procedural incompleteness rather than contested adjudication. An individual was taken into custody, processed, and held overnight on an alleged violation of a no-contact order; the prosecuting authority never filed the instrument that would have given that custody a formal legal foundation; the court dismissed the matter; and an arrest record remained. The surrounding context of pandemic constraints, a major data breach, and prior undocumented reports of harm supplies the conditions under which such an outcome became possible. The record that exists is defined as much by what was never written down as by what was.',
           'This analysis is drawn from the available court docket information, contemporaneous accounts, and the procedural posture of the case as closed on June 12, 2021. It is offered for public examination of the institutional and due-process questions the episode continues to raise.'
         ]
-      },
-      {
-        number: '08',
-        title: 'Controlling Case Law & Statutory Authorities',
-        paragraphs: [
-          'Payton v. New York, 445 U.S. 573 (1980): Establishes that the Fourth Amendment prohibits police from making a warrantless and nonconsensual entry into a suspect’s home or private bedroom to make a routine felony or misdemeanor arrest absent exigent circumstances.',
-          'Riley v. California, 573 U.S. 373 (2014): Holds that law enforcement officers generally may not search or retain digital information on a cell phone or electronic communications device seized incident to an arrest without first obtaining a valid search warrant supported by probable cause.',
-          'State v. Ferrier, 136 Wn.2d 103, 960 P.2d 927 (1998): Under Article I, Section 7 of the Washington Constitution (which provides broader privacy protections than the Fourth Amendment), officers entering a private residence without a warrant must inform the resident of the right to refuse, revoke, or limit consent.',
-          'Gerstein v. Pugh, 420 U.S. 103 (1975) & County of Riverside v. McLaughlin, 500 U.S. 44 (1991): Requires a prompt judicial determination of probable cause as a prerequisite to extended restraint of liberty following a warrantless arrest.',
-          'Miranda v. Arizona, 384 U.S. 436 (1966): Prohibits the admission of statements stemming from custodial interrogation unless law enforcement first administers procedural safeguards advising the suspect of the right to remain silent and the right to counsel.',
-          'Gideon v. Wainwright, 372 U.S. 335 (1963) & Rothgery v. Gillespie County, 554 U.S. 191 (2008): Guarantees the right to effective assistance of counsel at critical stages of criminal proceedings, including initial in-custody appearances and arraignments.',
-          'Mathews v. Eldridge, 424 U.S. 319 (1976): Governs procedural due process balancing, requiring meaningful notice and an opportunity to be heard before the state permanently or substantially deprives an individual of liberty or property interests (including residential tenancy).',
-          'Yick Wo v. Hopkins, 118 U.S. 356 (1886): Establishes that facially neutral laws administered with an “unequal hand” or selective enforcement violate the Equal Protection Clause.'
-        ]
       }
     ],
     citations: [
@@ -223,7 +223,19 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
     custodyDates: '3/10/2021–3/24/2021',
     closureDate: '6/26/2021',
     finalDisposition: 'Case Dismissed w/o Prejudice',
-    discrepancyScore: 95,
+    discrepancyScore: 92,
+    operationalPipeline:
+      'Custodial arrest with unidentified personnel in camouflage → Competency invoked as procedural shortcut → Criminal dismissal → Undocumented inter-agency hospital transfer → 22-day involuntary hold exceeding insurer release recommendations.',
+    governingFederalPrecedents: [
+      'Sell v. United States, 539 U.S. 166 (2003)',
+      'Washington v. Harper, 494 U.S. 210 (1990)',
+      'Riggins v. Nevada, 504 U.S. 127 (1992)',
+    ],
+    prescribedStatutoryReforms: [
+      'Mandatory written judicial authorization for medical transfers',
+      'Independent forensic audit of clinical overrides of biological data',
+      'Enforceable informed-consent thresholds',
+    ],
     relatedChapterIndices: [0, 1, 2, 3, 5],
     executiveSummary: [
       'In March 2021, Shane Jonathan Lozenich was arrested near his former residence in Seattle for an alleged violation of a domestic-violence no-contact order and theft. The arrest was marked by the presence of an unidentified individual in full military camouflage, officers on scene who did not match those listed on the police report, and an unexplained one-hour detention in a fenced police vehicle lot before booking at King County Jail. The underlying facts, as described in the record and related accounts, involved a text message from a former roommate asking when belongings would be retrieved and a consensual $40 loan.',
@@ -316,29 +328,6 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
         paragraphs: [
           'Case No. 658959 occupies a hybrid institutional nexus linking Seattle Police Department field operations, King County Jail, Seattle Municipal Court, Harborview Medical Center / UW Medicine, and state Medicaid oversight. It demonstrates the practical consequences of incomplete documentation at the boundary between criminal process and involuntary psychiatric confinement. The episode occurred against the backdrop of pandemic administrative compression, a major state data breach affecting the defendant, and heightened public-health anxiety. The result was a short criminal detention unsupported by a filed complaint, followed by a longer medical detention whose statutory and constitutional underpinnings remain incompletely documented in the public record.'
         ]
-      },
-      {
-        number: '06',
-        title: 'Controlling Case Law & Statutory Authorities',
-        paragraphs: [
-          'Mullane v. Central Hanover Bank & Trust Co., 339 U.S. 306 (1950): Due process requires notice reasonably calculated to apprise interested parties.',
-          'Cole v. Arkansas, 333 U.S. 196 (1948): Notice of specific charges is a fundamental due process guarantee.',
-          'Dusky v. United States, 362 U.S. 402 (1960): Standard for mental competency to stand trial.',
-          'Drope v. Missouri, 420 U.S. 162 (1975): Procedural safeguards required when competency is in doubt.',
-          'Pate v. Robinson, 383 U.S. 375 (1966): Failure to hold competency hearing violates due process.',
-          'Washington v. Harper, 494 U.S. 210 (1990): Significant liberty interest in avoiding unwanted psychotropic medication.',
-          'Riggins v. Nevada, 504 U.S. 127 (1992): Forced medication during trial violates Fourteenth Amendment rights absent extraordinary showing.',
-          'Sell v. United States, 539 U.S. 166 (2003): Strict limits on involuntary medication solely to render a defendant competent.',
-          'West v. Atkins, 487 U.S. 42 (1988): State-action threshold under 42 U.S.C. § 1983 for medical providers.',
-          'Monell v. Department of Social Services, 436 U.S. 658 (1978): Municipal liability for unconstitutional customs or practices.',
-          'Forrester v. White, 484 U.S. 219 (1988): Limits of judicial immunity for administrative acts.',
-          'Harlow v. Fitzgerald, 457 U.S. 800 (1982): Qualified immunity standard for state actors.',
-          'United States v. Strong, 489 F.3d 1055 (9th Cir. 2007): Competency evaluation procedural standards.',
-          'State v. Noah, 103 Wn. App. 29, 9 P.3d 858 (2000): Service and notice requirements for protective orders.',
-          'In re Detention of Swanson, 115 Wn.2d 21, 793 P.2d 962 (1990): Strict compliance required for involuntary commitment time limits under RCW 71.05.',
-          'Huggins v. Ward, 40 Wn. App. 161, 697 P.2d 572 (1985): False imprisonment and unlawful detention under Washington law.',
-          '42 U.S.C. § 1983 · RCW 10.77.050 · RCW 71.05.150 · RCW 71.05.170–.240 · RCW 71.05.210 · RCW 71.05.217.'
-        ]
       }
     ],
     citations: [
@@ -380,7 +369,19 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
     custodyDates: '5/15/2021–5/17/2021',
     closureDate: '6/18/2021',
     finalDisposition: 'Case Dismissed Without Prejudice',
-    discrepancyScore: 92,
+    discrepancyScore: 85,
+    operationalPipeline:
+      'Database sync lag → Tactical arrest on expired order → Exculpatory text evidence disregarded → Re-use of prior competency evaluation → Unexecuted administrative referral.',
+    governingFederalPrecedents: [
+      'Arizona v. Evans, 514 U.S. 1 (1995)',
+      'Herring v. United States, 555 U.S. 135 (2009)',
+      'Graham v. Connor, 490 U.S. 386 (1989)',
+    ],
+    prescribedStatutoryReforms: [
+      'Mandatory human-in-the-loop verification before executing automated CAD flags',
+      'Automated cross-database purge upon dismissal',
+      'Public registry of dismissed database errors',
+    ],
     relatedChapterIndices: [0, 1, 2, 3, 6],
     executiveSummary: [
       'On May 15, 2021, Shane Jonathan Lozenich was arrested in Seattle for an alleged violation of a domestic-violence no-contact order after attempting to retrieve important mail from his former residence. The encounter began with a contemporaneous text message from the homeowner—his former roommate—confirming that mail had arrived and would be left in the mailbox. Upon finding the mailbox empty, Lozenich began walking toward a bus stop. He was approached by a police vehicle; still carrying the acute trauma of two prior March 2021 arrests and a 22-day involuntary Harborview confinement, he walked away quickly and fled on foot through a hotel parking lot. Multiple police vehicles then executed a tactical containment, and he was handcuffed. He was held for two days.',
@@ -468,18 +469,6 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
         paragraphs: [
           'Case No. 660121 occupies a position at the intersection of automated database enforcement, post-pandemic remote adjudication, behavioral-health diversion mechanisms, and incomplete record-keeping. It demonstrates how a lagged system flag and an unverified 911 report can generate a custodial event, how a recycled competency evaluation can substitute for factual review, and how an unexecuted “Dismiss and Refer” order can leave a permanent administrative trace even after formal dismissal. The episode occurred against the backdrop of severe SPD staffing pressure, ongoing consequences of the 2021 state data breaches, and the defendant’s recent release from an involuntary psychiatric hold. The result is an arrest record without a filed complaint, an incomplete diversion pathway, and a documented illustration of how database synchronization failures and institutional inertia can convert administrative residue into renewed custodial contact.'
         ]
-      },
-      {
-        number: '07',
-        title: 'Controlling Case Law & Statutory Authorities',
-        paragraphs: [
-          'Graham v. Connor, 490 U.S. 386 (1989): Objective reasonableness and proportionality of police force.',
-          'State v. Noah, 103 Wn. App. 29 (2000): Actual notice and validity requirements for no-contact order enforcement.',
-          'John Does 1–6 v. Seattle Police Dep’t, 563 P.3d 1037 (Wash. 2025): Public disclosure and accountability under Washington’s Public Records Act.',
-          'RCW 10.97.060: Deletion of non-conviction criminal history record information.',
-          'RCW 42.56: Washington Public Records Act.',
-          '42 U.S.C. § 1983: Civil action for deprivation of constitutional rights.'
-        ]
       }
     ],
     citations: [
@@ -507,7 +496,19 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
     custodyDates: '7/23/2021–1/18/2022',
     closureDate: 'Case Pending',
     finalDisposition: 'Case Pending',
-    discrepancyScore: 98,
+    discrepancyScore: 90,
+    operationalPipeline:
+      'Unidentified ambush arrest → Warrantless device extraction → Ex parte pre-signed restoration order → Inpatient Western State transfer → 4-year competency stasis → Competency restored February 2026.',
+    governingFederalPrecedents: [
+      'Riley v. California, 573 U.S. 373 (2014)',
+      'Mapp v. Ohio, 367 U.S. 643 (1961)',
+      'Miranda v. Arizona, 384 U.S. 436 (1966)',
+    ],
+    prescribedStatutoryReforms: [
+      'Prohibition of pre-signed or ex parte restoration orders',
+      'Mandatory warrants for digital device forensic extractions',
+      'Public disclosure when non-uniformed agents execute arrests',
+    ],
     relatedChapterIndices: [0, 2, 3, 4, 6],
     executiveSummary: [
       'Case No. 21-1-04347-2 SEA occupies a central position in a multi-year sequence of proceedings involving Shane Jonathan Lozenich. On the evening of July 23, 2021, he was arrested near Columbia Street and 4th Avenue in downtown Seattle by personnel who arrived in unmarked vehicles, wore non-standard uniforms without visible agency insignia, and inquired about “Jonathan Nelson.” No Miranda warnings were administered. His iPhone 11 Pro was seized without a warrant. In subsequent proceedings a photocopy of an older man’s passport and Social Security card—documents the defendant maintains he never possessed—was introduced. On September 13, 2021, Judge Melinda Young signed a 45-day inpatient restoration order that referenced a competency evaluation that had not occurred, was entered without defense counsel present, and was approved “on the record” without a hearing. After a nearly two-month delay Lozenich was transferred to Western State Hospital, where he received a mandatory COVID booster and 20 mg of olanzapine justified by reference to a 2017 DSHS food-assistance visit; he was released early as restored on January 5, 2022.',
@@ -650,7 +651,18 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
     custodyDates: '3/30/2022–3/31/2022',
     closureDate: 'July 2022',
     finalDisposition: 'Case Dismissed, No Complaint Filed',
-    discrepancyScore: 86,
+    discrepancyScore: 89,
+    operationalPipeline:
+      "Arrest despite victim's in-person consent → Stricken hearing → Overnight detention without counsel → Administrative Mental Health Court churn → Dismissal without complaint.",
+    governingFederalPrecedents: [
+      'Rothgery v. Gillespie County, 554 U.S. 191 (2008)',
+      'Gideon v. Wainwright, 372 U.S. 335 (1963)',
+    ],
+    prescribedStatutoryReforms: [
+      'Mandatory counsel attachment upon booking for order violations',
+      'Contextual consent verification protocols',
+      'Transparency disclosures for union negotiations during incarceration surges',
+    ],
     relatedChapterIndices: [0, 1, 2, 4],
     executiveSummary: [
       'On the afternoon of March 30, 2022, Shane Jonathan Lozenich and his former roommate, Brian, left their former residence through the back door to purchase groceries. Two Seattle Police officers waiting in the front yard immediately handcuffed Lozenich for violating a standing no-contact order. Brian, the protected party under that order, explicitly told the officers that he had consented to Lozenich’s temporary presence. The officers dismissed the contemporaneous consent as irrelevant, asserting that the court order alone controlled. Lozenich was transported to King County Jail and held overnight without appointed counsel, without a probable-cause determination, and without the Seattle City Attorney’s Office ever filing a formal criminal complaint.',
@@ -755,7 +767,19 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
     custodyDates: '8/10/2022–5/5/2023',
     closureDate: 'Case Pending',
     finalDisposition: 'Case Pending',
-    discrepancyScore: 96,
+    discrepancyScore: 94,
+    operationalPipeline:
+      'Ambush hallway interrogation → 10-month pretrial holding without trial → Pre-signed restoration order → Unproduced voicemail discovery → Repeated omnibus continuances → Restored competency February 2026.',
+    governingFederalPrecedents: [
+      'Jackson v. Indiana, 406 U.S. 715 (1972)',
+      'Barker v. Wingo, 407 U.S. 514 (1972)',
+      'Brady v. Maryland, 373 U.S. 83 (1963)',
+    ],
+    prescribedStatutoryReforms: [
+      'Mandatory CrR 8.3(b) dismissal with prejudice if corpus delicti is withheld past 30 days',
+      'Absolute 180-day hard cap on pretrial competency evaluations',
+      'Special counsel review for prosecutions involving executive officials',
+    ],
     relatedChapterIndices: [0, 3, 4, 6],
     executiveSummary: [
       'Case No. 22-1-04242-3 SEA is a politically sensitive felony prosecution that has remained unresolved for years without trial, conviction, or plea. On August 10, 2022, Shane Jonathan Lozenich was arrested at his SCIDpda apartment in Seattle’s Chinatown-International District. Accounts describe an individual identifying himself as a King County social worker knocking persistently at the door while men in mixed Seattle police and military-style attire concealed themselves nearby, then executed a warrantless “ambush” arrest without Miranda warnings. Lozenich was interrogated in a public hallway without counsel, transported to King County Jail, and held in pretrial detention for nearly ten months under conditions that included illness from contaminated jail water, a violent assault by a former-Marine cellmate who fractured his nose and choked him, and placement in solitary confinement without a mattress or sheets. Medical staff documented the injuries; no charges were filed against the attacker and defense counsel was not notified.',
@@ -868,7 +892,18 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
     custodyDates: 'Civil Case',
     closureDate: '1/07/2026',
     finalDisposition: 'Full Satisfaction of Judgement',
-    discrepancyScore: 84,
+    discrepancyScore: 87,
+    operationalPipeline:
+      'Incarceration gap → Third-party rental aid blocked → Protected speech in media → Eviction served in 8 days → Pro se CR 60(b) motion & covenant assertion → Full satisfaction of judgment.',
+    governingFederalPrecedents: [
+      'Robinson v. Diamond Housing Corp., 463 F.2d 137 (D.C. Cir. 1972)',
+      'Barela v. Superior Court, 30 Cal. 3d 244 (1981)',
+    ],
+    prescribedStatutoryReforms: [
+      'Statutory ban on summary eviction process for PDAs without prior administrative fact-finding',
+      'Mandatory acceptance of certified third-party emergency rental relief',
+      'Cross-linking civil housing and criminal proceedings for unified defense',
+    ],
     relatedChapterIndices: [0, 3, 6, 7],
     executiveSummary: [
       'Case No. 25-2-17456-5 SEA is the civil counterpart to the preceding criminal sequence and the mechanism that ended Lozenich’s tenancy in a SCIDpda-managed mixed-income building in Seattle’s Chinatown-International District. After signing a lease in 2022 while employed at a nearby art studio and paying rent on time, Lozenich was subjected to a warrantless arrest inside the secure building in August 2022 and detained for ten months. The resulting loss of employment produced rent arrears. While he remained incarcerated, Telecare Corp. offered to pay the back rent in full and assigned a case manager; SCIDpda management refused to issue an invoice or accept the third-party funds, forcing Telecare to close its assistance file and converting a curable default into an apparently uncurable one.',
@@ -937,19 +972,6 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
         ]
       },
       {
-        number: '02',
-        title: 'Chronology of Events',
-        paragraphs: [
-          '2022 (pre-August): Lozenich signs a residential lease at the SCIDpda-managed Bush Hotel / Residential property, works at a nearby art studio, and pays rent on time.',
-          'August 2022 – May 2023: Warrantless arrest inside the secure building; ten-month pretrial detention; immediate job loss and accrual of rent arrears. While incarcerated, Telecare Corp. offers to pay the full back rent and assigns a case manager; SCIDpda declines to provide an invoice or accept the funds; Telecare closes the assistance case.',
-          'May 2023 onward: Release from detention; resumption of monthly rent plus an additional $250 per month under a repayment plan; retention of money-order receipts. Management later asserts unpaid months; matching receipts are submitted and receive no response. A rent-increase letter is placed under the door and interpreted as a lease renewal; post-breach payments continue to be accepted while a validated final money order is returned.',
-          'June 3, 2024: KIRO News street interview on Chinatown-International District nighttime security; full name and comments published in English and Chinese.',
-          'June 11, 2024: Service of unlawful-detainer papers (eight days after the interview) following only a single prior notice.',
-          '2025: Default judgment entered; Writ of Restitution issued August 29, 2025. Pro se CR 60(b) motion for relief from default (filed September 22, 2025) and motion for stay / TRO / permanent injunction asserting Seattle-Bremerton Majorat Covenant authority (filed September 25, 2025).',
-          'December 2025: Physical eviction completed. January 7, 2026: Full Satisfaction of Judgment filed; case closed.'
-        ]
-      },
-      {
         number: '03',
         title: 'Procedural Trajectory and Due-Process Considerations',
         paragraphs: [
@@ -1006,7 +1028,18 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
     custodyDates: 'Civil Case',
     closureDate: 'Case Open',
     finalDisposition: 'Trial January 11, 2027',
-    discrepancyScore: 81,
+    discrepancyScore: 95,
+    operationalPipeline:
+      'Polarity reversal: Instead of responding to endless municipal citations, the petitioner forces the state to demonstrate its foundational title and jurisdictional authority under constitutional law.',
+    governingFederalPrecedents: [
+      "Johnson v. M'Intosh, 21 U.S. (8 Wheat.) 543 (1823)",
+      'United States v. Lee, 106 U.S. 196 (1882)',
+    ],
+    prescribedStatutoryReforms: [
+      'Hereditary title verification probate pathways under RCW 11.02',
+      'Prohibition of immunity shields in special-purpose public corporations',
+      'Strict adherence to the Policy of Truth sovereign counter-architecture',
+    ],
     relatedChapterIndices: [6, 7],
     executiveSummary: [
       'The legal matter of Shane Lozenich vs. The City of Seattle (Case No. 26-2-01443-4 SEA) is a Quiet Title action filed on January 8, 2026, and serves as a primary petition for the recognition of the Seattle-Bremerton Majorat, a hereditary estate and sovereign security corridor. Presided over in King County Superior Court, the case originated from a Petition for Declaratory Judgment and to Quiet Title filed on January 8, 2026. The petitioner seeks a judicial determination of his rights as legal heir to the Majorat and the enforcement of restrictive covenants that purportedly limit external governmental jurisdiction within the designated area. The petition positions this legal action as a “corrective instrument” intended to resolve systemic failures, including due process breakdowns and the inability of domestic institutions to address technologically facilitated harm. Ultimately, the action serves as a challenge to the legitimacy of the judicial system, requiring the court to establish its lawful foundation regarding the administration of the designated territory.'
@@ -1031,6 +1064,19 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
     closureDate: '2/09/2026',
     finalDisposition: 'Case Closed w/ Prejudice',
     discrepancyScore: 88,
+    operationalPipeline:
+      'Federal civil complaint & settlement claim filed (Jan 14, 2026) → Rule 12(b)(6) review → Dismissal with prejudice without leave to refile (Feb 9, 2026).',
+    governingFederalPrecedents: [
+      'Ashcroft v. Iqbal, 556 U.S. 662 (2009)',
+      'Bell Atlantic Corp. v. Twombly, 550 U.S. 544 (2007)',
+      'United States v. Mitchell, 463 U.S. 206 (1983)',
+      'Fed. R. Civ. P. 12(b)(6) & 28 U.S.C. § 1346 (Tucker Act)',
+    ],
+    prescribedStatutoryReforms: [
+      'Pro se pleading clarity & pre-dismissal amendment opportunity under Fed. R. Civ. P. 15(a)',
+      'Evidentiary hearing safeguards prior to with-prejudice dismissal of hereditary estate claims',
+      'Cross-jurisdictional coordination between state quiet-title records and federal contract jurisdiction',
+    ],
     relatedChapterIndices: [6, 7],
     executiveSummary: [
       'The legal matter of Shane Jonathan Lozenich v. The United States of America et al (Case No. 2:26-cv-00261-TL) involves a civil action filed in the United States District Court for the Western District of Washington. The case, initiated on January 14, 2026, sought to enforce a high-value settlement agreement and protect hereditary land rights. However, the court ultimately dismissed the action on February 9, 2026, without leave to refile, determining that the plaintiff failed to state a claim upon which relief could be granted. Specifically, the presiding judge, Hon. Tana Lin, ruled that the documents presented did not constitute a valid, binding contract with the United States.'

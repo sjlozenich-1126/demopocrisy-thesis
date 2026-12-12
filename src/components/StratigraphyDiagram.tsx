@@ -1,91 +1,91 @@
 import React, { useState } from 'react';
-import { Layers, Network, Grid3X3, BarChart3 } from 'lucide-react';
-import { StratigraphicExcavationWidget } from './diagrams/StratigraphicExcavationWidget';
-import { ProceduralNetworkWidget } from './diagrams/ProceduralNetworkWidget';
+import {
+  Grid3X3,
+  GitBranch,
+  Layers,
+  BarChart3,
+  Scale,
+  FlaskConical,
+  Network,
+  Compass,
+} from 'lucide-react';
 import { FailureMotifsWidget } from './diagrams/FailureMotifsWidget';
+import { CompetencyBypassWidget } from './diagrams/CompetencyBypassWidget';
+import { StratigraphicExcavationWidget } from './diagrams/StratigraphicExcavationWidget';
 import { DiscrepancyTelemetryWidget } from './diagrams/DiscrepancyTelemetryWidget';
+import { ConstitutionalRuptureWidget } from './diagrams/ConstitutionalRuptureWidget';
+import { ForensicLabAuditWidget } from './diagrams/ForensicLabAuditWidget';
+import { ProceduralNetworkWidget } from './diagrams/ProceduralNetworkWidget';
+import { SovereignReclamationWidget } from './diagrams/SovereignReclamationWidget';
 
-type AtlasTab = 'stratigraphy' | 'network' | 'motifs' | 'telemetry';
+type AtlasTab =
+  | 'motifs'
+  | 'bypass'
+  | 'stratigraphy'
+  | 'telemetry'
+  | 'jurisprudence'
+  | 'labAudit'
+  | 'network'
+  | 'reclamation';
+
+const ATLAS_TABS: { id: AtlasTab; label: string; icon: React.ReactNode }[] = [
+  { id: 'motifs', label: 'Plate I · Failure Motifs (Ch. I)', icon: <Grid3X3 className="w-3.5 h-3.5" /> },
+  { id: 'bypass', label: 'Plate II · Competency Bypass (Ch. II)', icon: <GitBranch className="w-3.5 h-3.5" /> },
+  { id: 'stratigraphy', label: 'Plate III · Stratigraphy (Ch. III)', icon: <Layers className="w-3.5 h-3.5" /> },
+  { id: 'telemetry', label: 'Plate IV · Telemetry (Ch. IV)', icon: <BarChart3 className="w-3.5 h-3.5" /> },
+  { id: 'jurisprudence', label: 'Plate V · Jurisprudence (Ch. V)', icon: <Scale className="w-3.5 h-3.5" /> },
+  { id: 'labAudit', label: 'Plate VI · CSF Lab Audit (Ch. VI)', icon: <FlaskConical className="w-3.5 h-3.5" /> },
+  { id: 'network', label: 'Plate VII · 57-Node Graph (Ch. VII)', icon: <Network className="w-3.5 h-3.5" /> },
+  { id: 'reclamation', label: 'Plate VIII · Z-Axis Volume (Ch. VIII)', icon: <Compass className="w-3.5 h-3.5" /> },
+];
 
 export const StratigraphyDiagram: React.FC = () => {
   const [activeTab, setActiveTab] = useState<AtlasTab>('stratigraphy');
 
   return (
-    <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 font-serif text-[#141414]">
-      {/* Title */}
-      <div className="border-b border-[#141414] pb-6 mb-8">
-        <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#C84B31] font-semibold mb-2">
-          Interactive Analytical Atlas · Four Empirical Plates (2020–2026)
+    <div className="max-w-7xl mx-auto py-6 sm:py-10 px-4 sm:px-6 font-serif text-[#141414]">
+      {/* Title (Space 2 Broadsheet Header) */}
+      <div className="border-b border-[#141414] pb-6 mb-6 sm:mb-8">
+        <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#7A1F1F] font-semibold mb-2">
+          Interactive Analytical Atlas · Eight Empirical Plates (2020–2026)
         </p>
-        <h1 className="text-2xl sm:text-4xl font-display text-[#1F4E5F] font-medium tracking-tight mb-3">
-          Stratigraphy, Network Topology, Failure Motifs &amp; Telemetry
+        <h1 className="text-3xl sm:text-4xl font-display text-[#141414] font-light tracking-[-0.015em] mb-3">
+          Stratigraphy, Competency Bypass, Jurisprudence, Lab Audit &amp; Telemetry
         </h1>
-        <p className="text-sm italic text-[#6E6A61] max-w-3xl leading-relaxed">
-          All four forensic visualization instruments embedded in the Standard Edition monograph—accessible together here for cross-docket inspection, topological filtering, and quantitative latency auditing.
+        <p className="text-sm sm:text-base italic text-[#5E5B55] max-w-3xl leading-relaxed">
+          All eight forensic visualization instruments embedded across Chapters I–VIII of the Comprehensive and Coherent Edition Volume I—accessible together here for cross-docket inspection, topological filtering, and quantitative auditing.
         </p>
       </div>
 
       {/* Plate Switcher */}
-      <div className="no-print flex flex-wrap items-center gap-2 mb-8 border-b border-[#E2DDD2] pb-4">
-        <button
-          type="button"
-          onClick={() => setActiveTab('stratigraphy')}
-          className={`flex items-center gap-2 px-4 py-2.5 border font-mono text-[11px] uppercase tracking-[0.04em] transition-colors cursor-pointer ${
-            activeTab === 'stratigraphy'
-              ? 'bg-[#141414] border-[#141414] text-[#FAF8F3] font-semibold'
-              : 'bg-[#FAF8F3] border-[#141414] text-[#141414] hover:bg-[#EBE6DC]'
-          }`}
-        >
-          <Layers className="w-3.5 h-3.5" />
-          <span>Plate I · Stratigraphic Excavation (Ch. III)</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab('network')}
-          className={`flex items-center gap-2 px-4 py-2.5 border font-mono text-[11px] uppercase tracking-[0.04em] transition-colors cursor-pointer ${
-            activeTab === 'network'
-              ? 'bg-[#141414] border-[#141414] text-[#FAF8F3] font-semibold'
-              : 'bg-[#FAF8F3] border-[#141414] text-[#141414] hover:bg-[#EBE6DC]'
-          }`}
-        >
-          <Network className="w-3.5 h-3.5" />
-          <span>Plate II · 57-Node Justice Network (Ch. VII)</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab('motifs')}
-          className={`flex items-center gap-2 px-4 py-2.5 border font-mono text-[11px] uppercase tracking-[0.04em] transition-colors cursor-pointer ${
-            activeTab === 'motifs'
-              ? 'bg-[#141414] border-[#141414] text-[#FAF8F3] font-semibold'
-              : 'bg-[#FAF8F3] border-[#141414] text-[#141414] hover:bg-[#EBE6DC]'
-          }`}
-        >
-          <Grid3X3 className="w-3.5 h-3.5" />
-          <span>Plate III · Failure Motifs Matrix (Ch. I)</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab('telemetry')}
-          className={`flex items-center gap-2 px-4 py-2.5 border font-mono text-[11px] uppercase tracking-[0.04em] transition-colors cursor-pointer ${
-            activeTab === 'telemetry'
-              ? 'bg-[#141414] border-[#141414] text-[#FAF8F3] font-semibold'
-              : 'bg-[#FAF8F3] border-[#141414] text-[#141414] hover:bg-[#EBE6DC]'
-          }`}
-        >
-          <BarChart3 className="w-3.5 h-3.5" />
-          <span>Plate IV · Discrepancy Telemetry (Ch. IV)</span>
-        </button>
+      <div className="no-print flex flex-wrap items-center gap-2 mb-6 sm:mb-8 border-b border-[#D9D4C7] pb-4">
+        {ATLAS_TABS.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveTab(tab.id)}
+            className={`flex items-center gap-2 px-3 sm:px-3.5 py-2 border font-sans text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer ${
+              activeTab === tab.id
+                ? 'bg-[#141414] border-[#141414] text-[#FAF8F4] font-medium'
+                : 'bg-[#FAF8F4] border-[#D9D4C7] text-[#5E5B55] hover:text-[#141414] hover:border-[#141414]'
+            }`}
+          >
+            {tab.icon}
+            <span>{tab.label}</span>
+          </button>
+        ))}
       </div>
 
       {/* Active Plate Content */}
-      <div className="bg-[#F5F2EB]">
-        {activeTab === 'stratigraphy' && <StratigraphicExcavationWidget embedded />}
-        {activeTab === 'network' && <ProceduralNetworkWidget embedded />}
+      <div className="bg-[#ECE8DD]/50 border border-[#D9D4C7] border-t-[2px] border-t-[#141414] p-4 sm:p-7">
         {activeTab === 'motifs' && <FailureMotifsWidget embedded />}
+        {activeTab === 'bypass' && <CompetencyBypassWidget embedded />}
+        {activeTab === 'stratigraphy' && <StratigraphicExcavationWidget embedded />}
         {activeTab === 'telemetry' && <DiscrepancyTelemetryWidget embedded />}
+        {activeTab === 'jurisprudence' && <ConstitutionalRuptureWidget embedded />}
+        {activeTab === 'labAudit' && <ForensicLabAuditWidget embedded />}
+        {activeTab === 'network' && <ProceduralNetworkWidget embedded />}
+        {activeTab === 'reclamation' && <SovereignReclamationWidget embedded />}
       </div>
     </div>
   );

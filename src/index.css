@@ -1,106 +1,86 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "EB Garamond", "Garamond", "Georgia", serif;
-  --font-display: "Cormorant Garamond", "Garamond", "Georgia", serif;
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-sans: "Instrument Sans", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  /* Artifact Color Scheme Tokens */
-  --color-canvas: #F5F2EB;
-  --color-paper: #FAF8F3;
+  /* Broadsheet Editorial Palette: Paper (#F4F1EA), Ink (#141414), Restrained Oxblood (#7A1F1F) */
+  --color-canvas: #F4F1EA;
+  --color-paper: #F4F1EA;
+  --color-paper-inset: #ECE8DD;
+  --color-paper-lifted: #FAF8F4;
   --color-ink: #141414;
-  --color-muted: #6E6A61;
-  --color-rule: #E2DDD2;
+  --color-ink-soft: #35332F;
+  --color-muted: #5E5B55;
+  --color-ghost: #8F8A7E;
+  --color-rule: #D9D4C7;
   --color-rule-strong: #141414;
-
-  --color-vermilion: #C84B31;
-  --color-vermilion-soft: #FBEAE6;
-  --color-brick: #B42318;
-  --color-slate: #1F4E5F;
-  --color-slate-soft: #E7EFF2;
-  --color-pine: #2B6E52;
-  --color-pine-soft: #E6F2EC;
-  --color-ochre: #785008;
-  --color-gold: #C9A227;
-  --color-ochre-soft: #F5E6C4;
-
+  --color-oxblood: #7A1F1F;
+  --color-oxblood-soft: #EFE3DF;
   --color-electric-lime: #ABD822;
 }
 
-/* Archival warm-stone texture & classical reading typography */
+/* Archival broadsheet typography on crisp matte paper */
 body {
   font-family: var(--font-serif);
-  background-color: #F5F2EB;
+  background-color: #F4F1EA;
   color: #141414;
-  background-image:
-    radial-gradient(#1F4E5F10 0.75px, transparent 0.75px),
-    radial-gradient(#7850080c 0.75px, #F5F2EB 0.75px);
-  background-size: 32px 32px;
-  background-position: 0 0, 16px 16px;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  color: #1F4E5F;
+  color: #141414;
   font-family: var(--font-display);
 }
 
 .drop-cap::first-letter {
   float: left;
   font-family: var(--font-display);
-  font-size: 3.6rem;
-  line-height: 0.85;
+  font-size: 3.65rem;
+  line-height: 0.84;
   padding-top: 4px;
-  padding-right: 8px;
+  padding-right: 9px;
   padding-bottom: 2px;
-  color: #C84B31;
-  font-weight: 600;
+  color: #7A1F1F;
+  font-weight: 500;
+}
+
+@media (max-width: 639px) {
+  .drop-cap::first-letter {
+    font-size: 2.75rem;
+    padding-top: 2px;
+    padding-right: 6px;
+  }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Scrollbar aligned with archival rule palette */
+/* Dotted broadsheet table-of-contents leader */
+.toc-leader {
+  background-image: radial-gradient(circle, #BDB7A9 0.85px, transparent 0.85px);
+  background-position: 0 calc(100% - 4px);
+  background-size: 6px 2px;
+  background-repeat: repeat-x;
+}
+
+/* Scrollbar aligned with Paper / Ink / Rule palette */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F5F2EB;
-  border-left: 1px solid #E2DDD2;
+  background: #F4F1EA;
+  border-left: 1px solid #D9D4C7;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D4CFC3;
+  background: #C9C3B5;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #1F4E5F;
-}
-
-/* Night study surface adaptation */
-.theme-night {
-  background-color: #141414 !important;
-  background-image: none !important;
-  color: #F5F2EB !important;
-}
-.theme-night .bg-\[\#FAF8F3\],
-.theme-night .bg-\[\#F5F2EB\] {
-  background-color: #1C1C1C !important;
-  color: #F5F2EB !important;
-}
-.theme-night .text-\[\#141414\] {
-  color: #F5F2EB !important;
-}
-.theme-night .text-\[\#6E6A61\] {
-  color: #B4AFA4 !important;
-}
-.theme-night .text-\[\#1F4E5F\] {
-  color: #7DB2C4 !important;
-}
-.theme-night .border-\[\#E2DDD2\] {
-  border-color: #2E2D29 !important;
-}
-.theme-night .border-\[\#141414\] {
-  border-color: #55524B !important;
+  background: #7A1F1F;
 }
 
 /* Clean archival print formatting */
@@ -122,7 +102,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   h1, h2, h3, h4, h5, h6 {
-    color: #1F4E5F !important;
+    color: #141414 !important;
     break-after: avoid;
   }
 

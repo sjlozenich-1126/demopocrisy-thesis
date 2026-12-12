@@ -4,7 +4,6 @@ import { RESEARCH_METADATA } from '../data/thesisContent';
 
 interface EditorialTitlePageProps {
   onStartReading: () => void;
-  onExploreCases: () => void;
   onExploreAnalyses: () => void;
   onExploreFilings: () => void;
   onOpenPolicyOfTruth: () => void;
@@ -12,219 +11,330 @@ interface EditorialTitlePageProps {
 
 export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
   onStartReading,
-  onExploreCases,
   onExploreAnalyses,
   onExploreFilings,
   onOpenPolicyOfTruth,
 }) => {
   return (
-    <div className="max-w-4xl mx-auto py-12 px-6">
-      {/* Hogarth Press / Freud Standard Edition Volume Title Block */}
-      <div className="border border-[#141414] bg-[#FAF8F3] p-8 sm:p-14 relative overflow-hidden">
-        {/* Subtle inner architectural hairline rule */}
-        <div className="absolute inset-2.5 border border-[#E2DDD2] pointer-events-none" />
+    <div className="bg-[#F4F1EA] text-[#141414]">
+      {/* SPACE 2 JUST UNDER THE HEADER KICKER: Broadsheet Hero & Two-Column Index */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-7 sm:pt-10 pb-10 sm:pb-14 border-b border-[#141414]">
+        {/* Hero Headline Block */}
+        <div className="pb-7 sm:pb-9 border-b border-[#D9D4C7]">
+          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.09em] text-[#7A1F1F] mb-3">
+            {RESEARCH_METADATA.editionTitle} · {RESEARCH_METADATA.volume}
+          </p>
 
-        {/* Edition header */}
-        <div className="text-center border-b border-[#141414] pb-8 mb-10 relative">
-          <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-[#785008] font-semibold mb-2">
-            The Standard Edition of the Complete Forensic and Psychological Works
-          </p>
-          <p className="text-xs font-mono tracking-[0.16em] uppercase text-[#1F4E5F] font-semibold">
-            {RESEARCH_METADATA.volume}
-          </p>
-          <div className="w-16 h-px bg-[#C84B31] mx-auto my-4" />
-          <h1 className="text-3xl sm:text-5xl font-display text-[#141414] tracking-tight font-medium my-3">
-            DEMOPOCRISY
+          <h1 className="font-display font-light text-4xl sm:text-6xl lg:text-[66px] leading-[0.96] tracking-[-0.04em] text-[#141414] max-w-5xl">
+            Demopocrisy: mapping{' '}
+            <em className="italic font-normal text-[#7A1F1F]">administrative</em>{' '}
+            substitution.
           </h1>
-          <p className="text-sm sm:text-base font-serif italic text-[#785008] max-w-2xl mx-auto leading-relaxed">
+
+          <p className="mt-4 font-serif italic text-base sm:text-xl text-[#5E5B55] max-w-3xl leading-relaxed">
             Systemic Mapping and Procedural Analysis of Due Process Failures in King County Judicial Proceedings (2021–2026)
           </p>
-          <p className="text-[11px] font-mono uppercase tracking-[0.06em] text-[#6E6A61] mt-3">
-            An Empirical, Mathematical, and Comparative Analysis of Administrative Compression, Competency Restoration Loops, and Federal Constitutional Conflicts
-          </p>
         </div>
 
-        {/* Editor's Introduction / Strachey Preface Style */}
-        <div className="mb-10 text-justify text-[#141414] leading-relaxed font-serif text-[15px] sm:text-base relative">
-          <div className="border-y border-[#E2DDD2] px-4 mb-6 italic text-[#141414] bg-[#F5F2EB] py-3.5">
-            <span className="font-mono text-[11px] uppercase tracking-[0.06em] not-italic font-semibold text-[#1F4E5F] mr-1.5">
-              Note on the Present Edition:
+        {/* 12-Column Broadsheet Hero Split (Standfirst + Actions left · Contents & Terms right) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-7 sm:pt-9 items-start">
+          {/* Left 7 Columns: Editorial Standfirst & Action Row */}
+          <div className="lg:col-span-7 space-y-6">
+            <p className="font-serif text-lg sm:text-[21px] leading-[1.48] text-[#141414]">
+              An empirical, mathematical, and psychoanalytic inquiry into administrative compression, competency restoration loops, and federal constitutional conflicts across nine proceedings with zero jury trials.
+            </p>
+
+            <div className="border-y border-[#D9D4C7] bg-[#ECE8DD]/55 px-4 py-3.5 text-sm sm:text-[15px] font-serif leading-relaxed text-[#141414]">
+              <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#7A1F1F] mr-2">
+                Note on the Present Edition
+              </span>
+              The core shift enacted within these pages is from documentation of <em>what occurred</em> to an inquiry into <em>why the system moved the way it did</em>. Recursive RCW 10.77 orders, CAD database primacy, and in absentia transfers represent only the surface mechanics; what is audited here is the deeper institutional operating system.
+            </div>
+
+            <div className="no-print flex flex-wrap items-center gap-4 pt-1">
+              <button
+                type="button"
+                onClick={onStartReading}
+                className="inline-flex items-center gap-2.5 px-5 h-11 bg-[#141414] hover:bg-[#7A1F1F] text-[#F4F1EA] font-sans text-[13px] font-medium transition-colors cursor-pointer"
+              >
+                <span>Begin the Monograph</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={onExploreAnalyses}
+                className="py-2 font-serif italic text-[15px] text-[#141414] hover:text-[#7A1F1F] border-b border-[#141414] hover:border-[#7A1F1F] transition-colors cursor-pointer"
+              >
+                Inspect 9 Case Analyses →
+              </button>
+
+              <button
+                type="button"
+                onClick={onExploreFilings}
+                className="py-2 font-serif italic text-[15px] text-[#5E5B55] hover:text-[#141414] border-b border-transparent hover:border-[#141414] transition-colors cursor-pointer"
+              >
+                150 Court Filings
+              </button>
+            </div>
+          </div>
+
+          {/* Right 5 Columns: Broadsheet Table of Contents + At a Glance */}
+          <div className="lg:col-span-5 space-y-7 lg:border-l lg:border-[#D9D4C7] lg:pl-8">
+            {/* In This Issue */}
+            <div>
+              <div className="flex items-center justify-between border-b border-[#D9D4C7] pb-1.5 mb-3">
+                <span className="font-sans text-[11px] font-medium uppercase tracking-[0.09em] text-[#141414]">
+                  In this edition
+                </span>
+                <span className="font-sans text-[11px] font-medium uppercase tracking-[0.09em] text-[#5E5B55]">
+                  Sec.
+                </span>
+              </div>
+
+              <ul className="space-y-2 text-[14.5px] font-serif">
+                <li>
+                  <button
+                    type="button"
+                    onClick={onStartReading}
+                    className="w-full flex items-baseline gap-2 text-left hover:text-[#7A1F1F] transition-colors cursor-pointer"
+                  >
+                    <span className="shrink-0">The Monograph (Ch. I–VIII)</span>
+                    <span className="flex-1 toc-leader h-3" />
+                    <span className="shrink-0 font-mono text-xs text-[#5E5B55] tabular-nums">
+                      01
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={onExploreAnalyses}
+                    className="w-full flex items-baseline gap-2 text-left hover:text-[#7A1F1F] transition-colors cursor-pointer"
+                  >
+                    <span className="shrink-0">Case Analyses (2021–2026)</span>
+                    <span className="flex-1 toc-leader h-3" />
+                    <span className="shrink-0 font-mono text-xs text-[#5E5B55] tabular-nums">
+                      02
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={onExploreFilings}
+                    className="w-full flex items-baseline gap-2 text-left hover:text-[#7A1F1F] transition-colors cursor-pointer"
+                  >
+                    <span className="shrink-0">Court Docs &amp; Filings (150 PDFs)</span>
+                    <span className="flex-1 toc-leader h-3" />
+                    <span className="shrink-0 font-mono text-xs text-[#5E5B55] tabular-nums">
+                      03
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={onOpenPolicyOfTruth}
+                    className="w-full flex items-baseline gap-2 text-left hover:text-[#7A1F1F] transition-colors cursor-pointer"
+                  >
+                    <span className="shrink-0">Policy of Truth (#ABD822)</span>
+                    <span className="flex-1 toc-leader h-3" />
+                    <span className="shrink-0 font-mono text-xs text-[#7A1F1F] tabular-nums">
+                      04
+                    </span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            {/* Corpus At a Glance */}
+            <div>
+              <div className="border-b border-[#D9D4C7] pb-1.5 mb-2.5">
+                <span className="font-sans text-[11px] font-medium uppercase tracking-[0.09em] text-[#141414]">
+                  Volume I, at a glance
+                </span>
+              </div>
+
+              <dl className="divide-y divide-[#D9D4C7] text-[13.5px]">
+                <div className="py-1.5 flex items-baseline justify-between gap-4">
+                  <dt className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#5E5B55]">
+                    Mean discrepancy (D̄)
+                  </dt>
+                  <dd className="font-serif text-[16px] font-medium text-[#7A1F1F] tabular-nums">
+                    89.75 / 100
+                  </dd>
+                </div>
+                <div className="py-1.5 flex items-baseline justify-between gap-4">
+                  <dt className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#5E5B55]">
+                    Cases / jury trials
+                  </dt>
+                  <dd className="font-serif text-[15px] text-[#141414] tabular-nums">
+                    9 audited / 0 held
+                  </dd>
+                </div>
+                <div className="py-1.5 flex items-baseline justify-between gap-4">
+                  <dt className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#5E5B55]">
+                    Pretrial detention
+                  </dt>
+                  <dd className="font-serif text-[15px] text-[#141414] tabular-nums">
+                    365+ cumulative days
+                  </dd>
+                </div>
+                <div className="py-1.5 flex items-baseline justify-between gap-4">
+                  <dt className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#5E5B55]">
+                    Network topology
+                  </dt>
+                  <dd className="font-serif text-[15px] text-[#141414] tabular-nums">
+                    57 nodes · 80 edges
+                  </dd>
+                </div>
+                <div className="py-1.5 flex items-baseline justify-between gap-4">
+                  <dt className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#5E5B55]">
+                    SPD betweenness
+                  </dt>
+                  <dd className="font-mono text-xs text-[#141414] tabular-nums">
+                    0.0040 (Primary bridge)
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* § 01 — THESIS ESSAY & THE FOUR LAYERS OF WHY */}
+      <section id="thesis" className="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-14">
+        {/* Running Head matching Framer's § 01 — The thesis bar */}
+        <div className="flex items-center justify-between border-b border-[#D9D4C7] pb-2 mb-8 font-sans text-[11px] font-medium uppercase tracking-[0.09em]">
+          <span className="text-[#141414]">§ 01 — Editorial Preface &amp; Analytical Matrix</span>
+          <span className="font-serif italic normal-case tracking-normal text-[13px] text-[#5E5B55]">
+            Comprehensive &amp; Coherent Edition · p. 1
+          </span>
+        </div>
+
+        {/* Essay Prose + Editorial Preface */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-10 border-b border-[#D9D4C7]">
+          <div className="lg:col-span-4">
+            <h2 className="font-display font-normal text-3xl sm:text-4xl leading-[1.06] tracking-[-0.03em] text-[#141414]">
+              In praise of{' '}
+              <em className="italic text-[#7A1F1F]">evidentiary</em>{' '}
+              thickness.
+            </h2>
+            <p className="mt-3 font-sans text-[11px] uppercase tracking-[0.09em] text-[#5E5B55]">
+              By {RESEARCH_METADATA.author}
+              <br />
+              {RESEARCH_METADATA.date}
+            </p>
+          </div>
+
+          <div className="lg:col-span-8 font-serif text-[16.5px] sm:text-[18px] leading-[1.68] text-[#141414] space-y-5 text-left sm:text-justify">
+            <p className="drop-cap">
+              It has long been accepted in critical jurisprudence that legal archives do not merely record events; they establish which formats of experience become legible as evidence, and conversely, which human voices are rendered structurally invisible. Between 2021 and 2026, across nine interconnected criminal, psychiatric, and civil proceedings in King County and Western Washington, an extraordinary departure from adversarial constitutional norms was enacted under the cloak of administrative efficiency.
+            </p>
+            <p>
+              Through the deployment of the <em>Competency Bypass</em>, <em>Epistemic Inversion</em>, and what we have termed the <em>Bureaucratic Unconscious</em>, the legal-medical apparatus systematically substituted clinical containment for evidentiary discovery. Rather than testing allegations under the rigors of trial, courts repeatedly accepted computerized dispatch flags as unchallengeable premises, while exculpatory text communications, biological laboratory panels, and digital server logs were classified as psychiatric symptoms.
+            </p>
+          </div>
+        </div>
+
+        {/* The Four Layers of Why */}
+        <div className="pt-10 pb-10 border-b border-[#D9D4C7]">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+            <h2 className="font-display text-2xl sm:text-3xl font-normal tracking-[-0.025em] text-[#141414]">
+              The Four Layers of “Why” Interrogated in This Thesis
+            </h2>
+            <span className="font-sans text-[11px] uppercase tracking-[0.09em] text-[#5E5B55]">
+              Strachey Critical Framework
             </span>
-            The core shift enacted within these pages is from documentation of <em>what occurred</em> to an inquiry into <em>why the system moved the way it did</em>. While forensic dockets record recursive RCW 10.77 orders, CAD database primacy, and administrative compression, they represent only the operational mechanics. What is investigated here is the deeper institutional operating system—its incentives, risk calculus, and collective psychological defense.
           </div>
 
-          <p className="drop-cap mb-4">
-            It has long been accepted in critical jurisprudence that legal archives do not merely record events; they establish which formats of experience become legible as evidence, and conversely, which human voices are rendered structurally invisible. Between 2021 and 2026, across eight interconnected criminal, psychiatric, and civil proceedings in King County, Washington, an extraordinary departure from adversarial constitutional norms was enacted under the cloak of administrative efficiency.
-          </p>
-
-          <p className="mb-4">
-            Through the deployment of the <em>Competency Bypass</em>, <em>Epistemic Inversion</em>, and what we have termed the <em>Bureaucratic Unconscious</em>, the legal-medical apparatus systematically substituted clinical containment for evidentiary discovery. Rather than testing allegations under the rigors of trial, courts repeatedly accepted computerized dispatch flags as unchallengeable premises, while exculpatory text communications, biological laboratory panels, and digital server logs were classified as psychiatric symptoms.
-          </p>
-        </div>
-
-        {/* Executive Summary Metrics Card */}
-        <div className="bg-[#FAF8F3] border border-[#141414] p-6 mb-10 relative">
-          <h2 className="text-[11px] font-mono uppercase tracking-[0.12em] text-[#1F4E5F] font-semibold mb-4 flex flex-wrap items-center justify-between gap-2">
-            <span>Research Metadata &amp; Dataset Specifications</span>
-            <span className="text-[11px] font-mono text-[#C84B31]">2020–2026 EMPIRICAL AUDIT</span>
-          </h2>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 border border-[#E2DDD2] bg-[#F5F2EB] text-center">
-            <div className="p-3.5 border-b sm:border-b-0 border-r border-[#E2DDD2]">
-              <span className="block text-2xl sm:text-3xl font-display text-[#C84B31] font-semibold tabular-nums">
-                89.75
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-[#141414] divide-y sm:divide-y-0 sm:divide-x divide-[#D9D4C7]">
+            <div className="p-4 sm:p-5 bg-[#FAF8F4]/60">
+              <span className="block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#7A1F1F] mb-1.5">
+                01 · Institutional
               </span>
-              <span className="text-[10px] text-[#6E6A61] font-mono uppercase tracking-wide">
-                Mean Discrepancy (D̄)
-              </span>
-            </div>
-
-            <div className="p-3.5 border-b sm:border-b-0 sm:border-r border-[#E2DDD2]">
-              <span className="block text-2xl sm:text-3xl font-display text-[#1F4E5F] font-semibold tabular-nums">
-                8 / 0
-              </span>
-              <span className="text-[10px] text-[#6E6A61] font-mono uppercase tracking-wide">
-                Cases / Jury Trials
-              </span>
-            </div>
-
-            <div className="p-3.5 border-r border-[#E2DDD2]">
-              <span className="block text-2xl sm:text-3xl font-display text-[#141414] font-semibold tabular-nums">
-                365+
-              </span>
-              <span className="text-[10px] text-[#6E6A61] font-mono uppercase tracking-wide">
-                Pretrial Detention Days
-              </span>
-            </div>
-
-            <div className="p-3.5">
-              <span className="block text-2xl sm:text-3xl font-display text-[#2B6E52] font-semibold tabular-nums">
-                57 / 80
-              </span>
-              <span className="text-[10px] text-[#6E6A61] font-mono uppercase tracking-wide">
-                Network Nodes / Edges
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-4 pt-3 border-t border-[#E2DDD2] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E6A61] font-serif">
-            <span>
-              <strong className="text-[#141414]">Governing Jurisprudence:</strong> 4th, 5th, 6th, and 14th Amendments; Article I WSC
-            </span>
-            <span className="font-mono text-[#785008] font-semibold">SPD Centrality: 0.0040</span>
-          </div>
-        </div>
-
-        {/* The 4 Epistemic Layers of Why */}
-        <div className="mb-10 relative">
-          <h2 className="text-xl font-display text-[#1F4E5F] font-semibold mb-4 border-b border-[#E2DDD2] pb-2">
-            The Four Layers of “Why” Interrogated in This Thesis
-          </h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-4 border border-[#E2DDD2] border-t-2 border-t-[#1F4E5F] bg-[#F5F2EB]/60">
-              <h3 className="text-sm font-serif font-bold text-[#1F4E5F] mb-1">
-                1. Institutional Incentive Layer
+              <h3 className="font-display text-lg font-medium text-[#141414] mb-1.5">
+                Institutional Incentive Layer
               </h3>
-              <p className="text-xs text-[#6E6A61] font-serif leading-relaxed">
+              <p className="text-[13.5px] text-[#5E5B55] font-serif leading-relaxed">
                 Why did the system repeatedly choose competency restoration and database-driven holds over trial or dismissal? Examining liability, speedy trial compliance, and jail population quotas.
               </p>
             </div>
 
-            <div className="p-4 border border-[#E2DDD2] border-t-2 border-t-[#785008] bg-[#F5F2EB]/60">
-              <h3 className="text-sm font-serif font-bold text-[#785008] mb-1">
-                2. Epistemic / Cognitive Layer
+            <div className="p-4 sm:p-5 bg-[#FAF8F4]/60">
+              <span className="block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#5E5B55] mb-1.5">
+                02 · Epistemic
+              </span>
+              <h3 className="font-display text-lg font-medium text-[#141414] mb-1.5">
+                Epistemic / Cognitive Layer
               </h3>
-              <p className="text-xs text-[#6E6A61] font-serif leading-relaxed">
+              <p className="text-[13.5px] text-[#5E5B55] font-serif leading-relaxed">
                 Why did electronic records and clinical labels become higher-order truth than physical evidence? How administrative memory hardens into unassailable strata.
               </p>
             </div>
 
-            <div className="p-4 border border-[#E2DDD2] border-t-2 border-t-[#C84B31] bg-[#F5F2EB]/60">
-              <h3 className="text-sm font-serif font-bold text-[#C84B31] mb-1">
-                3. Psychological &amp; Cultural Force
+            <div className="p-4 sm:p-5 bg-[#FAF8F4]/60">
+              <span className="block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#5E5B55] mb-1.5">
+                03 · Psychological
+              </span>
+              <h3 className="font-display text-lg font-medium text-[#141414] mb-1.5">
+                Psychological &amp; Cultural Force
               </h3>
-              <p className="text-xs text-[#6E6A61] font-serif leading-relaxed">
+              <p className="text-[13.5px] text-[#5E5B55] font-serif leading-relaxed">
                 The Bureaucratic Unconscious: modeling the state as a collective psychic persona utilizing projective identification, narcissistic panic, and the coercive caregiver defense.
               </p>
             </div>
 
-            <div className="p-4 border border-[#E2DDD2] border-t-2 border-t-[#2B6E52] bg-[#F5F2EB]/60">
-              <h3 className="text-sm font-serif font-bold text-[#2B6E52] mb-1">
-                4. Forward Trajectory &amp; Reclamation
+            <div className="p-4 sm:p-5 bg-[#FAF8F4]/60">
+              <span className="block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#7A1F1F] mb-1.5">
+                04 · Trajectory
+              </span>
+              <h3 className="font-display text-lg font-medium text-[#141414] mb-1.5">
+                Forward Trajectory &amp; Reclamation
               </h3>
-              <p className="text-xs text-[#6E6A61] font-serif leading-relaxed">
+              <p className="text-[13.5px] text-[#5E5B55] font-serif leading-relaxed">
                 The Parallel Review solution, the re-inflation of the Z-axis (evidential thickness), the #ABD822 frequency anchor, and reclaiming narrative sovereignty.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Biological Frequency Anchor Callout */}
-        <div className="mb-10 p-4 border border-[#141414] bg-[#F5F2EB] flex items-start gap-4 relative">
-          <div
-            className="w-8 h-8 shrink-0 border border-[#141414] flex items-center justify-center font-mono text-[9px] font-bold"
-            style={{ backgroundColor: '#ABD822', color: '#141414' }}
-            title="Frequency Anchor #ABD822 (Electric Lime)"
+        {/* Biological Frequency Key Callout (#ABD822 preserved verbatim as scientific anchor) */}
+        <div className="mt-8 p-5 border border-[#141414] bg-[#ECE8DD]/65 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-4 min-w-0">
+            <div
+              className="w-9 h-9 shrink-0 border border-[#141414] flex items-center justify-center font-mono text-[9.5px] font-bold"
+              style={{ backgroundColor: '#ABD822', color: '#141414' }}
+              title="Frequency Anchor #ABD822 (Electric Lime)"
+            >
+              #822
+            </div>
+            <div className="min-w-0">
+              <p className="font-sans text-[11px] uppercase tracking-[0.08em] font-semibold text-[#141414] mb-0.5">
+                Sovereign Counter-Architecture Frequency Anchor · #ABD822 (“Electric Lime”)
+              </p>
+              <p className="text-sm font-serif text-[#5E5B55] leading-relaxed">
+                Derived from <em>Policy of Truth Ground 0</em>, this 24-bit biological key stabilizes the Z-axis (Evidential Thickness) against cybernetic administrative gaslighting.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onOpenPolicyOfTruth}
+            className="no-print shrink-0 font-sans text-[11.5px] font-medium uppercase tracking-[0.06em] text-[#7A1F1F] hover:text-[#141414] border-b border-[#7A1F1F] hover:border-[#141414] pb-0.5 transition-colors cursor-pointer self-start sm:self-center"
           >
-            #822
-          </div>
-          <div className="text-xs font-serif text-[#141414]">
-            <p className="font-semibold text-[#1F4E5F] mb-0.5">
-              Sovereign Counter-Architecture Frequency Anchor: #ABD822 (“Electric Lime”)
-            </p>
-            <p className="leading-relaxed text-[#6E6A61]">
-              Derived from <em>Policy of Truth Ground 0</em>, this 24-bit biological key stabilizes the Z-axis (Evidential Thickness) against cybernetic administrative gaslighting, providing an uncompressible baseline of sovereign truth.
-            </p>
-            <button
-              onClick={onOpenPolicyOfTruth}
-              className="mt-2 text-[#C84B31] hover:text-[#141414] underline font-medium cursor-pointer"
-            >
-              Inspect Mathematical Physics &amp; Z-Axis Formulation →
-            </button>
-          </div>
+            Inspect Physics &amp; Z-Axis →
+          </button>
         </div>
 
-        {/* Action Controls */}
-        <div className="no-print flex flex-col md:flex-row md:items-center justify-between gap-4 pt-6 border-t border-[#141414] relative">
-          <div className="text-[11px] font-mono uppercase tracking-[0.06em] text-[#6E6A61]">
-            Hogarth Press Standard Edition · 8 Chapters · 9 Case Analyses · 150 Filings
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              onClick={onExploreFilings}
-              className="px-3.5 py-2 text-xs font-mono uppercase tracking-[0.04em] text-[#141414] bg-[#FAF8F3] border border-[#141414] hover:bg-[#EBE6DC] transition-colors cursor-pointer"
-            >
-              Court Filings
-            </button>
-            <button
-              onClick={onExploreCases}
-              className="px-3.5 py-2 text-xs font-mono uppercase tracking-[0.04em] text-[#141414] bg-[#FAF8F3] border border-[#141414] hover:bg-[#EBE6DC] transition-colors cursor-pointer"
-            >
-              Case Vault
-            </button>
-            <button
-              onClick={onExploreAnalyses}
-              className="px-3.5 py-2 text-xs font-mono uppercase tracking-[0.04em] text-[#1F4E5F] bg-[#E7EFF2] border border-[#141414] hover:bg-[#1F4E5F] hover:text-[#FAF8F3] transition-colors cursor-pointer font-semibold"
-            >
-              Case Analysis (9)
-            </button>
-            <button
-              onClick={onStartReading}
-              className="flex items-center gap-2 px-4 py-2 text-xs font-mono uppercase tracking-[0.04em] text-[#FAF8F3] bg-[#141414] hover:bg-[#1F4E5F] transition-colors cursor-pointer"
-            >
-              <span>Begin Monograph</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
+        {/* Colophon */}
+        <div className="mt-10 pt-6 border-t border-[#D9D4C7] flex flex-wrap items-center justify-between gap-2 font-sans text-[10.5px] uppercase tracking-[0.12em] text-[#5E5B55]">
+          <span>London · The Hogarth Press &amp; The Institute of Psycho-Analysis</span>
+          <span>Seattle-Bremerton Archive · 2021–2026</span>
         </div>
-
-        {/* Colophon imprint */}
-        <div className="mt-10 text-center text-[10.5px] font-mono text-[#785008] uppercase tracking-[0.14em] border-t border-[#E2DDD2] pt-6 relative">
-          London · The Hogarth Press &amp; The Institute of Psycho-Analysis · Seattle-Bremerton Archive
-        </div>
-      </div>
+      </section>
     </div>
   );
 };

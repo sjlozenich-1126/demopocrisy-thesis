@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Search, X, Filter, Copy, Check, ArrowRight } from 'lucide-react';
-import { CHAPTERS, CASE_STUDIES, CONCORDANCE_TERMS, PRECEDENT_AUTHORITIES } from '../data/thesisContent';
+import { CHAPTERS, CONCORDANCE_TERMS, PRECEDENT_AUTHORITIES } from '../data/thesisContent';
 import { CASE_ANALYSES } from '../data/caseAnalyses';
 import { COURT_FILINGS } from '../data/courtFilings';
 
@@ -9,7 +9,6 @@ interface ResearchSearchModalProps {
   initialQuery?: string;
   onClose: () => void;
   onNavigateToChapter: (chapterIndex: number) => void;
-  onNavigateToCase: (caseId: string) => void;
   onNavigateToAnalysis: (analysisIndex: number) => void;
   onNavigateToFilings: (caseKey: string) => void;
 }
@@ -19,13 +18,12 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
   initialQuery = '',
   onClose,
   onNavigateToChapter,
-  onNavigateToCase,
   onNavigateToAnalysis,
   onNavigateToFilings,
 }) => {
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [selectedLayer, setSelectedLayer] = useState<string>('all');
-  const [selectedSourceType, setSelectedSourceType] = useState<string>('all');
+  const [selectedForum, setSelectedForum] = useState<string>('all');
   const [copiedCitationIndex, setCopiedCitationIndex] = useState<string | null>(null);
 
   useEffect(() => {
@@ -49,121 +47,107 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
       id: string;
       title: string;
       source: string;
-      type: 'Chapter' | 'Case Analysis' | 'Court Filing' | 'Docket' | 'Precedent' | 'Marginalia' | 'Term';
+      type: 'Chapter' | 'Case Analysis' | 'Court Filing' | 'Precedent' | 'Marginalia' | 'Term';
       excerpt: string;
       layer?: string;
       score: number;
       action: () => void;
     }> = [];
 
-    CONCORDANCE_TERMS.forEach((term) => {
-      if (!q || term.term.toLowerCase().includes(q) || term.definition.toLowerCase().includes(q)) {
-        items.push({
-          id: `term-${term.term}`,
-          title: `${term.term} (${term.count} occurrences in corpus)`,
-          source: `Concordance Term · ${term.category}`,
-          type: 'Term',
-          excerpt: term.definition,
-          score: q && term.term.toLowerCase().includes(q) ? 100 : 10,
-          action: () => setSearchQuery(term.term),
-        });
-      }
-    });
-
-    CHAPTERS.forEach((chap, cIdx) => {
-      if (selectedLayer !== 'all' && !chap.epistemicLayer.toLowerCase().includes(selectedLayer.toLowerCase())) {
-        return;
-      }
-
-      const matchInTitle = chap.title.toLowerCase().includes(q);
-      const matchInDeck = chap.summaryDeck.toLowerCase().includes(q);
-
-      let paragraphExcerpt = '';
-      let matchInSections = false;
-
-      for (const sec of chap.sections) {
-        for (const p of sec.paragraphs) {
-          if (p.toLowerCase().includes(q)) {
-            matchInSections = true;
-            const idx = p.toLowerCase().indexOf(q);
-            const start = Math.max(0, idx - 60);
-            const end = Math.min(p.length, idx + q.length + 90);
-            paragraphExcerpt = (start > 0 ? '...' : '') + p.substring(start, end) + (end < p.length ? '...' : '');
-            break;
-          }
-        }
-        if (matchInSections) break;
-      }
-
-      if (!q || matchInTitle || matchInDeck || matchInSections) {
-        items.push({
-          id: `chap-${chap.id}`,
-          title: `Chapter ${chap.number}: ${chap.title}`,
-          source: `The Standard Edition · Vol. XXIV · ${chap.epistemicLayer}`,
-          type: 'Chapter',
-          excerpt: paragraphExcerpt || chap.summaryDeck,
-          layer: chap.epistemicLayer,
-          score: matchInTitle ? 90 : matchInDeck ? 70 : 40,
-          action: () => {
-            onNavigateToChapter(cIdx);
-            onClose();
-          },
-        });
-      }
-
-      chap.marginalia.forEach((m) => {
-        if (!q || m.anchorText.toLowerCase().includes(q) || m.note.toLowerCase().includes(q) || m.author.toLowerCase().includes(q)) {
+    if (selectedForum === 'all') {
+      CONCORDANCE_TERMS.forEach((term) => {
+        if (!q || term.term.toLowerCase().includes(q) || term.definition.toLowerCase().includes(q)) {
           items.push({
-            id: `m-${m.id}`,
-            title: `Marginal Note: “${m.anchorText}”`,
-            source: `${m.author} (${m.pageRef || 'Apparat'})`,
-            type: 'Marginalia',
-            excerpt: m.note,
-            score: 50,
+            id: `term-${term.term}`,
+            title: `${term.term} (${term.count} occurrences in corpus)`,
+            source: `Concordance Term · ${term.category}`,
+            type: 'Term',
+            excerpt: term.definition,
+            score: q && term.term.toLowerCase().includes(q) ? 100 : 10,
+            action: () => setSearchQuery(term.term),
+          });
+        }
+      });
+
+      CHAPTERS.forEach((chap, cIdx) => {
+        if (selectedLayer !== 'all' && !chap.epistemicLayer.toLowerCase().includes(selectedLayer.toLowerCase())) {
+          return;
+        }
+
+        const matchInTitle = chap.title.toLowerCase().includes(q);
+        const matchInDeck = chap.summaryDeck.toLowerCase().includes(q);
+
+        let paragraphExcerpt = '';
+        let matchInSections = false;
+
+        for (const sec of chap.sections) {
+          for (const p of sec.paragraphs) {
+            if (p.toLowerCase().includes(q)) {
+              matchInSections = true;
+              const idx = p.toLowerCase().indexOf(q);
+              const start = Math.max(0, idx - 60);
+              const end = Math.min(p.length, idx + q.length + 90);
+              paragraphExcerpt = (start > 0 ? '...' : '') + p.substring(start, end) + (end < p.length ? '...' : '');
+              break;
+            }
+          }
+          if (matchInSections) break;
+        }
+
+        if (!q || matchInTitle || matchInDeck || matchInSections) {
+          items.push({
+            id: `chap-${chap.id}`,
+            title: `Chapter ${chap.number}: ${chap.title}`,
+            source: `Comprehensive & Coherent Edition · Vol. I · ${chap.epistemicLayer}`,
+            type: 'Chapter',
+            excerpt: paragraphExcerpt || chap.summaryDeck,
+            layer: chap.epistemicLayer,
+            score: matchInTitle ? 90 : matchInDeck ? 70 : 40,
             action: () => {
               onNavigateToChapter(cIdx);
               onClose();
             },
           });
         }
-      });
-    });
 
-    CASE_STUDIES.forEach((cs) => {
-      if (selectedLayer !== 'all' && !cs.layer.toLowerCase().includes(selectedLayer.toLowerCase())) {
-        return;
-      }
-      if (selectedSourceType !== 'all' && cs.sourceClassification !== selectedSourceType) {
-        return;
-      }
-
-      const matchInCaseNum = cs.caseNumber.toLowerCase().includes(q);
-      const matchInTitle = cs.title.toLowerCase().includes(q);
-      const matchInSummary = cs.summary.toLowerCase().includes(q);
-      const matchInMechanism = cs.primaryMechanism.toLowerCase().includes(q);
-
-      if (!q || matchInCaseNum || matchInTitle || matchInSummary || matchInMechanism) {
-        items.push({
-          id: `case-${cs.id}`,
-          title: `${cs.caseNumber}: ${cs.title} (D = ${cs.discrepancyScore}/100)`,
-          source: `${cs.court} (${cs.year}) · ${cs.sourceClassification}`,
-          type: 'Docket',
-          excerpt: cs.summary,
-          layer: cs.layer,
-          score: matchInCaseNum ? 95 : matchInTitle ? 80 : 45,
-          action: () => {
-            onNavigateToCase(cs.id);
-            onClose();
-          },
+        chap.marginalia.forEach((m) => {
+          if (!q || m.anchorText.toLowerCase().includes(q) || m.note.toLowerCase().includes(q) || m.author.toLowerCase().includes(q)) {
+            items.push({
+              id: `m-${m.id}`,
+              title: `Marginal Note: “${m.anchorText}”`,
+              source: `${m.author} (${m.pageRef || 'Apparat'})`,
+              type: 'Marginalia',
+              excerpt: m.note,
+              score: 50,
+              action: () => {
+                onNavigateToChapter(cIdx);
+                onClose();
+              },
+            });
+          }
         });
-      }
-    });
+      });
+    }
 
     CASE_ANALYSES.forEach((ca, idx) => {
-      if (selectedLayer !== 'all') return;
+      if (selectedLayer !== 'all') {
+        const matchesLayer = ca.relatedChapterIndices.some((cIdx) =>
+          CHAPTERS[cIdx]?.epistemicLayer.toLowerCase().includes(selectedLayer.toLowerCase())
+        );
+        if (!matchesLayer) return;
+      }
+
+      if (selectedForum !== 'all' && !ca.jurisdiction.toLowerCase().includes(selectedForum.toLowerCase())) {
+        return;
+      }
+
       const inNumber = ca.caseNumber.toLowerCase().includes(q) || ca.caseKey.toLowerCase().includes(q);
       const inTitle = ca.title.toLowerCase().includes(q);
       const inSummary = ca.executiveSummary.some((s) => s.toLowerCase().includes(q));
+      const inPipeline =
+        ca.operationalPipeline.toLowerCase().includes(q) ||
+        ca.governingFederalPrecedents.some((p) => p.toLowerCase().includes(q)) ||
+        ca.prescribedStatutoryReforms.some((r) => r.toLowerCase().includes(q));
       const inNarrative = ca.narrativeSections.some(
         (sec) =>
           sec.title.toLowerCase().includes(q) ||
@@ -173,14 +157,14 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
         (t) => t.title.toLowerCase().includes(q) || t.description.toLowerCase().includes(q)
       );
 
-      if (!q || inNumber || inTitle || inSummary || inNarrative || inTimeline) {
+      if (!q || inNumber || inTitle || inSummary || inPipeline || inNarrative || inTimeline) {
         items.push({
           id: `analysis-${ca.id}`,
-          title: `Case Analysis ${ca.caseNumber}: ${ca.title}`,
+          title: `Case Analysis ${ca.caseNumber}: ${ca.title} (D = ${ca.discrepancyScore}/100)`,
           source: `${ca.jurisdiction} · ${ca.finalDisposition}`,
           type: 'Case Analysis',
-          excerpt: ca.executiveSummary[0] || ca.statusLine,
-          score: inNumber ? 96 : inTitle ? 82 : 48,
+          excerpt: ca.executiveSummary[0] || ca.operationalPipeline || ca.statusLine,
+          score: inNumber ? 96 : inTitle ? 82 : inPipeline ? 68 : 48,
           action: () => {
             onNavigateToAnalysis(idx);
             onClose();
@@ -189,9 +173,11 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
       }
     });
 
-    if (q) {
+    if (q && selectedLayer === 'all') {
       COURT_FILINGS.forEach((doc) => {
-        if (selectedLayer !== 'all') return;
+        if (selectedForum !== 'all' && !doc.docketLabel.toLowerCase().includes(selectedForum.toLowerCase())) {
+          return;
+        }
         const match =
           doc.documentName.toLowerCase().includes(q) ||
           doc.caseKey.toLowerCase().includes(q) ||
@@ -213,22 +199,24 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
       });
     }
 
-    PRECEDENT_AUTHORITIES.forEach((pr) => {
-      if (!q || pr.caseName.toLowerCase().includes(q) || pr.rule.toLowerCase().includes(q) || pr.axis.toLowerCase().includes(q)) {
-        items.push({
-          id: `prec-${pr.caseName}`,
-          title: `${pr.caseName}, ${pr.citation}`,
-          source: `Constitutional Precedent · ${pr.axis}`,
-          type: 'Precedent',
-          excerpt: pr.rule,
-          score: pr.caseName.toLowerCase().includes(q) ? 85 : 30,
-          action: () => setSearchQuery(pr.caseName),
-        });
-      }
-    });
+    if (selectedForum === 'all') {
+      PRECEDENT_AUTHORITIES.forEach((pr) => {
+        if (!q || pr.caseName.toLowerCase().includes(q) || pr.rule.toLowerCase().includes(q) || pr.axis.toLowerCase().includes(q)) {
+          items.push({
+            id: `prec-${pr.caseName}`,
+            title: `${pr.caseName}, ${pr.citation}`,
+            source: `Constitutional Precedent · ${pr.axis}`,
+            type: 'Precedent',
+            excerpt: pr.rule,
+            score: pr.caseName.toLowerCase().includes(q) ? 85 : 30,
+            action: () => setSearchQuery(pr.caseName),
+          });
+        }
+      });
+    }
 
     return items.sort((a, b) => b.score - a.score);
-  }, [searchQuery, selectedLayer, selectedSourceType, onNavigateToChapter, onNavigateToCase, onNavigateToAnalysis, onNavigateToFilings, onClose]);
+  }, [searchQuery, selectedLayer, selectedForum, onNavigateToChapter, onNavigateToAnalysis, onNavigateToFilings, onClose]);
 
   const handleCopyCitation = (id: string, text: string) => {
     navigator.clipboard.writeText(text);
@@ -239,23 +227,23 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="no-print fixed inset-0 z-50 flex items-start justify-center pt-8 sm:pt-16 p-4 bg-black/55 backdrop-blur-xs">
-      <div className="bg-[#FAF8F3] border border-[#141414] w-full max-w-4xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden font-serif text-[#141414]">
+    <div className="no-print fixed inset-0 z-50 flex items-start justify-center pt-4 sm:pt-14 p-3 sm:p-4 bg-[#141414]/55 backdrop-blur-xs">
+      <div className="bg-[#FAF8F4] border border-[#141414] w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden font-serif text-[#141414]">
         {/* Search Header Bar */}
-        <div className="p-4 sm:p-5 border-b border-[#141414] bg-[#FAF8F3] flex items-center gap-3">
-          <Search className="w-5 h-5 text-[#C84B31] shrink-0" />
+        <div className="p-3.5 sm:p-5 border-b border-[#141414] bg-[#FAF8F4] flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <Search className="w-5 h-5 text-[#7A1F1F] shrink-0" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search concordance, dockets, precedents, psychological mechanisms, or citations..."
-            className="w-full bg-transparent text-base sm:text-lg text-[#141414] placeholder-[#6E6A61] focus:outline-none font-serif"
+            className="w-full min-w-0 bg-transparent text-sm sm:text-lg text-[#141414] placeholder-[#8F8A7E] focus:outline-none font-serif"
             autoFocus
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="p-1 text-[#6E6A61] hover:text-[#141414] cursor-pointer"
+              className="p-1 text-[#5E5B55] hover:text-[#141414] cursor-pointer shrink-0"
               aria-label="Clear search query"
             >
               <X className="w-4 h-4" />
@@ -263,22 +251,22 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
           )}
           <button
             onClick={onClose}
-            className="p-1 text-[#6E6A61] hover:text-[#141414] ml-2 border border-[#141414] bg-[#F5F2EB] px-2 font-mono text-[11px] cursor-pointer"
+            className="p-1 text-[#5E5B55] hover:text-[#141414] ml-1 border border-[#141414] bg-[#F4F1EA] px-2 font-mono text-[11px] cursor-pointer shrink-0"
           >
             ESC
           </button>
         </div>
 
         {/* Filter Controls Bar */}
-        <div className="px-5 py-3 border-b border-[#E2DDD2] bg-[#F5F2EB] flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-[#141414] font-mono text-[10.5px] uppercase font-semibold flex items-center gap-1">
-              <Filter className="w-3.5 h-3.5 text-[#1F4E5F]" /> Layer:
+        <div className="px-4 sm:px-5 py-3 border-b border-[#D9D4C7] bg-[#F4F1EA] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <span className="text-[#141414] font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold flex items-center gap-1 shrink-0">
+              <Filter className="w-3.5 h-3.5 text-[#5E5B55]" /> Layer:
             </span>
             <select
               value={selectedLayer}
               onChange={(e) => setSelectedLayer(e.target.value)}
-              className="bg-[#FAF8F3] border border-[#141414] px-2.5 py-1 text-xs text-[#141414] focus:outline-none"
+              className="w-full sm:w-auto max-w-full bg-[#FAF8F4] border border-[#141414] px-2.5 py-1 text-xs font-sans text-[#141414] focus:outline-none"
             >
               <option value="all">All 4 Epistemic Layers</option>
               <option value="Institutional">Institutional Incentive Layer</option>
@@ -288,32 +276,31 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
             </select>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-[#141414] font-mono text-[10.5px] uppercase font-semibold">Source:</span>
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <span className="text-[#141414] font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold shrink-0">Forum:</span>
             <select
-              value={selectedSourceType}
-              onChange={(e) => setSelectedSourceType(e.target.value)}
-              className="bg-[#FAF8F3] border border-[#141414] px-2.5 py-1 text-xs text-[#141414] focus:outline-none"
+              value={selectedForum}
+              onChange={(e) => setSelectedForum(e.target.value)}
+              className="w-full sm:w-auto max-w-full bg-[#FAF8F4] border border-[#141414] px-2.5 py-1 text-xs font-sans text-[#141414] focus:outline-none"
             >
-              <option value="all">All Sources</option>
-              <option value="Certified Record">Certified Record</option>
-              <option value="Official Docket">Official Docket</option>
-              <option value="Civil Filing">Civil Filing</option>
-              <option value="Audit Finding">Audit Finding</option>
+              <option value="all">All Forums &amp; Apparatus</option>
+              <option value="Municipal">Seattle Municipal Court</option>
+              <option value="Superior">King County Superior Court</option>
+              <option value="District">U.S. District Court (W.D. Wash.)</option>
             </select>
           </div>
         </div>
 
         {/* Suggested Quick Concordance Tags */}
-        <div className="px-5 py-2.5 border-b border-[#E2DDD2] bg-[#FAF8F3] overflow-x-auto whitespace-nowrap text-xs text-[#6E6A61] flex items-center gap-2">
-          <span className="font-mono font-semibold text-[10px] uppercase tracking-wider text-[#785008]">
+        <div className="px-4 sm:px-5 py-2.5 border-b border-[#D9D4C7] bg-[#FAF8F4] overflow-x-auto whitespace-nowrap text-xs text-[#5E5B55] flex items-center gap-2">
+          <span className="font-sans font-semibold text-[10px] uppercase tracking-[0.12em] text-[#7A1F1F]">
             Concordance Index:
           </span>
           {CONCORDANCE_TERMS.slice(0, 6).map((term) => (
             <button
               key={term.term}
               onClick={() => setSearchQuery(term.term)}
-              className="px-2 py-0.5 bg-[#F5F2EB] hover:bg-[#E7EFF2] text-[#141414] border border-[#E2DDD2] hover:border-[#141414] transition-colors cursor-pointer"
+              className="px-2 py-0.5 bg-[#F4F1EA] hover:bg-[#ECE8DD] text-[#141414] border border-[#D9D4C7] hover:border-[#141414] font-sans text-[11px] transition-colors cursor-pointer"
             >
               {term.term}
             </button>
@@ -321,17 +308,17 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
         </div>
 
         {/* Results List */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
-          <div className="text-[11px] font-mono text-[#785008] uppercase tracking-widest font-semibold flex items-center justify-between">
+        <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-4">
+          <div className="text-[10.5px] font-sans text-[#5E5B55] uppercase tracking-[0.12em] font-semibold flex flex-wrap items-center justify-between gap-2">
             <span>{results.length} Research Entries Located</span>
-            {searchQuery && <span>Keyword: “{searchQuery}”</span>}
+            {searchQuery && <span className="break-all font-mono">Keyword: “{searchQuery}”</span>}
           </div>
 
           {results.length === 0 ? (
-            <div className="text-center py-12 text-[#6E6A61] font-serif">
+            <div className="text-center py-12 text-[#5E5B55] font-serif">
               <p className="text-base italic">No archival entries matched your research parameters.</p>
-              <p className="text-xs mt-1 text-[#785008]">
-                Try searching for "Competency", "Harborview", "CAD", "Sell", or "Discrepancy".
+              <p className="text-xs mt-1 text-[#7A1F1F]">
+                Try searching for &quot;Competency&quot;, &quot;Harborview&quot;, &quot;CAD&quot;, &quot;Sell&quot;, or &quot;Discrepancy&quot;.
               </p>
             </div>
           ) : (
@@ -339,27 +326,27 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
               <div
                 key={item.id}
                 onClick={item.action}
-                className="p-4 border border-[#E2DDD2] bg-[#FAF8F3] hover:border-[#141414] hover:bg-[#F5F2EB] transition-all cursor-pointer group"
+                className="p-3.5 sm:p-4 border border-[#D9D4C7] bg-[#FAF8F4] hover:border-[#141414] hover:bg-[#F4F1EA] transition-all cursor-pointer group"
               >
-                <div className="flex items-center justify-between text-xs font-serif mb-1">
-                  <span className="px-1.5 py-0.5 text-[10px] uppercase font-mono tracking-wider bg-[#F5E6C4] border border-[#785008]/30 text-[#785008] font-semibold">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs font-serif mb-1">
+                  <span className="px-1.5 py-0.5 text-[10px] uppercase font-sans tracking-[0.1em] bg-[#ECE8DD] border border-[#BDB7A9] text-[#141414] font-semibold">
                     {item.type}
                   </span>
-                  <span className="text-[11px] text-[#6E6A61]">{item.source}</span>
+                  <span className="text-[11px] font-sans text-[#5E5B55]">{item.source}</span>
                 </div>
 
-                <h4 className="font-display text-lg font-semibold text-[#1F4E5F] group-hover:text-[#C84B31] transition-colors mb-1.5">
+                <h4 className="font-display text-base sm:text-lg font-medium text-[#141414] group-hover:text-[#7A1F1F] transition-colors mb-1.5">
                   {item.title}
                 </h4>
 
-                <p className="text-xs sm:text-sm text-[#141414] leading-relaxed line-clamp-2 text-justify">
+                <p className="text-xs sm:text-sm text-[#141414] leading-relaxed line-clamp-2 text-left sm:text-justify">
                   {item.excerpt}
                 </p>
 
-                <div className="mt-3 pt-2 border-t border-[#E2DDD2] flex items-center justify-between text-xs text-[#6E6A61]">
-                  <span className="group-hover:text-[#141414] flex items-center gap-1 font-medium">
+                <div className="mt-3 pt-2 border-t border-[#D9D4C7] flex items-center justify-between text-xs text-[#5E5B55]">
+                  <span className="group-hover:text-[#141414] flex items-center gap-1 font-sans text-[11px] uppercase tracking-[0.08em] font-medium">
                     <span>Inspect Entry in Text</span>
-                    <ArrowRight className="w-3 h-3 text-[#C84B31]" />
+                    <ArrowRight className="w-3 h-3 text-[#7A1F1F]" />
                   </span>
 
                   <button
@@ -367,20 +354,20 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
                       e.stopPropagation();
                       handleCopyCitation(
                         item.id,
-                        `Shane J. Lozenich, "${item.title}", in Demopocrisy: The Standard Edition, Vol. XXIV (2026).`
+                        `Shane J. Lozenich, "${item.title}", in Demopocrisy: The Comprehensive and Coherent Edition of the Forensic, Systemic, and Psychoanalytic Works Volume I (2026).`
                       );
                     }}
-                    className="p-1 text-[#141414] hover:text-[#C84B31] flex items-center gap-1 font-mono text-[11px] cursor-pointer"
+                    className="p-1 text-[#141414] hover:text-[#7A1F1F] flex items-center gap-1 font-mono text-[11px] cursor-pointer"
                     title="Copy Bluebook/Chicago Citation"
                   >
                     {copiedCitationIndex === item.id ? (
                       <>
-                        <Check className="w-3 h-3 text-[#2B6E52]" />
-                        <span className="text-[#2B6E52] font-medium">Copied</span>
+                        <Check className="w-3 h-3 text-[#141414]" />
+                        <span className="text-[#141414] font-medium">Copied</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3 h-3 text-[#785008]" />
+                        <Copy className="w-3 h-3 text-[#5E5B55]" />
                         <span>Cite</span>
                       </>
                     )}
@@ -392,14 +379,14 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 bg-[#F5F2EB] border-t border-[#141414] text-xs text-[#6E6A61] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="p-3.5 sm:p-4 bg-[#F4F1EA] border-t border-[#141414] text-xs text-[#5E5B55] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
             <strong className="text-[#141414]">Recommended Research Query Axes:</strong> Filter by{' '}
             <em>Sell / Jackson / Riley</em> doctrines or inspect the <em>Laboratory Overrides</em> dataset.
           </div>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 bg-[#141414] text-[#FAF8F3] font-mono text-[11px] uppercase tracking-[0.04em] hover:bg-[#1F4E5F] transition-colors shrink-0 cursor-pointer"
+            className="w-full sm:w-auto px-4 py-1.5 bg-[#141414] text-[#F4F1EA] font-sans text-[11px] uppercase tracking-[0.1em] hover:bg-[#7A1F1F] transition-colors shrink-0 cursor-pointer"
           >
             Close Search
           </button>

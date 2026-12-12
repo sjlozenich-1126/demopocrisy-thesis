@@ -169,11 +169,11 @@ const NETWORK_EDGES: NetworkEdge[] = [
 ];
 
 function getNodeColor(type: NodeType): string {
-  if (type === 'Case') return '#1F4E5F';
-  if (type === 'Agency') return '#D99000';
-  if (type === 'Failure Mode') return '#C84B31';
-  if (type === 'Reform') return '#2B6E52';
-  return '#141414';
+  if (type === 'Case') return '#141414';
+  if (type === 'Agency') return '#5E5B55';
+  if (type === 'Failure Mode') return '#7A1F1F';
+  if (type === 'Reform') return '#35332F';
+  return '#8F8A7E';
 }
 
 function getNodeShape(type: NodeType, r: number): string {
@@ -329,7 +329,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
         .attr('font-family', 'IBM Plex Mono, monospace')
         .attr('font-size', '9px')
         .attr('font-weight', '600')
-        .attr('fill', '#6E6A61')
+        .attr('fill', '#5E5B55')
         .text((d) => d.t);
     }
 
@@ -363,7 +363,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
       .attr('fill', 'none')
       .attr('stroke', (d) => {
         const active = selectedNodeId && (d.source.id === selectedNodeId || d.target.id === selectedNodeId);
-        return active ? '#1F4E5F' : '#C8C2B6';
+        return active ? '#7A1F1F' : '#D9D4C7';
       })
       .attr('stroke-width', (d) => {
         const active = selectedNodeId && (d.source.id === selectedNodeId || d.target.id === selectedNodeId);
@@ -393,7 +393,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
         return getNodeShape(d.type, baseR);
       })
       .attr('fill', (d) => getNodeColor(d.type))
-      .attr('stroke', (d) => (d.id === selectedNodeId ? '#C84B31' : '#FAF8F3'))
+      .attr('stroke', (d) => (d.id === selectedNodeId ? '#7A1F1F' : '#FAF8F4'))
       .attr('stroke-width', (d) => (d.id === selectedNodeId ? 3 : 1.5))
       .attr('opacity', (d) => (!selectedNodeId || neighborIds.has(d.id) ? 1 : 0.25));
 
@@ -498,11 +498,11 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
   );
 
   const badgeStyle =
-    inspectedNode.type === 'Case'
-      ? 'bg-[#E7EFF2] text-[#1F4E5F] border-[#1F4E5F]/30'
-      : inspectedNode.type === 'Reform'
-      ? 'bg-[#E6F2EC] text-[#2B6E52] border-[#2B6E52]/30'
-      : 'bg-[#FBEAE6] text-[#C84B31] border-[#C84B31]/30';
+    inspectedNode.type === 'Failure Mode'
+      ? 'bg-[#EFE3DF] text-[#7A1F1F] border-[#7A1F1F]/35'
+      : inspectedNode.type === 'Case' || inspectedNode.type === 'Reform'
+      ? 'bg-[#ECE8DD] text-[#141414] border-[#141414]'
+      : 'bg-[#F4F1EA] text-[#5E5B55] border-[#BDB7A9]';
 
   const handleReset = () => {
     setSearch('');
@@ -516,22 +516,22 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
   return (
     <section className={`${embedded ? '' : 'max-w-[1200px] mx-auto'} text-[#141414]`}>
       <div className="mb-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#141414] pb-2 mb-3 font-mono text-[11px] uppercase tracking-[0.06em] text-[#6E6A61]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#141414] pb-2 mb-3 font-sans text-[10.5px] uppercase tracking-[0.12em] text-[#5E5B55]">
           <span>FIG 04.1 · CLARION SENTINEL RELATIONAL GRAPH</span>
           <span>57 NODES · 80 DIRECTIONAL EDGES</span>
         </div>
         <h3 className="font-display text-2xl sm:text-3xl font-normal tracking-tight text-[#141414] mb-2">
           57-node procedural justice network.
         </h3>
-        <p className="text-sm text-[#6E6A61] max-w-2xl leading-relaxed">
+        <p className="text-sm text-[#5E5B55] max-w-2xl leading-relaxed">
           Interactive relational graph mapping 7 core cases, 18 agencies, 19 failure modes, 10 statutory reforms, and 3 anchors across the Seattle Police Department betweenness bridge.
         </p>
       </div>
 
       {/* Controls */}
       <div className="no-print flex flex-wrap items-end gap-3 mb-5">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="net-search" className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#6E6A61]">
+        <div className="flex flex-col gap-1 w-full sm:w-auto min-w-0">
+          <label htmlFor="net-search" className="font-sans text-[10px] uppercase tracking-[0.1em] text-[#5E5B55]">
             Search Node or Agency
           </label>
           <input
@@ -540,19 +540,19 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="e.g. SPD, Harborview, 658959…"
-            className="h-9 px-3 bg-[#FAF8F3] border border-[#141414] text-xs font-serif text-[#141414] focus:outline-none w-52"
+            className="h-9 px-3 bg-[#FAF8F4] border border-[#141414] text-xs font-serif text-[#141414] placeholder-[#8F8A7E] focus:outline-none w-full sm:w-52"
           />
         </div>
 
-        <div className="flex flex-col gap-1">
-          <label htmlFor="net-pathway" className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#6E6A61]">
+        <div className="flex flex-col gap-1 w-full sm:w-auto min-w-0">
+          <label htmlFor="net-pathway" className="font-sans text-[10px] uppercase tracking-[0.1em] text-[#5E5B55]">
             Diagnostic Pathway
           </label>
           <select
             id="net-pathway"
             value={pathway}
             onChange={(e) => setPathway(e.target.value as PathwayFilter)}
-            className="h-9 px-3 bg-[#FAF8F3] border border-[#141414] text-xs font-serif text-[#141414] focus:outline-none"
+            className="w-full max-w-full sm:w-auto h-9 px-3 bg-[#FAF8F4] border border-[#141414] text-xs font-serif text-[#141414] focus:outline-none"
           >
             <option value="all">Full 80-Edge Topology</option>
             <option value="spd">SPD Chokepoint (6 of 7 Cases)</option>
@@ -566,10 +566,10 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
           <button
             type="button"
             onClick={() => setLayout('clustered')}
-            className={`h-9 px-3.5 border border-[#141414] font-mono text-[11px] uppercase tracking-[0.04em] transition-colors cursor-pointer ${
+            className={`h-9 px-3.5 border border-[#141414] font-sans text-[11px] uppercase tracking-[0.08em] transition-colors cursor-pointer ${
               layout === 'clustered'
-                ? 'bg-[#141414] text-[#FAF8F3]'
-                : 'bg-[#FAF8F3] text-[#141414] hover:bg-[#EBE6DC]'
+                ? 'bg-[#141414] text-[#F4F1EA]'
+                : 'bg-[#FAF8F4] text-[#141414] hover:bg-[#ECE8DD]'
             }`}
           >
             Clustered
@@ -577,10 +577,10 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
           <button
             type="button"
             onClick={() => setLayout('force')}
-            className={`h-9 px-3.5 border border-[#141414] font-mono text-[11px] uppercase tracking-[0.04em] transition-colors cursor-pointer ${
+            className={`h-9 px-3.5 border border-[#141414] font-sans text-[11px] uppercase tracking-[0.08em] transition-colors cursor-pointer ${
               layout === 'force'
-                ? 'bg-[#141414] text-[#FAF8F3]'
-                : 'bg-[#FAF8F3] text-[#141414] hover:bg-[#EBE6DC]'
+                ? 'bg-[#141414] text-[#F4F1EA]'
+                : 'bg-[#FAF8F4] text-[#141414] hover:bg-[#ECE8DD]'
             }`}
           >
             Force-Directed
@@ -588,7 +588,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
           <button
             type="button"
             onClick={handleReset}
-            className="h-9 px-3.5 border border-[#141414] bg-[#FAF8F3] hover:bg-[#EBE6DC] font-mono text-[11px] uppercase tracking-[0.04em] text-[#141414] cursor-pointer"
+            className="h-9 px-3.5 border border-[#141414] bg-[#FAF8F4] hover:bg-[#ECE8DD] font-sans text-[11px] uppercase tracking-[0.08em] text-[#141414] cursor-pointer"
           >
             Reset
           </button>
@@ -597,66 +597,66 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
 
       {/* Canvas + Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div className="lg:col-span-7 bg-[#FAF8F3] border border-[#141414]">
-          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 border-b border-[#E2DDD2] bg-[#F5F2EB] font-mono text-[10.5px] text-[#6E6A61]">
+        <div className="lg:col-span-7 min-w-0 bg-[#FAF8F4] border border-[#141414]">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 border-b border-[#D9D4C7] bg-[#F4F1EA] font-sans text-[10.5px] text-[#5E5B55]">
             <span>Click any node to isolate its 1-hop neighborhood. Drag or scroll to pan/zoom.</span>
-            <span className="font-semibold text-[#141414] tabular-nums">
+            <span className="font-mono font-semibold text-[#141414] tabular-nums">
               {visibleNodes.length} Nodes / {finalEdges.length} Edges
             </span>
           </div>
 
           <svg
             ref={svgRef}
-            className="w-full h-[490px] block cursor-grab active:cursor-grabbing bg-[#FAF8F3]"
+            className="w-full h-[340px] sm:h-[490px] block cursor-grab active:cursor-grabbing bg-[#FAF8F4]"
             role="img"
             aria-label="Interactive 57-node relational network"
           />
 
-          <div className="flex flex-wrap gap-4 px-3.5 py-2.5 border-t border-[#E2DDD2] bg-[#F5F2EB] font-mono text-[10.5px] text-[#141414]">
-            <span><strong style={{ color: '#1F4E5F' }}>●</strong> Cases (7)</span>
-            <span><strong style={{ color: '#D99000' }}>■</strong> Agencies (18)</span>
-            <span><strong style={{ color: '#C84B31' }}>▲</strong> Failure Modes (19)</span>
-            <span><strong style={{ color: '#2B6E52' }}>⬢</strong> Reforms (10)</span>
-            <span><strong style={{ color: '#141414' }}>◆</strong> Anchors (3)</span>
+          <div className="flex flex-wrap gap-3 sm:gap-4 px-3.5 py-2.5 border-t border-[#D9D4C7] bg-[#F4F1EA] font-mono text-[10.5px] text-[#141414]">
+            <span><strong style={{ color: '#141414' }}>●</strong> Cases (7)</span>
+            <span><strong style={{ color: '#5E5B55' }}>■</strong> Agencies (18)</span>
+            <span><strong style={{ color: '#7A1F1F' }}>▲</strong> Failure Modes (19)</span>
+            <span><strong style={{ color: '#35332F' }}>⬢</strong> Reforms (10)</span>
+            <span><strong style={{ color: '#8F8A7E' }}>◆</strong> Anchors (3)</span>
           </div>
         </div>
 
         {/* Inspector */}
-        <aside className="lg:col-span-5 bg-[#FAF8F3] border border-[#141414] p-5 flex flex-col gap-3.5" aria-live="polite">
-          <div className="flex items-center justify-between gap-2">
-            <span className={`inline-block font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-0.5 border ${badgeStyle}`}>
+        <aside className="lg:col-span-5 min-w-0 bg-[#FAF8F4] border border-[#141414] p-4 sm:p-5 flex flex-col gap-3.5" aria-live="polite">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className={`inline-block font-sans text-[10px] uppercase tracking-[0.08em] px-2 py-0.5 border font-semibold ${badgeStyle}`}>
               {inspectedNode.type}
             </span>
-            <span className="font-mono text-[11px] text-[#6E6A61]">NODE {inspectedNode.id}</span>
+            <span className="font-mono text-[11px] text-[#5E5B55]">NODE {inspectedNode.id}</span>
           </div>
 
-          <h4 className="font-display text-xl font-medium text-[#141414] leading-snug">
+          <h4 className="font-display text-xl font-normal text-[#141414] leading-snug">
             {inspectedNode.label}
           </h4>
 
-          <p className="text-sm text-[#6E6A61] leading-relaxed">
+          <p className="text-sm text-[#5E5B55] leading-relaxed">
             {inspectedNode.role}
           </p>
 
           <div className="grid grid-cols-3 gap-2">
-            <div className="bg-[#F5F2EB] border border-[#E2DDD2] p-2.5">
-              <span className="block font-mono text-[9.5px] text-[#6E6A61]">DEGREE</span>
+            <div className="bg-[#F4F1EA] border border-[#D9D4C7] p-2.5">
+              <span className="block font-sans text-[9.5px] tracking-[0.06em] text-[#5E5B55]">DEGREE</span>
               <span className="font-display text-xl text-[#141414] tabular-nums">{inspectedNode.degree}</span>
             </div>
-            <div className="bg-[#F5F2EB] border border-[#E2DDD2] p-2.5">
-              <span className="block font-mono text-[9.5px] text-[#6E6A61]">BETWEENNESS</span>
+            <div className="bg-[#F4F1EA] border border-[#D9D4C7] p-2.5">
+              <span className="block font-sans text-[9.5px] tracking-[0.06em] text-[#5E5B55]">BETWEENNESS</span>
               <span className="font-display text-xl text-[#141414] tabular-nums">
                 {inspectedNode.betweenness.toFixed(4)}
               </span>
             </div>
-            <div className="bg-[#F5F2EB] border border-[#E2DDD2] p-2.5">
-              <span className="block font-mono text-[9.5px] text-[#6E6A61]">REACH</span>
+            <div className="bg-[#F4F1EA] border border-[#D9D4C7] p-2.5">
+              <span className="block font-sans text-[9.5px] tracking-[0.06em] text-[#5E5B55]">REACH</span>
               <span className="font-display text-xl text-[#141414] tabular-nums">{inspectedNode.reach}</span>
             </div>
           </div>
 
           <div>
-            <div className="font-mono text-[10px] uppercase text-[#6E6A61] mb-1.5">
+            <div className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#5E5B55] mb-1.5">
               Connected Edges ({connectedEdges.length})
             </div>
             <ul className="max-h-[210px] overflow-y-auto flex flex-col gap-1.5 pr-1">
@@ -670,13 +670,13 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
                     <button
                       type="button"
                       onClick={() => setSelectedNodeId(other.id)}
-                      className="w-full text-left flex items-center justify-between gap-2 px-2.5 py-1.5 bg-[#F5F2EB] border border-[#E2DDD2] hover:border-[#141414] hover:bg-[#EBE6DC] text-xs text-[#141414] cursor-pointer transition-colors"
+                      className="w-full text-left flex items-center justify-between gap-2 px-2.5 py-1.5 bg-[#F4F1EA] border border-[#D9D4C7] hover:border-[#141414] hover:bg-[#ECE8DD] text-xs text-[#141414] cursor-pointer transition-colors"
                     >
                       <span>
                         <strong>{isOut ? '→' : '←'} {other.short}</strong>{' '}
-                        <span className="text-[#6E6A61]">({other.type})</span>
+                        <span className="text-[#5E5B55]">({other.type})</span>
                       </span>
-                      <span className="font-mono text-[9.5px] uppercase px-1.5 py-0.5 bg-[#FBEAE6] text-[#C84B31] border border-[#C84B31]/30 shrink-0">
+                      <span className="font-mono text-[9.5px] uppercase px-1.5 py-0.5 bg-[#EFE3DF] text-[#7A1F1F] border border-[#7A1F1F]/30 shrink-0">
                         {e.rel}
                       </span>
                     </button>
