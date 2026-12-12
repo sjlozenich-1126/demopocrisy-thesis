@@ -21,7 +21,7 @@ const RECLAMATION_STAGES = [
   {
     step: '04',
     name: 'Autonomy',
-    desc: 'Reclaiming biological grounding via the #ABD822 key against institutional projective identification.',
+    desc: 'Reclaiming biological grounding via the Ground-0 key against institutional projective identification.',
   },
   {
     step: '05',
@@ -74,13 +74,13 @@ export const SovereignReclamationWidget: React.FC<{ embedded?: boolean }> = ({ e
       <div className="mb-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#222a36] pb-2 mb-3 font-sans text-[10.5px] uppercase tracking-[0.12em] text-[#222a36]/70">
           <span>FIG 08.1 · SOVEREIGN RECLAMATION &amp; Z-AXIS VOLUME SIMULATOR</span>
-          <span>CHAPTER VIII · COUNTER-ARCHITECTURE &amp; #ABD822</span>
+          <span>CHAPTER VIII · COUNTER-ARCHITECTURE &amp; GROUND 0</span>
         </div>
-        <h3 className="font-display text-[26px] sm:text-[34px] leading-[1.12] font-medium tracking-tight text-[#222a36] mb-2">
+        <h3 className="font-display text-[24px] sm:text-[30px] leading-[1.14] font-normal tracking-[-0.015em] text-[#222a36] mb-2">
           Compute-Volume Equation (V<sub>case</sub> = W × D × Z) &amp; Parallel Review
         </h3>
         <p className="text-sm text-[#222a36]/75 max-w-3xl leading-relaxed">
-          Adjust Evidential Thickness (Z) to observe how administrative flattening (Z → 0) collapses a three-dimensional constitutional claim into an easily dismissed 2D surface—and test the Dual-Track Parallel Review solution anchored by #ABD822.
+          Adjust Evidential Thickness (Z) to observe how administrative flattening (Z → 0) collapses a three-dimensional constitutional claim into an easily dismissed 2D surface—and test the Dual-Track Parallel Review solution anchored by Ground 0.
         </p>
       </div>
 
@@ -131,11 +131,11 @@ export const SovereignReclamationWidget: React.FC<{ embedded?: boolean }> = ({ e
                   strokeWidth="1"
                   strokeDasharray="3,2"
                 />
-                {/* Top face (anchored with #ABD822 when thick) */}
+                {/* Top face (anchored with Archival Blue when thick) */}
                 <polygon
                   points={`${originX},${originY} ${originX + zOffset},${originY - zOffset * 0.55} ${originX + boxW + zOffset},${originY - zOffset * 0.55} ${originX + boxW},${originY}`}
-                  fill={isFlattened ? '#fa3636' : '#ABD822'}
-                  fillOpacity={isFlattened ? 0.75 : 0.45}
+                  fill={isFlattened ? '#fa3636' : '#9cc4ff'}
+                  fillOpacity={isFlattened ? 0.75 : 0.65}
                   stroke="#222a36"
                   strokeWidth="1.2"
                 />
@@ -211,14 +211,11 @@ export const SovereignReclamationWidget: React.FC<{ embedded?: boolean }> = ({ e
                 />
               </div>
               <div className="p-2.5 bg-[#edece8] border border-[#222a36]/25 flex items-center gap-2.5">
-                <div
-                  className="w-7 h-7 shrink-0 border border-[#222a36] flex items-center justify-center font-mono text-[8.5px] font-bold"
-                  style={{ backgroundColor: '#ABD822', color: '#222a36' }}
-                >
-                  #822
+                <div className="w-7 h-7 shrink-0 border border-[#222a36] bg-[#9cc4ff] text-[#222a36] flex items-center justify-center font-mono text-[8.5px] font-semibold">
+                  Z≫0
                 </div>
                 <span className="text-[11px] text-[#222a36]/75 leading-snug">
-                  Biological Key <strong>#ABD822</strong> locks Z ≫ 0 against administrative erasure.
+                  <strong>Ground-0 Archival Key</strong> locks Z ≫ 0 against administrative erasure.
                 </span>
               </div>
             </div>

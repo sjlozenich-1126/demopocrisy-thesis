@@ -73,7 +73,7 @@ export const RESEARCH_METADATA = {
   networkNodes: 57,
   networkEdges: 80,
   spdCentrality: "0.0040 (Highest Betweenness)",
-  colorFrequencyAnchor: "#ABD822", // Electric Lime
+  colorFrequencyAnchor: "#9cc4ff", // Archival Slate Blue
   headerAccentColor: "#fa3636", // Vivid red accent
 };
 
@@ -722,7 +722,7 @@ export const CHAPTERS: Chapter[] = [
     title: "Sovereign Counter-Architecture: The Policy of Truth & The Parallel Review Framework",
     germanSubtitle: "Die Gegenarchitektur: Das Wahrheitsgebot und die Parallele Revision",
     epistemicLayer: "Forward Trajectory",
-    summaryDeck: "Re-inflating the Z-axis of evidential thickness, deploying biological frequency anchoring (#ABD822), establishing the Demopocrisy Counter-Archive, and codifying the five statutory reform directives.",
+    summaryDeck: "Re-inflating the Z-axis of evidential depth, deploying Ground-0 archival anchoring, establishing the Demopocrisy Counter-Archive, and codifying the five statutory reform directives.",
     sections: [
       {
         title: "I. The Parallel Review Framework: Decoupling Clinical Care from Evidentiary Investigation",
@@ -741,7 +741,7 @@ export const CHAPTERS: Chapter[] = [
         paragraphs: [
           "To break free from administrative containment, the subject must transition from 'Reactive Mediation' to 'Endogenous Generation,' acting as the active Charioteer-Administrator of their own record.",
           "Re-inflation requires forcing the Z-axis (Evidential Thickness) to remain strictly locked above zero (Z ≫ 0) by replacing 'thin' administrative paperwork with 'thick' forensic bedrock: injecting raw digital metadata, IP server logs, DNA evidence, and chronological discovery logs directly into the public record.",
-          "Frequency-Locking via #ABD822 ('Electric Lime'): Utilizing the precise 24-bit hexadecimal frequency of the biological birth-key as a stabilizing anchor to align the subject's biological sensing apparatus with their structural architecture, resisting cognitive fragmentation. By assembling an uncompressible, independent counter-archive that juxtaposes public state court portal screens ('Archived — No Docket Info') against certified active county dockets (60+ hearings), the subject reclaims narrative sovereignty."
+          "Ground-0 Archival Key Locking: Utilizing an independent primary-record verification key as a stabilizing anchor to align the subject's empirical record with structural legal architecture, resisting cognitive fragmentation. By assembling an uncompressible, independent counter-archive that juxtaposes public state court portal screens ('Archived — No Docket Info') against certified active county dockets (60+ hearings), the subject reclaims narrative sovereignty."
         ]
       }
     ],
@@ -749,9 +749,9 @@ export const CHAPTERS: Chapter[] = [
     marginalia: [
       {
         id: "m-18",
-        anchorText: "#ABD822",
+        anchorText: "Ground-0 Archival Key",
         type: "frequency",
-        note: "Hexadecimal frequency anchor (#ABD822 'Electric Lime') established in Policy of Truth Ground 0 as a biological stabilizing key against cybernetic administrative gaslighting.",
+        note: "Forensic stabilizing anchor established in Policy of Truth Ground 0 as an evidentiary root of trust against cybernetic administrative gaslighting.",
         author: "Sovereign Narrative Architecture",
         pageRef: "Policy of Truth §5.1"
       },
@@ -777,7 +777,7 @@ export const CONCORDANCE_TERMS = [
   { term: "Z-Axis / Evidential Thickness", count: 38, category: "Information Architecture", definition: "The third dimension of legal volume (forensic substance: DNA, server logs, metadata) that institutions flatten toward zero (Z → 0)." },
   { term: "Parallel Review", count: 27, category: "Reform", definition: "Mandatory dual-track framework decoupling clinical medical triage from independent technical and evidentiary investigation." },
   { term: "Systemic Discrepancy Index (D)", count: 24, category: "Metric", definition: "Mathematical formulation Dk = ∑ (w1 P + w2 C + w3 D + w4 R) measuring institutional deviation from constitutional baselines (Mean D̄ = 89.75)." },
-  { term: "Electric Lime (#ABD822)", count: 18, category: "Frequency Anchor", definition: "24-bit biological frequency anchor used to lock the forensic Z-axis and resist cognitive fragmentation." }
+  { term: "Ground-0 Z-Axis Key", count: 18, category: "Frequency Anchor", definition: "Independent forensic anchor used to lock the Z-axis (Z ≫ 0) and resist cognitive fragmentation." }
 ];
 
 export const PRECEDENT_AUTHORITIES = [

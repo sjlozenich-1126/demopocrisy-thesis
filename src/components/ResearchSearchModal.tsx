@@ -336,7 +336,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
                   <span className="text-[11px] font-sans text-[#222a36]/70">{item.source}</span>
                 </div>
 
-                <h4 className="font-display text-lg sm:text-xl font-medium text-[#222a36] group-hover:text-[#fa3636] transition-colors mb-1.5 leading-snug">
+                <h4 className="font-display text-lg sm:text-[19px] font-normal text-[#222a36] group-hover:text-[#fa3636] transition-colors mb-1.5 leading-[1.22]">
                   {renderDemopocrisy(item.title)}
                 </h4>
 

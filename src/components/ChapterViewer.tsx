@@ -70,7 +70,7 @@ const DIAGRAM_META: Record<
     plateLabel: 'Plate VIII · Interactive Analytical Exhibit',
     title: 'Z-Axis Sovereign Re-Inflation & Dual-Track Parallel Review',
     subtitle:
-      'Simulate V_case = W × D × Z volume collapse vs. #ABD822 re-inflation and step through the 7 stages of reclamation.',
+      'Simulate V_case = W × D × Z volume collapse vs. Ground-0 re-inflation and step through the 7 stages of reclamation.',
   },
 };
 
@@ -178,7 +178,7 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
               CHAPTER {chapter.romanNumeral}
             </div>
 
-            <h1 className="text-[32px] sm:text-[42px] lg:text-[46px] font-display text-[#222a36] font-medium tracking-[-0.02em] mb-2 leading-[1.08] break-words">
+            <h1 className="text-[28px] sm:text-[36px] lg:text-[42px] font-display text-[#222a36] font-normal tracking-[-0.015em] mb-2 leading-[1.12] break-words">
               {renderDemopocrisy(chapter.title)}
             </h1>
 
@@ -225,7 +225,7 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
           <div className="space-y-8 text-left sm:text-justify font-serif text-[#222a36] text-[16px] sm:text-[17.5px] leading-[1.82]">
             {chapter.sections.map((section, sIdx) => (
               <section key={sIdx} className="space-y-5">
-                <h2 className="text-2xl sm:text-[28px] font-display text-[#222a36] font-medium tracking-[-0.015em] leading-[1.16] pt-4 border-b border-[#222a36]/25 pb-2">
+                <h2 className="text-[21px] sm:text-[26px] font-display text-[#222a36] font-normal tracking-[-0.015em] leading-[1.18] pt-4 border-b border-[#222a36]/25 pb-2">
                   {renderDemopocrisy(section.title)}
                 </h2>
 
@@ -311,7 +311,7 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
                 <div className="font-sans text-[10.5px] uppercase tracking-[0.09em] text-[#fa3636] font-semibold">
                   {diagramMeta.plateLabel}
                 </div>
-                <div className="font-display text-xl font-medium text-[#222a36]">
+                <div className="font-display text-lg sm:text-xl font-normal leading-[1.2] text-[#222a36]">
                   {diagramMeta.title}
                 </div>
                 <p className="text-xs font-serif text-[#222a36]/75">{diagramMeta.subtitle}</p>

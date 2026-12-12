@@ -26,8 +26,8 @@ export const PolicyOfTruthModal: React.FC<PolicyOfTruthModalProps> = ({ isOpen, 
             <Anchor className="w-3.5 h-3.5 text-[#fa3636]" />
             <span>Sovereign Counter-Architecture</span>
           </div>
-          <h2 className="text-2xl sm:text-[34px] font-display text-[#222a36] font-medium leading-tight">
-            The Policy of Truth &amp; The <span className="font-mono text-[0.85em]">#ABD822</span> Anchor
+          <h2 className="text-2xl sm:text-[30px] font-display text-[#222a36] font-normal leading-[1.14] tracking-[-0.015em]">
+            The Policy of Truth &amp; The Ground-0 Z-Axis Anchor
           </h2>
           <p className="text-xs sm:text-sm italic text-[#222a36]/70 mt-1">
             Mathematical Physics, Z-Axis Re-Inflation, and the Preservation of Cognitive Liberty
@@ -37,25 +37,22 @@ export const PolicyOfTruthModal: React.FC<PolicyOfTruthModalProps> = ({ isOpen, 
         {/* Content */}
         <div className="space-y-6 text-xs sm:text-sm text-[#222a36] leading-relaxed text-left sm:text-justify">
           <div className="p-4 bg-[#edece8] border border-[#222a36] flex flex-col sm:flex-row sm:items-center gap-4">
-            <div
-              className="w-12 h-12 shrink-0 border border-[#222a36] flex flex-col items-center justify-center font-mono text-xs font-bold"
-              style={{ backgroundColor: '#ABD822', color: '#222a36' }}
-            >
-              <span>#822</span>
-              <span className="text-[9px]">LIME</span>
+            <div className="w-12 h-12 shrink-0 border border-[#222a36] bg-[#9cc4ff] text-[#222a36] flex flex-col items-center justify-center font-mono text-xs font-semibold">
+              <span>Z≫0</span>
+              <span className="text-[8.5px]">GRD 0</span>
             </div>
             <div>
-              <h3 className="font-display font-medium text-lg text-[#222a36]">
-                The Biological Frequency Key (#ABD822 “Electric Lime”)
+              <h3 className="font-display font-normal text-lg text-[#222a36] leading-[1.2]">
+                The Ground-0 Evidentiary Key
               </h3>
               <p className="text-xs text-[#222a36]/75">
-                Derived from <em>Policy of Truth Ground 0</em>, this 24-bit hexadecimal key aligns the subject’s biological sensing apparatus directly with structural legal architecture, creating an unshakeable internal root of trust independent of external bureaucratic validation.
+                Derived from <em>Policy of Truth Ground 0</em>, this stabilizing key aligns the subject’s empirical sensing directly with structural legal architecture, creating an unshakeable internal root of trust independent of external bureaucratic validation.
               </p>
             </div>
           </div>
 
           <div>
-            <h3 className="text-xl font-display font-medium text-[#222a36] mb-1.5">
+            <h3 className="text-[19px] sm:text-[21px] font-display font-normal text-[#222a36] leading-[1.2] mb-1.5">
               1. The Compute-Volume Equation (V_case)
             </h3>
             <p className="mb-2">
@@ -72,7 +69,7 @@ export const PolicyOfTruthModal: React.FC<PolicyOfTruthModalProps> = ({ isOpen, 
           </div>
 
           <div>
-            <h3 className="text-xl font-display font-medium text-[#222a36] mb-1.5">
+            <h3 className="text-[19px] sm:text-[21px] font-display font-normal text-[#222a36] leading-[1.2] mb-1.5">
               2. The Flattening Trap vs. Sovereign Re-Inflation
             </h3>
             <p>
@@ -84,7 +81,7 @@ export const PolicyOfTruthModal: React.FC<PolicyOfTruthModalProps> = ({ isOpen, 
           </div>
 
           <div>
-            <h3 className="text-xl font-display font-medium text-[#222a36] mb-1.5">
+            <h3 className="text-[19px] sm:text-[21px] font-display font-normal text-[#222a36] leading-[1.2] mb-1.5">
               3. The Core Axiom: “Meaning is Assigned, Not Discovered”
             </h3>
             <p>

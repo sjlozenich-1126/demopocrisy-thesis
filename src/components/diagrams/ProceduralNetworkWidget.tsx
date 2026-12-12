@@ -528,7 +528,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
           <span>FIG 04.1 · CLARION SENTINEL RELATIONAL GRAPH</span>
           <span>57 NODES · 80 DIRECTIONAL EDGES</span>
         </div>
-        <h3 className="font-display text-[26px] sm:text-[34px] leading-[1.12] font-medium tracking-tight text-[#222a36] mb-2">
+        <h3 className="font-display text-[24px] sm:text-[30px] leading-[1.14] font-normal tracking-[-0.015em] text-[#222a36] mb-2">
           57-node procedural justice network.
         </h3>
         <p className="text-sm text-[#222a36]/75 max-w-2xl leading-relaxed">
@@ -641,7 +641,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
             <span className="font-mono text-[11px] text-[#222a36]/70">NODE {inspectedNode.id}</span>
           </div>
 
-          <h4 className="font-display text-2xl font-medium text-[#222a36] leading-snug">
+          <h4 className="font-display text-[20px] sm:text-[22px] font-normal text-[#222a36] leading-[1.2]">
             {inspectedNode.label}
           </h4>
 
@@ -652,17 +652,17 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
           <div className="grid grid-cols-3 gap-2">
             <div className="bg-[#edece8] border border-[#222a36]/25 p-2.5">
               <span className="block font-sans text-[9.5px] tracking-[0.06em] text-[#222a36]/70">DEGREE</span>
-              <span className="font-display font-medium text-xl text-[#222a36] tabular-nums">{inspectedNode.degree}</span>
+              <span className="font-display font-normal text-xl text-[#222a36] tabular-nums">{inspectedNode.degree}</span>
             </div>
             <div className="bg-[#edece8] border border-[#222a36]/25 p-2.5">
               <span className="block font-sans text-[9.5px] tracking-[0.06em] text-[#222a36]/70">BETWEENNESS</span>
-              <span className="font-display font-medium text-xl text-[#222a36] tabular-nums">
+              <span className="font-display font-normal text-xl text-[#222a36] tabular-nums">
                 {inspectedNode.betweenness.toFixed(4)}
               </span>
             </div>
             <div className="bg-[#edece8] border border-[#222a36]/25 p-2.5">
               <span className="block font-sans text-[9.5px] tracking-[0.06em] text-[#222a36]/70">REACH</span>
-              <span className="font-display font-medium text-xl text-[#222a36] tabular-nums">{inspectedNode.reach}</span>
+              <span className="font-display font-normal text-xl text-[#222a36] tabular-nums">{inspectedNode.reach}</span>
             </div>
           </div>
 

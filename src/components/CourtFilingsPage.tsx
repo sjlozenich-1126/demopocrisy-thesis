@@ -94,7 +94,7 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
         <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#fa3636] font-semibold mb-2">
           Primary Source Documentary Repository · 2021–2026
         </p>
-        <h1 className="text-[32px] sm:text-[42px] lg:text-[46px] font-display text-[#222a36] font-medium tracking-[-0.02em] leading-[1.08] mb-3">
+        <h1 className="text-[28px] sm:text-[36px] lg:text-[42px] font-display text-[#222a36] font-normal tracking-[-0.015em] leading-[1.12] mb-3">
           Court Documents &amp; Official Filings Index
         </h1>
         <p className="text-sm sm:text-base font-serif italic text-[#222a36]/70 max-w-3xl leading-relaxed">
@@ -105,7 +105,7 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
       {/* Aggregate Telemetry Strip */}
       <div className="bg-[#edece8] border border-[#222a36] mb-8 grid grid-cols-2 sm:grid-cols-4 text-center font-serif">
         <div className="p-4 border-b sm:border-b-0 border-r border-[#222a36]/25">
-          <div className="text-2xl sm:text-[28px] font-display font-medium text-[#222a36] tabular-nums">
+          <div className="text-2xl sm:text-[28px] font-display font-normal text-[#222a36] tabular-nums">
             {COURT_FILINGS.length}
           </div>
           <div className="text-[10.5px] font-sans text-[#222a36]/70 uppercase tracking-[0.09em]">
@@ -113,7 +113,7 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
           </div>
         </div>
         <div className="p-4 border-b sm:border-b-0 sm:border-r border-[#222a36]/25">
-          <div className="text-2xl sm:text-[28px] font-display font-medium text-[#fa3636] tabular-nums">
+          <div className="text-2xl sm:text-[28px] font-display font-normal text-[#fa3636] tabular-nums">
             {FILING_DOCKETS.length}
           </div>
           <div className="text-[10.5px] font-sans text-[#222a36]/70 uppercase tracking-[0.09em]">
@@ -121,7 +121,7 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
           </div>
         </div>
         <div className="p-4 border-r border-[#222a36]/25">
-          <div className="text-2xl sm:text-[28px] font-display font-medium text-[#222a36] tabular-nums">
+          <div className="text-2xl sm:text-[28px] font-display font-normal text-[#222a36] tabular-nums">
             2021–2026
           </div>
           <div className="text-[10.5px] font-sans text-[#222a36]/70 uppercase tracking-[0.09em]">
@@ -129,7 +129,7 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
           </div>
         </div>
         <div className="p-4">
-          <div className="text-2xl sm:text-[28px] font-display font-medium text-[#222a36] tabular-nums">
+          <div className="text-2xl sm:text-[28px] font-display font-normal text-[#222a36] tabular-nums">
             {filteredFilings.length}
           </div>
           <div className="text-[10.5px] font-sans text-[#222a36]/70 uppercase tracking-[0.09em]">
@@ -255,7 +255,7 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
                       {group.docs.length} Documents
                     </span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-display font-medium text-[#222a36] mt-0.5 leading-snug">
+                  <h2 className="text-[19px] sm:text-[22px] font-display font-normal text-[#222a36] mt-0.5 leading-[1.2]">
                     {group.title}
                   </h2>
                 </div>

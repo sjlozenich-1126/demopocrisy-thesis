@@ -248,7 +248,7 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
         <span>AUDIT WINDOW: 2020–2026 · 9 DOCKETS</span>
       </div>
 
-      <h3 className="font-display text-[26px] sm:text-[34px] leading-[1.12] font-medium tracking-tight text-[#222a36] mb-2">
+      <h3 className="font-display text-[24px] sm:text-[30px] leading-[1.14] font-normal tracking-[-0.015em] text-[#222a36] mb-2">
         Discrepancy Telemetry &amp; Temporal Overlap Matrix
       </h3>
       <p className="text-sm text-[#222a36]/75 max-w-2xl leading-relaxed mb-5">
@@ -303,7 +303,7 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
           <span className="block font-sans text-[10px] uppercase tracking-[0.1em] text-[#222a36]/70 mb-1">
             Mean Discrepancy Index
           </span>
-          <span className="block font-display font-medium text-xl sm:text-3xl text-[#222a36] leading-none tabular-nums">
+          <span className="block font-display font-normal text-xl sm:text-3xl text-[#222a36] leading-none tabular-nums">
             88.4 / 100
           </span>
           <span className="block font-mono text-[10px] sm:text-[10.5px] text-[#fa3636] mt-1">
@@ -314,7 +314,7 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
           <span className="block font-sans text-[10px] uppercase tracking-[0.1em] text-[#222a36]/70 mb-1">
             Unproduced Primary Evidence
           </span>
-          <span className="block font-display font-medium text-xl sm:text-3xl text-[#222a36] leading-none tabular-nums">
+          <span className="block font-display font-normal text-xl sm:text-3xl text-[#222a36] leading-none tabular-nums">
             1,340+ Days
           </span>
           <span className="block font-mono text-[10px] sm:text-[10.5px] text-[#fa3636] mt-1">
@@ -325,7 +325,7 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
           <span className="block font-sans text-[10px] uppercase tracking-[0.1em] text-[#222a36]/70 mb-1">
             Dual-Memory Split Rate
           </span>
-          <span className="block font-display font-medium text-xl sm:text-3xl text-[#222a36] leading-none tabular-nums">
+          <span className="block font-display font-normal text-xl sm:text-3xl text-[#222a36] leading-none tabular-nums">
             7 of 9 Dockets
           </span>
           <span className="block font-mono text-[10px] sm:text-[10.5px] text-[#fa3636] mt-1">
@@ -336,7 +336,7 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
           <span className="block font-sans text-[10px] uppercase tracking-[0.1em] text-[#222a36]/70 mb-1">
             Max Tolling / Bed-Wait Lag
           </span>
-          <span className="block font-display font-medium text-xl sm:text-3xl text-[#222a36] leading-none tabular-nums">
+          <span className="block font-display font-normal text-xl sm:text-3xl text-[#222a36] leading-none tabular-nums">
             200 Days
           </span>
           <span className="block font-mono text-[10px] sm:text-[10.5px] text-[#fa3636] mt-1">
@@ -458,7 +458,7 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
             <span className="font-mono text-[11px] text-[#222a36]/70">{selected.span}</span>
           </div>
 
-          <h4 className="font-display text-2xl font-medium text-[#222a36] leading-snug">
+          <h4 className="font-display text-[20px] sm:text-[22px] font-normal text-[#222a36] leading-[1.2]">
             {selected.title}
           </h4>
 

@@ -32,7 +32,7 @@ export const AnnotationModal: React.FC<AnnotationModalProps> = ({
           {annotation.pageRef && <span className="font-mono text-[#222a36]/70">· {annotation.pageRef}</span>}
         </div>
 
-        <h3 className="text-2xl font-display font-medium text-[#222a36] mb-3 leading-snug">
+        <h3 className="text-[21px] sm:text-[23px] font-display font-normal text-[#222a36] mb-3 leading-[1.22]">
           “{renderDemopocrisy(annotation.anchorText)}”
         </h3>
 

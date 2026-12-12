@@ -28,59 +28,57 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="no-print sticky top-0 z-40 bg-[#edece8] transition-colors text-[#222a36]">
       {/* Main Header Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-3 sm:gap-6">
-        {/* Left: Twin-stroke brand mark + Libre Caslon Text wordmark + Red edition numeral */}
-        <div className="flex items-center gap-6 lg:gap-9 min-w-0">
-          <button
-            type="button"
-            onClick={() => onSelectTab('frontispiece')}
-            className="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none min-w-0 shrink-0"
-            title="The Comprehensive and Coherent Edition of the Forensic, Systemic, and Psychoanalytic Works Volume I"
-          >
-            {/* Slanted parallel twin strokes */}
-            <span className="flex items-center gap-[3.5px] shrink-0" aria-hidden="true">
-              <span className="block w-[2px] h-4 bg-[#222a36] rotate-[13.3deg] origin-center" />
-              <span className="block w-[2px] h-4 bg-[#222a36] rotate-[13.3deg] origin-center" />
-            </span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
+        {/* Left: Twin-stroke brand mark + Hedvig Letters Serif wordmark + Red edition numeral */}
+        <button
+          type="button"
+          onClick={() => onSelectTab('frontispiece')}
+          className="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none min-w-0 shrink-0"
+          title="The Comprehensive and Coherent Edition of the Forensic, Systemic, and Psychoanalytic Works Volume I"
+        >
+          {/* Slanted parallel twin strokes */}
+          <span className="flex items-center gap-[3px] shrink-0" aria-hidden="true">
+            <span className="block w-[1.75px] h-4 bg-[#222a36] rotate-[14deg] origin-center" />
+            <span className="block w-[1.75px] h-4 bg-[#222a36] rotate-[14deg] origin-center" />
+          </span>
 
-            <span className="flex items-start gap-1">
-              <span className="font-display font-normal text-[24px] sm:text-[27px] tracking-[-0.025em] text-[#222a36] leading-none">
-                Demo<em className="italic">pocrisy</em>
-              </span>
-              <span className="font-sans text-[10.5px] font-semibold tracking-[0.09em] uppercase text-[#fa3636] leading-none mt-0.5">
-                I
-              </span>
+          <span className="flex items-start gap-1">
+            <span className="font-display font-normal text-[21px] sm:text-[24px] tracking-[-0.015em] text-[#222a36] leading-none">
+              Demo<em className="italic">pocrisy</em>
             </span>
-          </button>
+            <span className="font-sans text-[9.5px] font-semibold tracking-[0.08em] uppercase text-[#fa3636] leading-none mt-0.5">
+              I
+            </span>
+          </span>
+        </button>
 
-          {/* Center-Left Inline Nav Links */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-6 font-sans text-[13px] font-medium">
-            {NAV_ITEMS.map((item) => {
-              const isActive = currentTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onSelectTab(item.id)}
-                  className={`relative whitespace-nowrap shrink-0 py-1 transition-colors cursor-pointer ${
-                    isActive
-                      ? 'text-[#222a36]'
-                      : 'text-[#222a36]/65 hover:text-[#222a36]'
+        {/* Center: Evenly balanced Inline Nav Links */}
+        <nav className="hidden lg:flex items-center justify-center gap-5 xl:gap-7 font-sans text-[13px] font-medium flex-1 min-w-0">
+          {NAV_ITEMS.map((item) => {
+            const isActive = currentTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onSelectTab(item.id)}
+                className={`relative whitespace-nowrap shrink-0 py-1 transition-colors cursor-pointer ${
+                  isActive
+                    ? 'text-[#222a36]'
+                    : 'text-[#222a36]/65 hover:text-[#222a36]'
+                }`}
+              >
+                <span>{item.label}</span>
+                <span
+                  className={`absolute left-0 right-0 -bottom-[1px] h-[2px] transition-opacity ${
+                    isActive ? 'bg-[#fa3636] opacity-100' : 'bg-[#222a36] opacity-0'
                   }`}
-                >
-                  <span>{item.label}</span>
-                  <span
-                    className={`absolute left-0 right-0 -bottom-[1px] h-[2px] transition-opacity ${
-                      isActive ? 'bg-[#fa3636] opacity-100' : 'bg-[#222a36] opacity-0'
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </nav>
-        </div>
+                />
+              </button>
+            );
+          })}
+        </nav>
 
-        {/* Right: Active Folio indicator + Sharp Slate Ink Search Action */}
+        {/* Right: Active Folio indicator + Sharp Ink Search Action */}
         <div className="flex items-center gap-4 shrink-0">
           <span className="hidden xl:inline-block font-serif italic text-[13px] text-[#222a36]/70 whitespace-nowrap">
             {activeFolio}
@@ -89,7 +87,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenSearch}
-            className="flex items-center gap-2 px-3 sm:px-4 h-9 sm:h-10 text-[12px] sm:text-[12.5px] font-sans font-medium text-[#edece8] bg-[#222a36] hover:bg-[#fa3636] border border-[#222a36] hover:border-[#fa3636] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="flex items-center gap-2 px-3 sm:px-4 h-9 text-[12px] sm:text-[12.5px] font-sans font-medium text-[#edece8] bg-[#222a36] hover:bg-[#fa3636] border border-[#222a36] hover:border-[#fa3636] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             aria-label="Open Scholarly Concordance Search"
           >
             <Search className="w-3.5 h-3.5 shrink-0" />
@@ -127,7 +125,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Signature Broadsheet Double Hairline Rule */}
       <div className="w-full pointer-events-none" aria-hidden="true">
-        <div className="border-t-[2px] border-[#222a36]" />
+        <div className="border-t-[1.5px] border-[#222a36]" />
         <div className="h-[2px] bg-transparent" />
         <div className="border-b border-[#222a36]" />
       </div>

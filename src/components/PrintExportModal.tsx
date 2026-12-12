@@ -85,7 +85,7 @@ export const PrintExportModal: React.FC<PrintExportModalProps> = ({
             <Printer className="w-3.5 h-3.5 text-[#fa3636]" />
             <span>Archival Press &amp; Export</span>
           </div>
-          <h2 className="text-2xl sm:text-[28px] font-display text-[#222a36] font-medium leading-tight">
+          <h2 className="text-[22px] sm:text-[26px] font-display text-[#222a36] font-normal leading-[1.18] tracking-[-0.015em]">
             Print &amp; Export Comprehensive Edition
           </h2>
           <p className="text-xs italic text-[#222a36]/70 mt-1">

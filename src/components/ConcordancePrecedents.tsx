@@ -72,7 +72,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
         <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#fa3636] font-semibold mb-2">
           Critical Apparatus · Volume I Reference Section
         </p>
-        <h1 className="text-[32px] sm:text-[42px] lg:text-[46px] font-display text-[#222a36] font-medium tracking-[-0.02em] leading-[1.08] mb-3">
+        <h1 className="text-[28px] sm:text-[36px] lg:text-[42px] font-display text-[#222a36] font-normal tracking-[-0.015em] leading-[1.12] mb-3">
           Concordance, Legal Precedents &amp; Reform Directives
         </h1>
         <p className="text-sm sm:text-base italic text-[#222a36]/70 max-w-3xl leading-relaxed">
@@ -137,7 +137,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
                   </span>
                 </div>
 
-                <h3 className="text-2xl font-display font-medium text-[#222a36] mb-2 leading-snug">
+                <h3 className="text-[20px] sm:text-[22px] font-display font-normal text-[#222a36] mb-2 leading-[1.2]">
                   {renderDemopocrisy(item.term)}
                 </h3>
 
@@ -169,7 +169,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#222a36]/25 pb-2">
                 <div>
-                  <h3 className="text-xl font-display font-medium text-[#222a36] leading-snug">
+                  <h3 className="text-[19px] sm:text-xl font-display font-normal text-[#222a36] leading-[1.2]">
                     {pr.caseName}
                   </h3>
                   <span className="text-xs font-mono text-[#222a36]/70 font-medium">{pr.citation}</span>
@@ -237,7 +237,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
                   </span>
                 </div>
 
-                <h3 className="text-2xl font-display font-medium text-[#222a36] leading-snug">
+                <h3 className="text-[20px] sm:text-[22px] font-display font-normal text-[#222a36] leading-[1.2]">
                   {ref.title}
                 </h3>
 

@@ -87,7 +87,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
           <span>FIG 01.1 · THREE-LAYER STRATIGRAPHIC MODEL</span>
           <span>FOUR AUDITED KING COUNTY DOCKETS</span>
         </div>
-        <h3 className="font-display text-[26px] sm:text-[34px] leading-[1.12] font-medium tracking-tight text-[#222a36] mb-2">
+        <h3 className="font-display text-[24px] sm:text-[30px] leading-[1.14] font-normal tracking-[-0.015em] text-[#222a36] mb-2">
           Three-Layer Stratigraphic Excavation Model
         </h3>
         <p className="text-sm text-[#222a36]/75 max-w-2xl leading-relaxed">
@@ -165,7 +165,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
               <text x="30" y="42" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#222a36" fillOpacity="0.72">
                 TIER 01 · SURFACE LAYER (CRUST)
               </text>
-              <text x="30" y="69" fontFamily="'Libre Caslon Text', Georgia, serif" fontSize="17" fontWeight="400" fill="#222a36">
+              <text x="30" y="69" fontFamily="'Hedvig Letters Serif', Georgia, serif" fontSize="17" fontWeight="400" fill="#222a36">
                 The Headline, News Events &amp; Environmental Context
               </text>
               <text x="30" y="94" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fill="#222a36" fillOpacity="0.72">
@@ -197,7 +197,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
               <text x="30" y="172" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#222a36">
                 TIER 02 · INTERMEDIATE STRATUM (MANTLE)
               </text>
-              <text x="30" y="199" fontFamily="'Libre Caslon Text', Georgia, serif" fontSize="17" fontWeight="400" fill="#222a36">
+              <text x="30" y="199" fontFamily="'Hedvig Letters Serif', Georgia, serif" fontSize="17" fontWeight="400" fill="#222a36">
                 Anomalies, Procedural Silence &amp; Due Process Bypass
               </text>
               <text x="30" y="224" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fill="#222a36" fillOpacity="0.75">
@@ -228,7 +228,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
               <text x="30" y="302" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#fa3636">
                 TIER 03 · CORE STRATUM (BEDROCK)
               </text>
-              <text x="30" y="329" fontFamily="'Libre Caslon Text', Georgia, serif" fontSize="17" fontWeight="400" fill="#222a36">
+              <text x="30" y="329" fontFamily="'Hedvig Letters Serif', Georgia, serif" fontSize="17" fontWeight="400" fill="#222a36">
                 Concealed Vulnerabilities, Diagnostic Loops &amp; Reform
               </text>
               <text x="30" y="354" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fill="#222a36" fillOpacity="0.75">
@@ -251,7 +251,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
             <span className="font-mono text-[11px] text-[#222a36]/70">{data.mods}</span>
           </div>
 
-          <h4 className="font-display text-2xl font-medium text-[#222a36] leading-snug">
+          <h4 className="font-display text-[20px] sm:text-[22px] font-normal text-[#222a36] leading-[1.2]">
             {data.title}
           </h4>
 

@@ -57,7 +57,7 @@
 
 @theme {
   --font-serif: "Rhymes", "STIX Two Text", Georgia, serif;
-  --font-display: "Libre Caslon Text", Georgia, serif;
+  --font-display: "Hedvig Letters Serif", Georgia, serif;
   --font-sans: "Instrument Sans", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
@@ -71,7 +71,7 @@
   --color-accent-terracotta: #fa3636;
 }
 
-/* Archival broadsheet typography: Rhymes/STIX Two Text for prose, Libre Caslon Text for titles & headings */
+/* Archival broadsheet typography: Rhymes/STIX Two Text for prose, Hedvig Letters Serif for titles & headings */
 body {
   font-family: var(--font-serif);
   font-weight: 400;
@@ -163,7 +163,7 @@ h4 em,
 
   h1, h2, h3, h4, h5, h6 {
     color: #222a36 !important;
-    font-weight: 500 !important;
+    font-weight: 400 !important;
     break-after: avoid;
   }
 

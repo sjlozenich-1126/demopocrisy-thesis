@@ -210,7 +210,7 @@ export default function App() {
               onClick={() => setIsPolicyOfTruthOpen(true)}
               className="hover:text-[#fa3636] border-b border-transparent hover:border-[#fa3636] transition-colors cursor-pointer"
             >
-              Policy of Truth (#ABD822)
+              Policy of Truth (Ground 0)
             </button>
             <button
               onClick={() => setIsPrintModalOpen(true)}
@@ -232,7 +232,7 @@ export default function App() {
         onNavigateToFilings={handleOpenFilingsForDocket}
       />
 
-      {/* Policy of Truth (#ABD822) Modal */}
+      {/* Policy of Truth (Ground 0) Modal */}
       <PolicyOfTruthModal
         isOpen={isPolicyOfTruthOpen}
         onClose={() => setIsPolicyOfTruthOpen(false)}

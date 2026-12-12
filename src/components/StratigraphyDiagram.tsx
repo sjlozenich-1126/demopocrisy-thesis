@@ -49,7 +49,7 @@ export const StratigraphyDiagram: React.FC = () => {
         <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#fa3636] font-semibold mb-2">
           Interactive Analytical Atlas · Eight Empirical Plates (2020–2026)
         </p>
-        <h1 className="text-[32px] sm:text-[42px] lg:text-[46px] font-display text-[#222a36] font-medium tracking-[-0.02em] leading-[1.08] mb-3">
+        <h1 className="text-[28px] sm:text-[36px] lg:text-[42px] font-display text-[#222a36] font-normal tracking-[-0.015em] leading-[1.12] mb-3">
           Stratigraphy, Competency Bypass, Jurisprudence, Lab Audit &amp; Telemetry
         </h1>
         <p className="text-sm sm:text-base italic text-[#222a36]/70 max-w-3xl leading-relaxed">

@@ -138,7 +138,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
           <span>FIG 02.2 · THE RCW 10.77 COMPETENCY BYPASS &amp; DUSKY PARADOX</span>
           <span>CHAPTER II · PROCEDURAL SUBSTITUTION MODEL</span>
         </div>
-        <h3 className="font-display text-[26px] sm:text-[34px] leading-[1.12] font-medium tracking-tight text-[#222a36] mb-2">
+        <h3 className="font-display text-[24px] sm:text-[30px] leading-[1.14] font-normal tracking-[-0.015em] text-[#222a36] mb-2">
           Competency Bypass vs. Constitutional Trial Flow
         </h3>
         <p className="text-sm text-[#222a36]/75 max-w-3xl leading-relaxed">
@@ -219,7 +219,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
                 >
                   STEP {step.n}
                 </span>
-                <div className="font-display font-medium text-base text-[#222a36] leading-snug mb-1">
+                <div className="font-display font-normal text-base text-[#222a36] leading-snug mb-1">
                   {step.t1} {step.t2}
                 </div>
                 <div className="font-mono text-[10.5px] text-[#222a36]/70 leading-snug">
@@ -275,7 +275,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
                   <text
                     x={x + 12}
                     y={58}
-                    fontFamily="'Libre Caslon Text', Georgia, serif"
+                    fontFamily="'Hedvig Letters Serif', Georgia, serif"
                     fontSize="13.5"
                     fontWeight="400"
                     fill="#222a36"
@@ -310,7 +310,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
               <span className="font-sans text-[10px] uppercase tracking-[0.1em] text-[#fa3636] font-semibold block">
                 {caseData.court}
               </span>
-              <h4 className="font-display text-2xl font-medium text-[#222a36]">
+              <h4 className="font-display text-[20px] sm:text-[22px] font-normal text-[#222a36] leading-[1.2]">
                 {caseData.label}
               </h4>
             </div>
@@ -369,7 +369,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
             </span>
           </div>
 
-          <h4 className="font-display text-2xl font-medium text-[#222a36] leading-snug">
+          <h4 className="font-display text-[20px] sm:text-[22px] font-normal text-[#222a36] leading-[1.2]">
             Dr. Jamie Leavey (Psy.D.) <em>Dusky</em> Competence Audit
           </h4>
           <p className="text-xs text-[#222a36]/75 leading-relaxed">

@@ -131,7 +131,7 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
           <span>FIG 05.1 · CONSTITUTIONAL RUPTURE MATRIX &amp; SELL 4-PRONG AUDIT</span>
           <span>CHAPTER V · FEDERAL &amp; STATE PRECEDENTS</span>
         </div>
-        <h3 className="font-display text-[26px] sm:text-[34px] leading-[1.12] font-medium tracking-tight text-[#222a36] mb-2">
+        <h3 className="font-display text-[24px] sm:text-[30px] leading-[1.14] font-normal tracking-[-0.015em] text-[#222a36] mb-2">
           Six-Axis Constitutional Matrix &amp; Forced Medication Audit
         </h3>
         <p className="text-sm text-[#222a36]/75 max-w-3xl leading-relaxed">
@@ -198,7 +198,7 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
             <span className="font-mono text-[10px] uppercase tracking-wider text-[#fa3636] font-semibold block mb-1">
               Sell v. United States, 539 U.S. 166 (2003)
             </span>
-            <h4 className="font-display text-2xl font-medium text-[#222a36]">
+            <h4 className="font-display text-[20px] sm:text-[22px] font-normal text-[#222a36] leading-[1.2]">
               4-Prong Substantive Due Process Test
             </h4>
           </div>

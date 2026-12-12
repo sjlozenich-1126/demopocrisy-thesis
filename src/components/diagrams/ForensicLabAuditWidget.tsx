@@ -89,7 +89,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
           <span>FIG 06.1 · HMC-LAB-2021-0329 BIOLOGICAL DISSOCIATION AUDIT</span>
           <span>CHAPTER VI · LABORATORY VS. DIAGNOSTIC FRAMING</span>
         </div>
-        <h3 className="font-display text-[26px] sm:text-[34px] leading-[1.12] font-medium tracking-tight text-[#222a36] mb-2">
+        <h3 className="font-display text-[24px] sm:text-[30px] leading-[1.14] font-normal tracking-[-0.015em] text-[#222a36] mb-2">
           CSF Cytology Comparator &amp; 22-Day Hold Timeline
         </h3>
         <p className="text-sm text-[#222a36]/75 max-w-3xl leading-relaxed">
@@ -237,7 +237,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
           </div>
 
           <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#fa3636] p-4 space-y-2.5 text-xs">
-            <h4 className="font-display text-xl font-medium text-[#222a36]">
+            <h4 className="font-display text-[19px] sm:text-[20px] font-normal text-[#222a36] leading-[1.22]">
               {activeInflation.title}
             </h4>
             <div>

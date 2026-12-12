@@ -200,7 +200,7 @@ export function buildHtmlDocument(scope: ExportScope, activeChapterIndex: number
   <title>${escapeHtml(RESEARCH_METADATA.monographTitle)} — ${escapeHtml(scopeTitle)}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet" />
   <style>
     @font-face {
       font-family: "Rhymes";
@@ -282,7 +282,7 @@ export function buildHtmlDocument(scope: ExportScope, activeChapterIndex: number
       font-weight: 600;
     }
     h1, h2, h3 {
-      font-family: "Libre Caslon Text", Georgia, serif;
+      font-family: "Hedvig Letters Serif", Georgia, serif;
       color: #222a36;
       font-weight: 400;
     }

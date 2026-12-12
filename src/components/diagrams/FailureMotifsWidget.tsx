@@ -509,8 +509,8 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
           <span>FIG 02.1 · INSTITUTIONAL FAILURE MOTIFS</span>
           <span>9 CHRONOLOGICAL DOCKETS × 5 FAILURE AXES</span>
         </div>
-        <h3 className="font-display text-[26px] sm:text-[34px] leading-[1.12] font-medium tracking-tight text-[#222a36] mb-2">
-          Institutional failure <em className="italic font-medium text-[#fa3636]">motifs</em>.
+        <h3 className="font-display text-[24px] sm:text-[30px] leading-[1.14] font-normal tracking-[-0.015em] text-[#222a36] mb-2">
+          Institutional failure <em className="italic font-normal text-[#fa3636]">motifs</em>.
         </h3>
         <p className="text-sm text-[#222a36]/75 max-w-2xl leading-relaxed">
           Cross-reference RCW 10.77/71.05 competency loops, database lag, undocumented hospital transfers, diagnostic substitution, and tech-facilitated harassment across all audited dockets.
@@ -596,7 +596,7 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
             </span>
           </div>
 
-          <h4 className="font-display text-2xl font-medium text-[#222a36] leading-snug">
+          <h4 className="font-display text-[20px] sm:text-[22px] font-normal text-[#222a36] leading-[1.2]">
             Case #{activeRow.docket} × {activeCol.label}
           </h4>
 
@@ -642,7 +642,7 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
               <div className="font-mono text-[10px] tracking-[0.06em] text-[#fa3636] font-semibold">
                 {p.num}
               </div>
-              <h5 className="font-display text-xl font-medium text-[#222a36] mt-0.5 mb-1.5">
+              <h5 className="font-display text-[19px] font-normal text-[#222a36] mt-0.5 mb-1.5 leading-[1.22]">
                 {p.title}
               </h5>
               <p className="text-xs text-[#222a36]/75 leading-relaxed">{p.body}</p>
