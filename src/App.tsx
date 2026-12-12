@@ -88,7 +88,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col font-serif bg-[#edece8] text-[#222a36] transition-colors selection:bg-[#9cc4ff]/45">
+    <div className="min-h-screen flex flex-col font-serif bg-[#fef5f9] text-[#222a36] transition-colors selection:bg-[#9cc4ff]/45">
       {/* Top Navigation Bar */}
       <Header
         currentTab={currentTab}
@@ -161,7 +161,7 @@ export default function App() {
       </main>
 
       {/* Archival Broadsheet Footer */}
-      <footer className="no-print border-t-[2px] border-[#222a36] bg-[#edece8] py-8 sm:py-10 px-4 sm:px-8 text-xs font-serif text-[#222a36]/75">
+      <footer className="no-print border-t-[2px] border-[#222a36] bg-[#fef5f9] py-8 sm:py-10 px-4 sm:px-8 text-xs font-serif text-[#222a36]/75">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-1.5 text-left w-full md:w-auto">
             <p className="font-sans font-semibold text-[9.5px] sm:text-[10px] tracking-[0.06em] uppercase text-[#222a36] leading-snug">

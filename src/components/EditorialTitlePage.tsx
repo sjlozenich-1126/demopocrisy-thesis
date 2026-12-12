@@ -16,7 +16,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
   onOpenPolicyOfTruth,
 }) => {
   return (
-    <div className="bg-[#edece8] text-[#222a36]">
+    <div className="bg-[#fef5f9] text-[#222a36]">
       {/* SPACE 2 JUST UNDER THE HEADER KICKER: Broadsheet Hero & Two-Column Index */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-10 sm:pb-14 border-b border-[#222a36]">
         {/* Hero Headline Block */}
@@ -44,7 +44,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               An empirical, mathematical, and psychoanalytic inquiry into administrative compression, competency restoration loops, and federal constitutional conflicts across nine proceedings with zero jury trials.
             </p>
 
-            <div className="border-y border-[#222a36] bg-[#edece8] px-4 sm:px-5 py-4 text-sm sm:text-[15.5px] font-serif leading-relaxed text-[#222a36]">
+            <div className="border-y border-[#222a36] bg-[#fef5f9] px-4 sm:px-5 py-4 text-sm sm:text-[15.5px] font-serif leading-relaxed text-[#222a36]">
               <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#fa3636] mr-2">
                 Note on the Present Edition
               </span>
@@ -55,7 +55,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               <button
                 type="button"
                 onClick={onStartReading}
-                className="inline-flex items-center gap-2.5 px-5 h-11 bg-[#222a36] hover:bg-[#fa3636] text-[#edece8] font-sans text-[13px] font-medium transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-5 h-11 bg-[#222a36] hover:bg-[#fa3636] text-[#fef5f9] font-sans text-[13px] font-medium transition-colors cursor-pointer"
               >
                 <span>Begin the Monograph</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -250,7 +250,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#222a36] divide-y sm:divide-y-0 sm:divide-x divide-[#222a36]">
-            <div className="p-4 sm:p-5 bg-[#edece8] sm:border-b lg:border-b-0 border-[#222a36]">
+            <div className="p-4 sm:p-5 bg-[#fef5f9] sm:border-b lg:border-b-0 border-[#222a36]">
               <span className="inline-block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#fa3636] mb-1.5">
                 01 · Institutional
               </span>
@@ -262,7 +262,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 bg-[#edece8] sm:border-b lg:border-b-0 border-[#222a36]">
+            <div className="p-4 sm:p-5 bg-[#fef5f9] sm:border-b lg:border-b-0 border-[#222a36]">
               <span className="inline-block px-1.5 py-0.5 bg-[#9cc4ff]/45 font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#222a36] mb-1.5">
                 02 · Epistemic
               </span>
@@ -274,7 +274,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 bg-[#edece8]">
+            <div className="p-4 sm:p-5 bg-[#fef5f9]">
               <span className="inline-block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#fa3636] mb-1.5">
                 03 · Psychological
               </span>
@@ -286,7 +286,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 bg-[#edece8]">
+            <div className="p-4 sm:p-5 bg-[#fef5f9]">
               <span className="inline-block px-1.5 py-0.5 bg-[#9cc4ff] font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#222a36] mb-1.5">
                 04 · Trajectory
               </span>
@@ -301,7 +301,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
         </div>
 
         {/* Biological Frequency Key Callout */}
-        <div className="mt-8 p-4 sm:p-5 border border-[#222a36] bg-[#edece8] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-8 p-4 sm:p-5 border border-[#222a36] bg-[#fef5f9] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-4 min-w-0">
             <div
               className="w-9 h-9 shrink-0 border border-[#222a36] flex items-center justify-center font-mono text-[9.5px] font-bold"

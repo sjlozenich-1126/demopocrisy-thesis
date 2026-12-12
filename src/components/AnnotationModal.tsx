@@ -17,10 +17,10 @@ export const AnnotationModal: React.FC<AnnotationModalProps> = ({
 
   return (
     <div className="no-print fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#222a36]/55 backdrop-blur-xs font-serif">
-      <div className="bg-[#edece8] border border-[#222a36] w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl p-5 sm:p-8 relative text-[#222a36]">
+      <div className="bg-[#fef5f9] border border-[#222a36] w-full max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl p-5 sm:p-8 relative text-[#222a36]">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-1 text-[#222a36]/70 hover:text-[#222a36] border border-[#222a36] bg-[#edece8] cursor-pointer"
+          className="absolute top-4 right-4 p-1 text-[#222a36]/70 hover:text-[#222a36] border border-[#222a36] bg-[#fef5f9] cursor-pointer"
           aria-label="Close"
         >
           <X className="w-4 h-4" />
@@ -36,7 +36,7 @@ export const AnnotationModal: React.FC<AnnotationModalProps> = ({
           “{renderDemopocrisy(annotation.anchorText)}”
         </h3>
 
-        <div className="p-4 bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#fa3636] text-sm text-[#222a36] leading-relaxed mb-6 text-left sm:text-justify">
+        <div className="p-4 bg-[#fef5f9] border border-[#222a36]/25 border-l-2 border-l-[#fa3636] text-sm text-[#222a36] leading-relaxed mb-6 text-left sm:text-justify">
           {renderDemopocrisy(annotation.note)}
         </div>
 
@@ -44,7 +44,7 @@ export const AnnotationModal: React.FC<AnnotationModalProps> = ({
           <span className="italic">Comprehensive &amp; Coherent Edition · Vol. I Apparatus · Type: {annotation.type}</span>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 bg-[#222a36] text-[#edece8] font-sans text-[11px] uppercase tracking-[0.1em] hover:bg-[#fa3636] transition-colors cursor-pointer"
+            className="px-4 py-1.5 bg-[#222a36] text-[#fef5f9] font-sans text-[11px] uppercase tracking-[0.1em] hover:bg-[#fa3636] transition-colors cursor-pointer"
           >
             Dismiss
           </button>
