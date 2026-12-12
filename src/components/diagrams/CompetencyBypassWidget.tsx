@@ -154,8 +154,8 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
             onClick={() => setSeqMode('bypass')}
             className={`px-3.5 py-2 border border-[#222a36] font-sans text-[11px] uppercase tracking-[0.08em] cursor-pointer transition-colors ${
               seqMode === 'bypass'
-                ? 'bg-[#fa3636] text-[#fef5f9] font-semibold'
-                : 'bg-[#fef5f9] text-[#222a36] hover:bg-[#9cc4ff]/35'
+                ? 'bg-[#fa3636] text-[#edece8] font-semibold'
+                : 'bg-[#edece8] text-[#222a36] hover:bg-[#9cc4ff]/35'
             }`}
           >
             Bypass Track (RCW 10.77 Loop)
@@ -166,7 +166,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
             className={`px-3.5 py-2 border border-[#222a36] font-sans text-[11px] uppercase tracking-[0.08em] cursor-pointer transition-colors ${
               seqMode === 'constitutional'
                 ? 'bg-[#9cc4ff] text-[#222a36] font-semibold'
-                : 'bg-[#fef5f9] text-[#222a36] hover:bg-[#9cc4ff]/35'
+                : 'bg-[#edece8] text-[#222a36] hover:bg-[#9cc4ff]/35'
             }`}
           >
             Constitutional Baseline (CrR 3.3 / Brady)
@@ -181,8 +181,8 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
               onClick={() => setSelectedDocket(id)}
               className={`px-3 py-1.5 border font-mono text-[11px] cursor-pointer transition-colors ${
                 selectedDocket === id
-                  ? 'bg-[#222a36] border-[#222a36] text-[#fef5f9] font-semibold'
-                  : 'bg-[#fef5f9] border-[#222a36]/25 text-[#222a36]/70 hover:border-[#222a36] hover:text-[#222a36]'
+                  ? 'bg-[#222a36] border-[#222a36] text-[#edece8] font-semibold'
+                  : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]/70 hover:border-[#222a36] hover:text-[#222a36]'
               }`}
             >
               #{id}
@@ -192,7 +192,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
       </div>
 
       {/* Pipeline Diagram Container */}
-      <div className="bg-[#fef5f9] border border-[#222a36] p-4 sm:p-5 mb-5">
+      <div className="bg-[#edece8] border border-[#222a36] p-4 sm:p-5 mb-5">
         <div className="font-sans text-[10px] uppercase tracking-[0.1em] text-[#222a36]/70 mb-4 flex flex-wrap justify-between gap-2 border-b border-[#222a36]/20 pb-2.5">
           <span>
             {seqMode === 'bypass'
@@ -209,7 +209,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
           {steps.map((step) => (
             <div
               key={step.n}
-              className="bg-[#fef5f9] border border-[#222a36] flex flex-col"
+              className="bg-[#edece8] border border-[#222a36] flex flex-col"
             >
               <div className="h-1.5 w-full" style={{ backgroundColor: step.barColor }} />
               <div className="p-3">
@@ -257,7 +257,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
                     y={10}
                     width={boxW}
                     height="132"
-                    fill="#fef5f9"
+                    fill="#edece8"
                     stroke="#222a36"
                     strokeWidth="1.25"
                   />
@@ -304,7 +304,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
       {/* 2-Column Interactive Deep Dive */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left: Selected Docket Bypass Record + Barker 4-Prong Failure */}
-        <div className="lg:col-span-7 min-w-0 bg-[#fef5f9] border border-[#222a36] p-4 sm:p-5 space-y-4">
+        <div className="lg:col-span-7 min-w-0 bg-[#edece8] border border-[#222a36] p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#222a36]/25 pb-2.5">
             <div>
               <span className="font-sans text-[10px] uppercase tracking-[0.1em] text-[#fa3636] font-semibold block">
@@ -320,13 +320,13 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="bg-[#fef5f9] border border-[#222a36]/25 p-3">
+            <div className="bg-[#edece8] border border-[#222a36]/25 p-3">
               <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#222a36]/70 font-semibold block mb-1">
                 Bypass Trigger
               </span>
               <p className="text-[#222a36] leading-relaxed">{caseData.trigger}</p>
             </div>
-            <div className="bg-[#fef5f9] border border-[#222a36]/25 p-3">
+            <div className="bg-[#edece8] border border-[#222a36]/25 p-3">
               <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fa3636] font-semibold block mb-1">
                 Procedural Order Anomaly
               </span>
@@ -334,7 +334,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
             </div>
           </div>
 
-          <div className="bg-[#fef5f9] border border-[#222a36]/25 border-l-2 border-l-[#fa3636] p-3.5 text-xs">
+          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#fa3636] p-3.5 text-xs">
             <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fa3636] font-semibold block mb-1">
               CrR 4.7 / Brady Discovery Freeze
             </span>
@@ -347,7 +347,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {caseData.barkerBreaches.map((b) => (
-                <div key={b.prong} className="p-2.5 border border-[#222a36]/25 bg-[#fef5f9]/75 text-xs">
+                <div key={b.prong} className="p-2.5 border border-[#222a36]/25 bg-[#edece8]/75 text-xs">
                   <div className="font-mono text-[10px] font-semibold text-[#fa3636] mb-0.5">
                     {b.prong}
                   </div>
@@ -359,7 +359,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
         </div>
 
         {/* Right: Dr. Jamie Leavey Feb 2026 Dusky Checklist */}
-        <aside className="lg:col-span-5 min-w-0 bg-[#fef5f9] border border-[#222a36] p-4 sm:p-5 space-y-3.5">
+        <aside className="lg:col-span-5 min-w-0 bg-[#edece8] border border-[#222a36] p-4 sm:p-5 space-y-3.5">
           <div className="flex items-center justify-between border-b border-[#222a36]/25 pb-2">
             <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#222a36]">
               Feb 2026 Forensic Benchmark
@@ -387,7 +387,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
                   className={`w-full text-left p-3 border transition-colors cursor-pointer ${
                     active
                       ? 'border-[#222a36] bg-[#9cc4ff]/25 border-l-2 border-l-[#222a36]'
-                      : 'border-[#222a36]/25 bg-[#fef5f9] opacity-70'
+                      : 'border-[#222a36]/25 bg-[#edece8] opacity-70'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">

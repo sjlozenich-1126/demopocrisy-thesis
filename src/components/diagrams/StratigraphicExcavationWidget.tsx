@@ -17,7 +17,7 @@ interface StratumData {
 const STRATA_CONTENT: Record<StratumKey, StratumData> = {
   surface: {
     badge: 'Tier 01 · Surface Layer (Crust)',
-    badgeStyle: 'bg-[#fef5f9] text-[#222a36] border-[#222a36]/35',
+    badgeStyle: 'bg-[#edece8] text-[#222a36] border-[#222a36]/35',
     mods: 'Modules 01, 02, 05, 06',
     title: 'The Headline, News Events & Environmental Context',
     desc: 'Anchors each legal docket to real-world news events, political triggers, and institutional culture at the exact moment of intervention. Employs Forensic Reconstruction and Contextual Motive Analysis to prevent viewing an arrest or eviction in a bureaucratic vacuum.',
@@ -55,7 +55,7 @@ const STRATA_CONTENT: Record<StratumKey, StratumData> = {
   },
   core: {
     badge: 'Tier 03 · Core Stratum (Bedrock)',
-    badgeStyle: 'bg-[#fa3636] text-[#fef5f9] border-[#222a36]',
+    badgeStyle: 'bg-[#fa3636] text-[#edece8] border-[#222a36]',
     mods: 'Modules 09, 10',
     title: 'Concealed Vulnerabilities, Diagnostic Loops & Reform',
     desc: 'Exposes concealed technical and structural drivers—including CSF laboratory discordance, V2K/electronic harassment pathologization, and CBA bed-line economic incentivization—and maps actionable statutory remedies yielding Cognitive Liberty and Sovereign Restitution.',
@@ -109,8 +109,8 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
               onClick={() => setSelectedStratum(btn.id)}
               className={`h-9 px-3.5 border border-[#222a36] font-sans text-[11px] uppercase tracking-[0.08em] transition-colors cursor-pointer ${
                 selectedStratum === btn.id
-                  ? 'bg-[#222a36] text-[#fef5f9]'
-                  : 'bg-[#fef5f9] text-[#222a36] hover:bg-[#9cc4ff]/35'
+                  ? 'bg-[#222a36] text-[#edece8]'
+                  : 'bg-[#edece8] text-[#222a36] hover:bg-[#9cc4ff]/35'
               }`}
             >
               {btn.label}
@@ -126,7 +126,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
             id="strata-case-select"
             value={selectedCase}
             onChange={(e) => setSelectedCase(e.target.value as DocketKey)}
-            className="w-full max-w-full sm:w-auto h-9 px-3 bg-[#fef5f9] border border-[#222a36] text-xs font-serif text-[#222a36] focus:outline-none"
+            className="w-full max-w-full sm:w-auto h-9 px-3 bg-[#edece8] border border-[#222a36] text-xs font-serif text-[#222a36] focus:outline-none"
           >
             <option value="658931">Case #658931 (Mar 2021 — Ghost Detention)</option>
             <option value="658959">Case #658959 (Mar–Apr 2021 — Harborview CSF)</option>
@@ -138,7 +138,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
 
       {/* 2-Col Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 min-w-0 bg-[#fef5f9] border border-[#222a36] p-4 sm:p-5">
+        <div className="lg:col-span-7 min-w-0 bg-[#edece8] border border-[#222a36] p-4 sm:p-5">
           <div className="font-sans text-[10px] uppercase tracking-[0.1em] text-[#222a36]/70 mb-2.5">
             Interactive Geological Cross-Section — Click Any Layer
           </div>
@@ -158,7 +158,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
                 y="14"
                 width="572"
                 height="104"
-                fill="#fef5f9"
+                fill="#edece8"
                 stroke="#222a36"
                 strokeWidth={selectedStratum === 'surface' ? 2.5 : 1.1}
               />
@@ -171,7 +171,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
               <text x="30" y="94" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fill="#222a36" fillOpacity="0.72">
                 Modules 01, 02, 05, 06 · Forensic Reconstruction &amp; Motive Analysis
               </text>
-              <rect x="466" y="28" width="104" height="24" fill="#fef5f9" stroke="#222a36" strokeWidth="1" />
+              <rect x="466" y="28" width="104" height="24" fill="#edece8" stroke="#222a36" strokeWidth="1" />
               <text x="518" y="44" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" fill="#222a36">
                 PUBLIC FACADE
               </text>
@@ -203,7 +203,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
               <text x="30" y="224" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fill="#222a36" fillOpacity="0.75">
                 Modules 03, 04, 07, 08 · Systemic Gap Analysis &amp; Dual-Memory Split
               </text>
-              <rect x="458" y="158" width="112" height="24" fill="#fef5f9" stroke="#222a36" strokeWidth="1" />
+              <rect x="458" y="158" width="112" height="24" fill="#edece8" stroke="#222a36" strokeWidth="1" />
               <text x="514" y="174" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" fill="#222a36">
                 COLLISION ZONE
               </text>
@@ -221,7 +221,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
                 y="274"
                 width="572"
                 height="104"
-                fill="#fef5f9"
+                fill="#edece8"
                 stroke="#fa3636"
                 strokeWidth={selectedStratum === 'core' ? 2.5 : 1.5}
               />
@@ -235,7 +235,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
                 Modules 09, 10 · Cognitive Liberty &amp; Sovereign Restitution
               </text>
               <rect x="458" y="288" width="112" height="24" fill="#fa3636" />
-              <text x="514" y="304" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" fill="#fef5f9">
+              <text x="514" y="304" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" fill="#edece8">
                 SUBSTRATE TRUTH
               </text>
             </g>
@@ -243,7 +243,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
         </div>
 
         {/* Inspector */}
-        <aside className="lg:col-span-5 min-w-0 bg-[#fef5f9] border border-[#222a36] p-4 sm:p-6 flex flex-col gap-4" aria-live="polite">
+        <aside className="lg:col-span-5 min-w-0 bg-[#edece8] border border-[#222a36] p-4 sm:p-6 flex flex-col gap-4" aria-live="polite">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className={`inline-block font-sans text-[10px] uppercase tracking-[0.08em] px-2 py-0.5 border font-semibold ${data.badgeStyle}`}>
               {data.badge}
@@ -259,7 +259,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
             {data.desc}
           </p>
 
-          <div className="bg-[#fef5f9] border border-[#222a36]/25 border-l-2 border-l-[#fa3636] p-3.5">
+          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#fa3636] p-3.5">
             <div className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fa3636] font-semibold mb-1">
               Applied Cross-Section · Case #{selectedCase}
             </div>
@@ -269,7 +269,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div className="bg-[#fef5f9] border border-[#222a36]/25 p-3">
+            <div className="bg-[#edece8] border border-[#222a36]/25 p-3">
               <span className="block font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#222a36]/70 mb-1">
                 Public Portal Memory
               </span>
@@ -277,7 +277,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
                 {data.pub}
               </span>
             </div>
-            <div className="bg-[#fef5f9] border border-[#222a36]/25 p-3">
+            <div className="bg-[#edece8] border border-[#222a36]/25 p-3">
               <span className="block font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#222a36]/70 mb-1">
                 Clerk Operational Memory
               </span>

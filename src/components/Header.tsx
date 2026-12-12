@@ -26,7 +26,7 @@ export const Header: React.FC<HeaderProps> = ({
     NAV_ITEMS.find((n) => n.id === currentTab)?.folio || 'p. 1 — Front page';
 
   return (
-    <header className="no-print sticky top-0 z-40 bg-[#fef5f9] transition-colors text-[#222a36]">
+    <header className="no-print sticky top-0 z-40 bg-[#edece8] transition-colors text-[#222a36]">
       {/* Main Header Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-3 sm:gap-6">
         {/* Left: Twin-stroke brand mark + Libre Caslon Text wordmark + Red edition numeral */}
@@ -89,13 +89,13 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenSearch}
-            className="flex items-center gap-2 px-3 sm:px-4 h-9 sm:h-10 text-[12px] sm:text-[12.5px] font-sans font-medium text-[#fef5f9] bg-[#222a36] hover:bg-[#fa3636] border border-[#222a36] hover:border-[#fa3636] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="flex items-center gap-2 px-3 sm:px-4 h-9 sm:h-10 text-[12px] sm:text-[12.5px] font-sans font-medium text-[#edece8] bg-[#222a36] hover:bg-[#fa3636] border border-[#222a36] hover:border-[#fa3636] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             aria-label="Open Scholarly Concordance Search"
           >
             <Search className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline">Search archive</span>
             <span className="sm:hidden">Search</span>
-            <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-[#fef5f9]/15 text-[#fef5f9] border border-[#fef5f9]/30 leading-none">
+            <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-[#edece8]/15 text-[#edece8] border border-[#edece8]/30 leading-none">
               ⌘K
             </kbd>
           </button>

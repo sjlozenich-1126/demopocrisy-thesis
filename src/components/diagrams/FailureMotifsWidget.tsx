@@ -497,10 +497,10 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
 
   const badgeStyle =
     activeCell.level === 'strong'
-      ? 'bg-[#fa3636] text-[#fef5f9] border-[#222a36]'
+      ? 'bg-[#fa3636] text-[#edece8] border-[#222a36]'
       : activeCell.level === 'moderate'
       ? 'bg-[#9cc4ff]/40 text-[#222a36] border-[#222a36]/35'
-      : 'bg-[#fef5f9] text-[#222a36]/70 border-[#222a36]/25';
+      : 'bg-[#edece8] text-[#222a36]/70 border-[#222a36]/25';
 
   return (
     <section className={`${embedded ? '' : 'max-w-[1180px] mx-auto'} text-[#222a36]`}>
@@ -519,17 +519,17 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
 
       {/* Matrix + Inspector Split */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-        <div className="xl:col-span-7 min-w-0 overflow-x-auto border border-[#222a36] bg-[#fef5f9]">
+        <div className="xl:col-span-7 min-w-0 overflow-x-auto border border-[#222a36] bg-[#edece8]">
           <table className="w-full border-collapse text-xs">
             <thead>
               <tr>
-                <th className="bg-[#fef5f9] border-b-[1.5px] border-b-[#222a36] border-r border-r-[#222a36]/25 px-2.5 py-2 font-sans text-[10px] uppercase tracking-[0.08em] text-left text-[#222a36] min-w-[140px]">
+                <th className="bg-[#edece8] border-b-[1.5px] border-b-[#222a36] border-r border-r-[#222a36]/25 px-2.5 py-2 font-sans text-[10px] uppercase tracking-[0.08em] text-left text-[#222a36] min-w-[140px]">
                   Chronological docket
                 </th>
                 {MOTIF_COLS.map((col) => (
                   <th
                     key={col.id}
-                    className="bg-[#fef5f9] border-b-[1.5px] border-b-[#222a36] border-r border-r-[#222a36]/25 last:border-r-0 px-2 py-2 font-sans text-[10px] uppercase tracking-[0.08em] text-left text-[#222a36]"
+                    className="bg-[#edece8] border-b-[1.5px] border-b-[#222a36] border-r border-r-[#222a36]/25 last:border-r-0 px-2 py-2 font-sans text-[10px] uppercase tracking-[0.08em] text-left text-[#222a36]"
                   >
                     {col.shortLabel}
                   </th>
@@ -552,7 +552,7 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
                     const isActive = selectedCell.rowIdx === rIdx && selectedCell.colId === col.id;
                     const cellColors =
                       cell.level === 'strong'
-                        ? 'bg-[#fef5f9] text-[#fa3636] font-semibold'
+                        ? 'bg-[#edece8] text-[#fa3636] font-semibold'
                         : cell.level === 'moderate'
                         ? 'bg-[#9cc4ff]/35 text-[#222a36]'
                         : 'bg-transparent text-[#222a36]/65';
@@ -582,7 +582,7 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
         </div>
 
         {/* Cell Inspector */}
-        <aside className="xl:col-span-5 min-w-0 bg-[#fef5f9] border border-[#222a36] p-4 sm:p-5 flex flex-col gap-3.5" aria-live="polite">
+        <aside className="xl:col-span-5 min-w-0 bg-[#edece8] border border-[#222a36] p-4 sm:p-5 flex flex-col gap-3.5" aria-live="polite">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className={`inline-block font-sans text-[10px] uppercase tracking-[0.08em] px-2 py-0.5 border font-semibold ${badgeStyle}`}>
               {activeCell.level === 'strong'
@@ -605,13 +605,13 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div className="bg-[#fef5f9] border border-[#222a36]/25 p-2.5">
+            <div className="bg-[#edece8] border border-[#222a36]/25 p-2.5">
               <span className="block font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#222a36]/70">
                 Involved agencies
               </span>
               <span className="text-xs font-medium text-[#222a36]">{activeCell.agencies}</span>
             </div>
-            <div className="bg-[#fef5f9] border border-[#222a36]/25 p-2.5">
+            <div className="bg-[#edece8] border border-[#222a36]/25 p-2.5">
               <span className="block font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#222a36]/70">
                 Prescribed reform
               </span>
@@ -619,7 +619,7 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
             </div>
           </div>
 
-          <div className="bg-[#fef5f9] border border-[#222a36]/25 border-l-2 border-l-[#fa3636] p-3.5">
+          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#fa3636] p-3.5">
             <div className="font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#fa3636] font-semibold mb-1">
               Institutional psychoanalysis
             </div>
@@ -637,7 +637,7 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
           {SIX_PHASES.map((p) => (
             <div
               key={p.num}
-              className="bg-[#fef5f9] border border-[#222a36]/25 border-t-2 border-t-[#222a36] p-4"
+              className="bg-[#edece8] border border-[#222a36]/25 border-t-2 border-t-[#222a36] p-4"
             >
               <div className="font-mono text-[10px] tracking-[0.06em] text-[#fa3636] font-semibold">
                 {p.num}

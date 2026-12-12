@@ -11,10 +11,10 @@ export const PolicyOfTruthModal: React.FC<PolicyOfTruthModalProps> = ({ isOpen, 
 
   return (
     <div className="no-print fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#222a36]/55 backdrop-blur-xs font-serif">
-      <div className="bg-[#fef5f9] border border-[#222a36] w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl p-4 sm:p-10 relative text-[#222a36]">
+      <div className="bg-[#edece8] border border-[#222a36] w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl p-4 sm:p-10 relative text-[#222a36]">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-1.5 text-[#222a36]/70 hover:text-[#222a36] border border-[#222a36] bg-[#fef5f9] cursor-pointer"
+          className="absolute top-4 right-4 p-1.5 text-[#222a36]/70 hover:text-[#222a36] border border-[#222a36] bg-[#edece8] cursor-pointer"
           aria-label="Close modal"
         >
           <X className="w-4 h-4" />
@@ -36,7 +36,7 @@ export const PolicyOfTruthModal: React.FC<PolicyOfTruthModalProps> = ({ isOpen, 
 
         {/* Content */}
         <div className="space-y-6 text-xs sm:text-sm text-[#222a36] leading-relaxed text-left sm:text-justify">
-          <div className="p-4 bg-[#fef5f9] border border-[#222a36] flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="p-4 bg-[#edece8] border border-[#222a36] flex flex-col sm:flex-row sm:items-center gap-4">
             <div
               className="w-12 h-12 shrink-0 border border-[#222a36] flex flex-col items-center justify-center font-mono text-xs font-bold"
               style={{ backgroundColor: '#ABD822', color: '#222a36' }}
@@ -61,7 +61,7 @@ export const PolicyOfTruthModal: React.FC<PolicyOfTruthModalProps> = ({ isOpen, 
             <p className="mb-2">
               In the Information Architecture of Justice, a sovereign legal claim is a three-dimensional construct:
             </p>
-            <div className="p-3 bg-[#fef5f9] border border-[#222a36] text-center font-mono text-sm text-[#222a36] my-2">
+            <div className="p-3 bg-[#edece8] border border-[#222a36] text-center font-mono text-sm text-[#222a36] my-2">
               V_case = Width (W) × Depth (D) × Thickness (Z)
             </div>
             <ul className="space-y-1 list-disc list-inside text-xs text-[#222a36]/75">
@@ -105,7 +105,7 @@ export const PolicyOfTruthModal: React.FC<PolicyOfTruthModalProps> = ({ isOpen, 
         <div className="mt-8 pt-4 border-t border-[#222a36] flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 text-xs font-sans uppercase tracking-[0.1em] text-[#fef5f9] bg-[#222a36] hover:bg-[#fa3636] transition-colors cursor-pointer"
+            className="px-5 py-2 text-xs font-sans uppercase tracking-[0.1em] text-[#edece8] bg-[#222a36] hover:bg-[#fa3636] transition-colors cursor-pointer"
           >
             Acknowledge &amp; Close
           </button>
