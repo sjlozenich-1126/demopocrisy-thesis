@@ -19,6 +19,10 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
+function formatHtmlDemopocrisy(str: string): string {
+  return escapeHtml(str).replace(/\b(demo)(pocrisy)\b/gi, '$1<em>$2</em>');
+}
+
 function triggerDownload(content: string, filename: string, mimeType: string) {
   const blob = new Blob([content], { type: mimeType });
   const url = URL.createObjectURL(blob);
@@ -38,21 +42,21 @@ function renderChapterHtml(chap: Chapter): string {
   const sectionsHtml = chap.sections
     .map((sec) => {
       const paragraphsHtml = sec.paragraphs
-        .map((p, idx) => `<p class="${idx === 0 ? 'lead-para' : ''}">${escapeHtml(p)}</p>`)
+        .map((p, idx) => `<p class="${idx === 0 ? 'lead-para' : ''}">${formatHtmlDemopocrisy(p)}</p>`)
         .join('\n');
 
       const calloutHtml = sec.callout
         ? `<blockquote class="callout">
-            <div class="callout-title">${escapeHtml(sec.callout.title)}${
+            <div class="callout-title">${formatHtmlDemopocrisy(sec.callout.title)}${
             sec.callout.citation ? ` <span class="citation">${escapeHtml(sec.callout.citation)}</span>` : ''
           }</div>
-            <p>${escapeHtml(sec.callout.text)}</p>
+            <p>${formatHtmlDemopocrisy(sec.callout.text)}</p>
           </blockquote>`
         : '';
 
       const tableHtml = sec.table
         ? `<div class="table-wrap">
-            <div class="table-caption">${escapeHtml(sec.table.caption)}</div>
+            <div class="table-caption">${formatHtmlDemopocrisy(sec.table.caption)}</div>
             <table>
               <thead>
                 <tr>${sec.table.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr>
@@ -61,7 +65,7 @@ function renderChapterHtml(chap: Chapter): string {
                 ${sec.table.rows
                   .map(
                     (row) =>
-                      `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`
+                      `<tr>${row.map((cell) => `<td>${formatHtmlDemopocrisy(cell)}</td>`).join('')}</tr>`
                   )
                   .join('\n')}
               </tbody>
@@ -70,7 +74,7 @@ function renderChapterHtml(chap: Chapter): string {
         : '';
 
       return `<section>
-        <h3>${escapeHtml(sec.title)}</h3>
+        <h3>${formatHtmlDemopocrisy(sec.title)}</h3>
         ${paragraphsHtml}
         ${calloutHtml}
         ${tableHtml}
@@ -86,9 +90,9 @@ function renderChapterHtml(chap: Chapter): string {
             ${chap.marginalia
               .map(
                 (m) =>
-                  `<li><strong>“${escapeHtml(m.anchorText)}”</strong> — <em>${escapeHtml(m.author)}</em>${
+                  `<li><strong>“${formatHtmlDemopocrisy(m.anchorText)}”</strong> — <em>${escapeHtml(m.author)}</em>${
                     m.pageRef ? ` (${escapeHtml(m.pageRef)})` : ''
-                  }: ${escapeHtml(m.note)}</li>`
+                  }: ${formatHtmlDemopocrisy(m.note)}</li>`
               )
               .join('\n')}
           </ol>
@@ -97,9 +101,9 @@ function renderChapterHtml(chap: Chapter): string {
 
   return `<article class="chapter-block">
     <div class="kicker">CHAPTER ${escapeHtml(chap.romanNumeral)} · ${escapeHtml(chap.epistemicLayer)}</div>
-    <h2>${escapeHtml(chap.title)}</h2>
+    <h2>${formatHtmlDemopocrisy(chap.title)}</h2>
     ${chap.germanSubtitle ? `<p class="german-sub">[${escapeHtml(chap.germanSubtitle)}]</p>` : ''}
-    <p class="deck">${escapeHtml(chap.summaryDeck)}</p>
+    <p class="deck">${formatHtmlDemopocrisy(chap.summaryDeck)}</p>
     ${sectionsHtml}
     ${marginaliaHtml}
   </article>`;
@@ -107,18 +111,18 @@ function renderChapterHtml(chap: Chapter): string {
 
 function renderCaseAnalysesHtml(): string {
   const casesHtml = CASE_ANALYSES.map((ca) => {
-    const execHtml = ca.executiveSummary.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n');
+    const execHtml = ca.executiveSummary.map((p) => `<p>${formatHtmlDemopocrisy(p)}</p>`).join('\n');
     const timelineHtml = ca.timeline
       .map(
         (ev) =>
-          `<li><strong>[${escapeHtml(ev.timestamp)}] ${escapeHtml(ev.title)}</strong> <em>(${escapeHtml(ev.category)})</em>: ${escapeHtml(ev.description)}</li>`
+          `<li><strong>[${escapeHtml(ev.timestamp)}] ${escapeHtml(ev.title)}</strong> <em>(${escapeHtml(ev.category)})</em>: ${formatHtmlDemopocrisy(ev.description)}</li>`
       )
       .join('\n');
     const narrativeHtml = ca.narrativeSections
       .map(
         (sec) => `<div class="narrative-sec">
           <h4>${escapeHtml(sec.number)}. ${escapeHtml(sec.title)}</h4>
-          ${sec.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n')}
+          ${sec.paragraphs.map((p) => `<p>${formatHtmlDemopocrisy(p)}</p>`).join('\n')}
         </div>`
       )
       .join('\n');
@@ -176,7 +180,7 @@ export function buildHtmlDocument(scope: ExportScope, activeChapterIndex: number
       <h2>Concordance Glossary &amp; Governing Precedents</h2>
       <ul>
         ${CONCORDANCE_TERMS.map(
-          (t) => `<li><strong>${escapeHtml(t.term)}</strong> (${escapeHtml(t.category)}, ${t.count} occurrences): ${escapeHtml(t.definition)}</li>`
+          (t) => `<li><strong>${formatHtmlDemopocrisy(t.term)}</strong> (${escapeHtml(t.category)}, ${t.count} occurrences): ${formatHtmlDemopocrisy(t.definition)}</li>`
         ).join('\n')}
       </ul>
       <h3>Governing Precedent Citator</h3>
@@ -196,13 +200,38 @@ export function buildHtmlDocument(scope: ExportScope, activeChapterIndex: number
   <title>${escapeHtml(RESEARCH_METADATA.monographTitle)} — ${escapeHtml(scopeTitle)}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet" />
   <style>
+    @font-face {
+      font-family: "Rhymes";
+      src: local("Rhymes Regular"), local("Rhymes-Regular"), local("RhymesText-Regular"), local("Rhymes Display Regular");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Rhymes";
+      src: local("Rhymes Italic"), local("Rhymes-Italic"), local("RhymesText-Italic"), local("Rhymes Display Italic");
+      font-weight: 400;
+      font-style: italic;
+    }
+    @font-face {
+      font-family: "Rhymes";
+      src: local("Rhymes Medium"), local("Rhymes-Medium"), local("RhymesText-Medium"), local("Rhymes Display Medium");
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Rhymes";
+      src: local("Rhymes Medium Italic"), local("Rhymes-MediumItalic"), local("RhymesText-MediumItalic"), local("Rhymes Display Medium Italic");
+      font-weight: 500;
+      font-style: italic;
+    }
     @page { size: letter; margin: 0.85in; }
     body {
-      font-family: "Newsreader", "Georgia", serif;
-      background: #F4F1EA;
-      color: #141414;
+      font-family: "Rhymes", "STIX Two Text", Georgia, serif;
+      font-weight: 400;
+      background: #ecece7;
+      color: #010101;
       max-width: 780px;
       margin: 0 auto;
       padding: 40px 28px;
@@ -215,15 +244,15 @@ export function buildHtmlDocument(scope: ExportScope, activeChapterIndex: number
       align-items: center;
       padding: 10px 14px;
       margin-bottom: 28px;
-      border: 1px solid #141414;
-      background: #FAF8F4;
+      border: 1px solid #010101;
+      background: #fbfbf9;
       font-family: "Instrument Sans", sans-serif;
       font-size: 12px;
       gap: 12px;
     }
     .print-toolbar button {
-      background: #141414;
-      color: #F4F1EA;
+      background: #010101;
+      color: #fbfbf9;
       border: none;
       padding: 6px 14px;
       font-family: "Instrument Sans", sans-serif;
@@ -239,52 +268,53 @@ export function buildHtmlDocument(scope: ExportScope, activeChapterIndex: number
     }
     .title-page {
       text-align: center;
-      border: 1px solid #141414;
-      background: #FAF8F4;
+      border: 1px solid #010101;
+      background: #fbfbf9;
       padding: 36px 28px;
       margin-bottom: 40px;
     }
     .edition {
       font-family: "Instrument Sans", sans-serif;
-      color: #7A1F1F;
+      color: #4f1117;
       text-transform: uppercase;
       letter-spacing: 0.14em;
       font-size: 8.5pt;
       font-weight: 600;
     }
-    h1 { color: #141414; font-weight: 300; font-size: 28pt; margin: 10px 0 6px; letter-spacing: 0.03em; }
-    h2 { color: #141414; font-weight: 500; font-size: 17pt; margin-top: 28px; border-bottom: 1px solid #141414; padding-bottom: 6px; }
-    h3 { color: #141414; font-weight: 500; font-size: 13pt; margin-top: 20px; }
-    h4 { font-family: "Instrument Sans", sans-serif; color: #5E5B55; text-transform: uppercase; letter-spacing: 0.12em; font-size: 9pt; margin-top: 18px; }
-    .kicker { font-family: "Instrument Sans", sans-serif; color: #7A1F1F; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; margin-top: 20px; }
-    .german-sub { font-style: italic; color: #5E5B55; font-size: 10.5pt; margin-top: -4px; }
-    .deck { font-style: italic; border-top: 1px solid #D9D4C7; border-bottom: 1px solid #D9D4C7; padding: 10px 14px; background: #FAF8F4; margin: 14px 0 18px; }
+    h1 { color: #010101; font-weight: 500; font-size: 28pt; margin: 10px 0 6px; letter-spacing: 0.02em; }
+    h2 { color: #010101; font-weight: 500; font-size: 17pt; margin-top: 28px; border-bottom: 1px solid #010101; padding-bottom: 6px; }
+    h3 { color: #010101; font-weight: 500; font-size: 13pt; margin-top: 20px; }
+    h1 em, h2 em, h3 em { font-weight: 500; font-style: italic; }
+    h4 { font-family: "Instrument Sans", sans-serif; color: rgba(1,1,1,0.7); text-transform: uppercase; letter-spacing: 0.12em; font-size: 9pt; margin-top: 18px; }
+    .kicker { font-family: "Instrument Sans", sans-serif; color: #4f1117; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; margin-top: 20px; }
+    .german-sub { font-style: italic; color: rgba(1,1,1,0.7); font-size: 10.5pt; margin-top: -4px; }
+    .deck { font-style: italic; border-top: 1px solid rgba(1,1,1,0.25); border-bottom: 1px solid rgba(1,1,1,0.25); padding: 10px 14px; background: #fbfbf9; margin: 14px 0 18px; }
     p { text-align: justify; margin: 0 0 12px; }
-    .callout { border: 1px solid #D9D4C7; border-left: 3px solid #7A1F1F; background: #FAF8F4; padding: 12px 16px; margin: 18px 0; }
-    .callout-title { font-family: "Instrument Sans", sans-serif; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.1em; color: #7A1F1F; font-weight: 600; margin-bottom: 6px; }
-    .citation { color: #5E5B55; font-family: "IBM Plex Mono", monospace; font-size: 8.5pt; }
+    .callout { border: 1px solid rgba(1,1,1,0.25); border-left: 3px solid #4f1117; background: #fbfbf9; padding: 12px 16px; margin: 18px 0; }
+    .callout-title { font-family: "Instrument Sans", sans-serif; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.1em; color: #4f1117; font-weight: 600; margin-bottom: 6px; }
+    .citation { color: rgba(1,1,1,0.7); font-family: "IBM Plex Mono", monospace; font-size: 8.5pt; }
     table { width: 100%; border-collapse: collapse; margin: 14px 0 22px; font-size: 9.5pt; }
-    th, td { border: 1px solid #D9D4C7; padding: 6px 8px; text-align: left; vertical-align: top; }
-    th { background: #ECE8DD; color: #141414; border-bottom: 1.5px solid #141414; font-family: "Instrument Sans", sans-serif; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.08em; }
-    .table-caption { font-family: "Instrument Sans", sans-serif; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.1em; color: #141414; font-weight: 600; margin-top: 16px; }
-    .footnotes { border-top: 1px solid #141414; margin-top: 22px; padding-top: 10px; font-size: 10pt; }
+    th, td { border: 1px solid rgba(1,1,1,0.25); padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: rgba(156,196,255,0.35); color: #010101; border-bottom: 1.5px solid #010101; font-family: "Instrument Sans", sans-serif; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.08em; }
+    .table-caption { font-family: "Instrument Sans", sans-serif; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.1em; color: #010101; font-weight: 600; margin-top: 16px; }
+    .footnotes { border-top: 1px solid #010101; margin-top: 22px; padding-top: 10px; font-size: 10pt; }
     .chapter-block { page-break-after: always; }
     .chapter-block:last-child { page-break-after: auto; }
-    .case-block { border: 1px solid #141414; background: #FAF8F4; padding: 16px 20px; margin: 20px 0; page-break-after: always; }
+    .case-block { border: 1px solid #010101; background: #fbfbf9; padding: 16px 20px; margin: 20px 0; page-break-after: always; }
     .case-block:last-child { page-break-after: auto; }
-    .pipeline { font-family: "IBM Plex Mono", monospace; font-size: 9pt; background: #ECE8DD; padding: 6px 10px; border: 1px solid #D9D4C7; }
+    .pipeline { font-family: "IBM Plex Mono", monospace; font-size: 9pt; background: #ecece7; padding: 6px 10px; border: 1px solid rgba(1,1,1,0.25); }
   </style>
 </head>
 <body>
   <div class="print-toolbar">
-    <span><strong>${escapeHtml(RESEARCH_METADATA.editionTitle)} Volume I</strong> — ${escapeHtml(scopeTitle)}</span>
+    <span><strong>${escapeHtml(RESEARCH_METADATA.editionTitle)} Volume I</strong> — ${formatHtmlDemopocrisy(scopeTitle)}</span>
     <button onclick="window.print()">Print / Save as PDF</button>
   </div>
   <div class="title-page">
     <div class="edition">${escapeHtml(RESEARCH_METADATA.editionTitle)} · ${escapeHtml(RESEARCH_METADATA.volume)}</div>
-    <h1>DEMOPOCRISY</h1>
-    <p style="text-align:center;font-style:italic;color:#5E5B55;">${escapeHtml(RESEARCH_METADATA.monographTitle)}</p>
-    <p style="text-align:center;font-size:10pt;color:#5E5B55;">${escapeHtml(RESEARCH_METADATA.author)} · ${escapeHtml(RESEARCH_METADATA.date)}</p>
+    <h1>Demo<em>pocrisy</em></h1>
+    <p style="text-align:center;font-style:italic;color:rgba(1,1,1,0.7);">${formatHtmlDemopocrisy(RESEARCH_METADATA.monographTitle)}</p>
+    <p style="text-align:center;font-size:10pt;color:rgba(1,1,1,0.7);">${escapeHtml(RESEARCH_METADATA.author)} · ${escapeHtml(RESEARCH_METADATA.date)}</p>
   </div>
   ${bodyContent}
 </body>

@@ -80,18 +80,19 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
 
   const neutrophilsPct = labView === 'recorded' ? 95 : 15;
   const lymphocytesPct = labView === 'recorded' ? 5 : 85;
+  const totalBarWidth = 504;
 
   return (
-    <section className={`${embedded ? '' : 'max-w-[1200px] mx-auto'} text-[#141414]`}>
+    <section className={`${embedded ? '' : 'max-w-[1200px] mx-auto'} text-[#010101]`}>
       <div className="mb-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#141414] pb-2 mb-3 font-sans text-[10.5px] uppercase tracking-[0.12em] text-[#5E5B55]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#010101] pb-2 mb-3 font-sans text-[10.5px] uppercase tracking-[0.12em] text-[#010101]/70">
           <span>FIG 06.1 · HMC-LAB-2021-0329 BIOLOGICAL DISSOCIATION AUDIT</span>
           <span>CHAPTER VI · LABORATORY VS. DIAGNOSTIC FRAMING</span>
         </div>
-        <h3 className="font-display text-2xl sm:text-3xl font-normal tracking-tight text-[#141414] mb-2">
+        <h3 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-[#010101] mb-2">
           CSF Cytology Comparator &amp; 22-Day Hold Timeline
         </h3>
-        <p className="text-sm text-[#5E5B55] max-w-3xl leading-relaxed">
+        <p className="text-sm text-[#010101]/75 max-w-3xl leading-relaxed">
           Contrast the empirical cerebrospinal fluid panel recorded at Harborview Medical Center (87 WBC/µL, 95% neutrophils) against clinical expectations for neurosyphilis, inspect four diagnostic-inflation mechanisms, and trace the 10-day post-Medicaid over-detention.
         </p>
       </div>
@@ -99,19 +100,19 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
       {/* Upper 2-Col: CSF Visual Comparator + 4-Item Diagnostic Inflation */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mb-5">
         {/* CSF Cytology Visual Gauge */}
-        <div className="lg:col-span-6 min-w-0 bg-[#FAF8F4] border border-[#141414] p-4 sm:p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D9D4C7] pb-2.5">
-            <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#141414]">
+        <div className="lg:col-span-6 min-w-0 bg-[#fbfbf9] border border-[#010101] p-4 sm:p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#010101]/25 pb-2.5">
+            <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#010101]">
               CSF Differential Comparator
             </span>
-            <div className="flex gap-1.5">
+            <div className="flex flex-wrap gap-1.5">
               <button
                 type="button"
                 onClick={() => setLabView('recorded')}
                 className={`px-2.5 py-1 border font-sans text-[10px] uppercase tracking-[0.06em] cursor-pointer transition-colors ${
                   labView === 'recorded'
-                    ? 'bg-[#7A1F1F] border-[#141414] text-[#F4F1EA] font-semibold'
-                    : 'bg-[#F4F1EA] border-[#D9D4C7] text-[#141414]'
+                    ? 'bg-[#4f1117] border-[#010101] text-[#fbfbf9] font-semibold'
+                    : 'bg-[#ecece7] border-[#010101]/25 text-[#010101]'
                 }`}
               >
                 Recorded Panel (95% PMN)
@@ -121,8 +122,8 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
                 onClick={() => setLabView('baseline')}
                 className={`px-2.5 py-1 border font-sans text-[10px] uppercase tracking-[0.06em] cursor-pointer transition-colors ${
                   labView === 'baseline'
-                    ? 'bg-[#141414] border-[#141414] text-[#F4F1EA] font-semibold'
-                    : 'bg-[#F4F1EA] border-[#D9D4C7] text-[#141414]'
+                    ? 'bg-[#9cc4ff] border-[#010101] text-[#010101] font-semibold'
+                    : 'bg-[#ecece7] border-[#010101]/25 text-[#010101]'
                 }`}
               >
                 Textbook Neurosyphilis
@@ -130,71 +131,95 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
             </div>
           </div>
 
-          <svg viewBox="0 0 500 130" className="w-full h-auto block" role="img" aria-label="Cerebrospinal fluid white blood cell differential bar">
-            <text x="8" y="20" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="600" fill="#141414">
+          <svg viewBox="0 0 520 146" className="w-full h-auto block" role="img" aria-label="Cerebrospinal fluid white blood cell differential bar">
+            <text x="8" y="20" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="600" fill="#010101">
               {labView === 'recorded'
                 ? 'HMC-LAB-2021-0329 ACTUAL · 87 NUCLEATED WBCs / µL'
                 : 'CLINICAL EXPECTATION (NEUROSYPHILIS) · 50–500 WBCs / µL'}
             </text>
 
             {/* Stacked Proportion Bar */}
-            <rect x="8" y="34" width={(neutrophilsPct / 100) * 484} height="34" fill="#7A1F1F" stroke="#141414" strokeWidth="1" />
             <rect
-              x={8 + (neutrophilsPct / 100) * 484}
+              x="8"
               y="34"
-              width={(lymphocytesPct / 100) * 484}
+              width={(neutrophilsPct / 100) * totalBarWidth}
               height="34"
-              fill="#141414"
-              stroke="#141414"
+              fill="#4f1117"
+              stroke="#010101"
+              strokeWidth="1"
+            />
+            <rect
+              x={8 + (neutrophilsPct / 100) * totalBarWidth}
+              y="34"
+              width={(lymphocytesPct / 100) * totalBarWidth}
+              height="34"
+              fill="#010101"
+              stroke="#010101"
               strokeWidth="1"
             />
 
-            <text x="18" y="55" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#FAF8F4">
-              {neutrophilsPct}% Neutrophils
-            </text>
+            {labView === 'recorded' ? (
+              <text x="18" y="55" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#fbfbf9">
+                95% Neutrophils
+              </text>
+            ) : (
+              <text x="12" y="86" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="600" fill="#4f1117">
+                15% Neutrophils
+              </text>
+            )}
+
             <text
-              x={labView === 'recorded' ? 405 : 220}
+              x={labView === 'recorded' ? 512 : 240}
               y={labView === 'recorded' ? 86 : 55}
+              textAnchor={labView === 'recorded' ? 'end' : 'start'}
               fontFamily="IBM Plex Mono, monospace"
               fontSize="11"
               fontWeight="600"
-              fill={labView === 'recorded' ? '#141414' : '#FAF8F4'}
+              fill={labView === 'recorded' ? '#010101' : '#fbfbf9'}
             >
               {lymphocytesPct}% Lymphocytes
             </text>
 
-            <text x="8" y="108" fontFamily="Newsreader, Georgia, serif" fontSize="12.5" fill="#5E5B55">
-              {labView === 'recorded'
-                ? 'Anomalous: 95% neutrophils + negative HSV/Varicella/TB PCR + blood-contamination warning.'
-                : 'Expected: Lymphocytic pleocytosis (>80% mononuclear cells) without traumatic blood tap.'}
+            <text x="8" y="112" fontFamily="Rhymes, 'STIX Two Text', Georgia, serif" fontSize="12" fill="#010101" fillOpacity="0.78">
+              {labView === 'recorded' ? (
+                <>
+                  <tspan x="8" dy="0">Anomalous: 95% neutrophils + negative HSV/Varicella/TB PCR</tspan>
+                  <tspan x="8" dy="16">plus blood-contamination lab warning.</tspan>
+                </>
+              ) : (
+                <>
+                  <tspan x="8" dy="0">Expected: Lymphocytic pleocytosis (&gt;80% mononuclear cells)</tspan>
+                  <tspan x="8" dy="16">without traumatic blood tap.</tspan>
+                </>
+              )}
             </text>
           </svg>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono">
-            <div className="p-2.5 bg-[#F4F1EA] border border-[#D9D4C7]">
-              <span className="text-[9.5px] font-sans uppercase tracking-[0.06em] text-[#5E5B55] block">CSF Glucose</span>
-              <span className="font-semibold text-[#141414] tabular-nums">62 mg/dL (Normal)</span>
+            <div className="p-2.5 bg-[#ecece7] border border-[#010101]/25">
+              <span className="text-[9.5px] font-sans uppercase tracking-[0.06em] text-[#010101]/70 block">CSF Glucose</span>
+              <span className="font-semibold text-[#010101] tabular-nums">62 mg/dL (Normal)</span>
             </div>
-            <div className="p-2.5 bg-[#F4F1EA] border border-[#D9D4C7]">
-              <span className="text-[9.5px] font-sans uppercase tracking-[0.06em] text-[#5E5B55] block">CSF Protein</span>
-              <span className="font-semibold text-[#5E5B55] tabular-nums">47 mg/dL (Mild)</span>
+            <div className="p-2.5 bg-[#ecece7] border border-[#010101]/25">
+              <span className="text-[9.5px] font-sans uppercase tracking-[0.06em] text-[#010101]/70 block">CSF Protein</span>
+              <span className="font-semibold text-[#010101]/80 tabular-nums">47 mg/dL (Mild)</span>
             </div>
-            <div className="p-2.5 bg-[#F4F1EA] border border-[#D9D4C7] col-span-2 sm:col-span-1">
-              <span className="text-[9.5px] font-sans uppercase tracking-[0.06em] text-[#5E5B55] block">Viral / TB / AFB</span>
-              <span className="font-semibold text-[#141414]">All Negative</span>
+            <div className="p-2.5 bg-[#ecece7] border border-[#010101]/25 col-span-2 sm:col-span-1">
+              <span className="text-[9.5px] font-sans uppercase tracking-[0.06em] text-[#010101]/70 block">Viral / TB / AFB</span>
+              <span className="font-semibold text-[#010101]">All Negative</span>
             </div>
           </div>
         </div>
 
         {/* 4-Item Diagnostic Inflation Audit */}
-        <div className="lg:col-span-6 min-w-0 bg-[#FAF8F4] border border-[#141414] p-4 sm:p-5 space-y-4">
-          <div className="border-b border-[#D9D4C7] pb-2">
-            <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#7A1F1F] block">
+        <div className="lg:col-span-6 min-w-0 bg-[#fbfbf9] border border-[#010101] p-4 sm:p-5 space-y-4">
+          <div className="border-b border-[#010101]/25 pb-2">
+            <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#4f1117] block">
               Diagnostic Inflation Pattern (4 Clinical Vectors)
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-1.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
             {DIAGNOSTIC_INFLATION.map((item) => (
               <button
                 key={item.id}
@@ -202,8 +227,8 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
                 onClick={() => setSelectedInflation(item.id)}
                 className={`p-2 text-left border font-mono text-[10.5px] cursor-pointer transition-colors ${
                   selectedInflation === item.id
-                    ? 'bg-[#141414] border-[#141414] text-[#F4F1EA] font-semibold'
-                    : 'bg-[#F4F1EA] border-[#D9D4C7] text-[#141414] hover:border-[#141414]'
+                    ? 'bg-[#010101] border-[#010101] text-[#fbfbf9] font-semibold'
+                    : 'bg-[#ecece7] border-[#010101]/25 text-[#010101] hover:border-[#010101]'
                 }`}
               >
                 {item.title}
@@ -211,39 +236,39 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
             ))}
           </div>
 
-          <div className="bg-[#F4F1EA] border border-[#D9D4C7] border-l-2 border-l-[#7A1F1F] p-4 space-y-2.5 text-xs">
-            <h4 className="font-display text-lg font-normal text-[#141414]">
+          <div className="bg-[#ecece7] border border-[#010101]/25 border-l-2 border-l-[#f3300e] p-4 space-y-2.5 text-xs">
+            <h4 className="font-display text-lg font-medium text-[#010101]">
               {activeInflation.title}
             </h4>
             <div>
-              <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#5E5B55] font-semibold block">
+              <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#010101]/70 font-semibold block">
                 Clinical Claim Entered on Chart
               </span>
-              <p className="text-[#141414] leading-relaxed">{activeInflation.clinicalClaim}</p>
+              <p className="text-[#010101] leading-relaxed">{activeInflation.clinicalClaim}</p>
             </div>
             <div>
-              <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#141414] font-semibold block">
+              <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#010101] font-semibold block">
                 Contradictory Laboratory / Physical Record
               </span>
-              <p className="text-[#141414] leading-relaxed">{activeInflation.objectiveRecord}</p>
+              <p className="text-[#010101] leading-relaxed">{activeInflation.objectiveRecord}</p>
             </div>
-            <div className="pt-2 border-t border-[#D9D4C7]">
-              <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#7A1F1F] font-semibold block">
+            <div className="pt-2 border-t border-[#010101]/25">
+              <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#4f1117] font-semibold block">
                 Judicial Epistemic Impact
               </span>
-              <p className="text-[#5E5B55] leading-relaxed">{activeInflation.legalEffect}</p>
+              <p className="text-[#010101]/75 leading-relaxed">{activeInflation.legalEffect}</p>
             </div>
           </div>
         </div>
       </div>
 
       {/* Lower Full-Width 22-Day Over-Detention Interactive Timeline */}
-      <div className="bg-[#FAF8F4] border border-[#141414] p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D9D4C7] pb-2 mb-4">
-          <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] text-[#141414] font-semibold">
+      <div className="bg-[#fbfbf9] border border-[#010101] p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#010101]/25 pb-2 mb-4">
+          <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] text-[#010101] font-semibold">
             22-Day Harborview Hold vs. Day 12 Apple Health Clearance (Mar 24 – Apr 15, 2021)
           </span>
-          <span className="font-mono text-[11px] font-semibold text-[#7A1F1F] tabular-nums">
+          <span className="font-mono text-[11px] font-semibold text-[#f3300e] tabular-nums">
             10 Days Retained Past Medical Clearance
           </span>
         </div>
@@ -256,30 +281,30 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
               onClick={() => setSelectedHoldIdx(idx)}
               className={`p-3 border text-left transition-colors cursor-pointer ${
                 selectedHoldIdx === idx
-                  ? 'border-[#141414] bg-[#EFE3DF] border-t-2 border-t-[#7A1F1F]'
+                  ? 'border-[#010101] bg-[#9cc4ff]/35 border-t-2 border-t-[#4f1117]'
                   : idx >= 2
-                  ? 'border-[#D9D4C7] bg-[#F4F1EA] hover:border-[#141414]'
-                  : 'border-[#D9D4C7] bg-[#FAF8F4] hover:border-[#141414]'
+                  ? 'border-[#010101]/25 bg-[#ecece7] hover:border-[#010101]'
+                  : 'border-[#010101]/25 bg-[#fbfbf9] hover:border-[#010101]'
               }`}
             >
-              <div className="font-mono text-[10px] text-[#7A1F1F] font-semibold tabular-nums">
+              <div className="font-mono text-[10px] text-[#4f1117] font-semibold tabular-nums">
                 {h.day}
               </div>
-              <div className="font-serif font-semibold text-xs text-[#141414] mt-0.5 leading-snug">
+              <div className="font-serif font-medium text-xs text-[#010101] mt-0.5 leading-snug">
                 {h.title}
               </div>
             </button>
           ))}
         </div>
 
-        <div className="p-3.5 bg-[#F4F1EA] border border-[#D9D4C7] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div className="p-3.5 bg-[#ecece7] border border-[#010101]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <div>
-            <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#7A1F1F] font-semibold mr-2">
+            <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#f3300e] font-semibold mr-2">
               [{activeHold.status}]
             </span>
-            <span className="text-[#141414]">{activeHold.detail}</span>
+            <span className="text-[#010101]">{activeHold.detail}</span>
           </div>
-          <span className="font-mono text-[10.5px] text-[#141414] shrink-0 font-semibold">
+          <span className="font-mono text-[10.5px] text-[#010101] shrink-0 font-semibold">
             {activeHold.day}
           </span>
         </div>

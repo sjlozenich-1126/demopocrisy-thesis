@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Chapter, Annotation } from '../data/thesisContent';
 import { Bookmark, ChevronLeft, ChevronRight, Copy, Check, ArrowDown } from 'lucide-react';
+import { renderDemopocrisy } from '../utils/formatDemopocrisy';
 import { FailureMotifsWidget } from './diagrams/FailureMotifsWidget';
 import { CompetencyBypassWidget } from './diagrams/CompetencyBypassWidget';
 import { StratigraphicExcavationWidget } from './diagrams/StratigraphicExcavationWidget';
@@ -101,9 +102,9 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
   };
 
   return (
-    <div className="max-w-7xl mx-auto py-6 sm:py-8 px-4 sm:px-6 text-[#141414]">
-      {/* Space 2 Top Index Strip: Broadsheet Chapter Navigator */}
-      <div className="no-print border-b border-[#D9D4C7] pb-3.5 mb-7 sm:mb-9 flex items-center justify-between gap-2 sm:gap-4">
+    <div className="max-w-7xl mx-auto py-6 sm:py-8 px-4 sm:px-6 text-[#010101]">
+      {/* Broadsheet Chapter Navigator */}
+      <div className="no-print border-b border-[#010101]/25 pb-3.5 mb-7 sm:mb-9 flex items-center justify-between gap-2 sm:gap-4">
         <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 min-w-0 flex-1">
           {chapters.map((chap, idx) => (
             <button
@@ -111,8 +112,8 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
               onClick={() => onSelectChapter(idx)}
               className={`px-2.5 sm:px-3 py-1.5 text-[11px] font-sans uppercase tracking-[0.07em] border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeChapterIndex === idx
-                  ? 'bg-[#141414] border-[#141414] text-[#FAF8F4] font-medium'
-                  : 'bg-[#FAF8F4] border-[#D9D4C7] text-[#5E5B55] hover:text-[#141414] hover:border-[#141414]'
+                  ? 'bg-[#010101] border-[#010101] text-[#fbfbf9] font-medium'
+                  : 'bg-[#fbfbf9] border-[#010101]/25 text-[#010101]/70 hover:text-[#010101] hover:border-[#010101]'
               }`}
               title={chap.title}
             >
@@ -122,8 +123,8 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
                 <span
                   className={`ml-1.5 font-mono text-[9px] px-1 py-0.5 ${
                     activeChapterIndex === idx
-                      ? 'bg-[#7A1F1F] text-[#FAF8F4]'
-                      : 'bg-[#ECE8DD] text-[#7A1F1F]'
+                      ? 'bg-[#4f1117] text-[#fbfbf9]'
+                      : 'bg-[#9cc4ff]/45 text-[#010101]'
                   }`}
                 >
                   FIG
@@ -135,17 +136,17 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
 
         <button
           onClick={() => handleCopyCitation(chapter)}
-          className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-[11px] font-sans uppercase tracking-[0.07em] font-medium text-[#141414] bg-[#FAF8F4] hover:bg-[#ECE8DD] border border-[#141414] transition-colors shrink-0 cursor-pointer"
+          className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-[11px] font-sans uppercase tracking-[0.07em] font-medium text-[#010101] bg-[#fbfbf9] hover:bg-[#9cc4ff]/35 border border-[#010101] transition-colors shrink-0 cursor-pointer"
           title="Copy scholarly bibliographic citation"
         >
           {copiedCitation === chapter.id ? (
             <>
-              <Check className="w-3.5 h-3.5 text-[#141414]" />
-              <span className="text-[#141414] hidden sm:inline">Citation Copied</span>
+              <Check className="w-3.5 h-3.5 text-[#010101]" />
+              <span className="text-[#010101] hidden sm:inline">Citation Copied</span>
             </>
           ) : (
             <>
-              <Copy className="w-3.5 h-3.5 text-[#7A1F1F]" />
+              <Copy className="w-3.5 h-3.5 text-[#4f1117]" />
               <span className="hidden sm:inline">Cite Chapter</span>
             </>
           )}
@@ -158,14 +159,14 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
         <div
           className={`${
             marginaliaVisible ? 'lg:col-span-8' : 'lg:col-span-12'
-          } min-w-0 bg-[#FAF8F4] border border-[#D9D4C7] border-t-[2px] border-t-[#141414] p-5 sm:p-10 md:p-12 transition-all`}
+          } min-w-0 bg-[#fbfbf9] border border-[#010101]/25 border-t-[2px] border-t-[#010101] p-4 sm:p-10 md:p-12 transition-all`}
         >
           {/* Running folio header */}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-sans text-[#5E5B55] uppercase tracking-[0.09em] border-b border-[#D9D4C7] pb-3 mb-7 sm:mb-9">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-sans text-[#010101]/70 uppercase tracking-[0.09em] border-b border-[#010101]/25 pb-3 mb-7 sm:mb-9">
             <span className="font-medium">
               Comprehensive &amp; Coherent Edition · Vol. I
             </span>
-            <span className="font-mono text-[10.5px] tabular-nums text-[#5E5B55]">
+            <span className="font-mono text-[10.5px] tabular-nums text-[#010101]/70">
               Chapter {chapter.number} (pp. {parseInt(chapter.number, 10) * 12 + 1}–
               {parseInt(chapter.number, 10) * 12 + 14})
             </span>
@@ -173,40 +174,40 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
 
           {/* Chapter Heading Banner */}
           <div className="mb-8 sm:mb-10">
-            <div className="text-[11px] font-sans uppercase tracking-[0.14em] text-[#7A1F1F] font-semibold mb-2">
+            <div className="text-[11px] font-sans uppercase tracking-[0.14em] text-[#4f1117] font-semibold mb-2">
               CHAPTER {chapter.romanNumeral}
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-display text-[#141414] font-light tracking-[-0.015em] mb-2 leading-[1.12] break-words">
-              {chapter.title}
+            <h1 className="text-3xl sm:text-4xl font-display text-[#010101] font-medium tracking-[-0.015em] mb-2 leading-[1.12] break-words">
+              {renderDemopocrisy(chapter.title)}
             </h1>
 
             {chapter.germanSubtitle && (
-              <p className="text-sm font-serif italic text-[#5E5B55] mb-4">
+              <p className="text-sm font-serif italic text-[#010101]/70 mb-4">
                 [{chapter.germanSubtitle}]
               </p>
             )}
 
             {/* Epistemic Layer Kicker */}
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-[#5E5B55] font-sans border-y border-[#D9D4C7] py-2.5 my-4">
-              <span className="text-[11px] uppercase tracking-[0.08em] font-medium text-[#141414]">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-[#010101]/75 font-sans border-y border-[#010101]/25 py-2.5 my-4">
+              <span className="text-[11px] uppercase tracking-[0.08em] font-medium text-[#010101]">
                 Epistemic Layer:
               </span>
-              <span className="font-serif text-[13px] text-[#141414]">{chapter.epistemicLayer}</span>
-              <span className="text-[#BDB7A9]">·</span>
-              <span className="text-[11px] uppercase tracking-[0.08em] font-medium text-[#141414]">
+              <span className="font-serif text-[13px] text-[#010101]">{chapter.epistemicLayer}</span>
+              <span className="text-[#010101]/40">·</span>
+              <span className="text-[11px] uppercase tracking-[0.08em] font-medium text-[#010101]">
                 Annotations:
               </span>
-              <span className="font-mono text-[11px] text-[#141414] tabular-nums">
+              <span className="font-mono text-[11px] text-[#010101] tabular-nums">
                 {chapter.marginalia.length} recorded
               </span>
               {diagramMeta && (
                 <>
-                  <span className="text-[#BDB7A9]">·</span>
+                  <span className="text-[#010101]/40">·</span>
                   <button
                     type="button"
                     onClick={scrollToPlate}
-                    className="no-print inline-flex items-center gap-1 font-sans text-[11px] uppercase tracking-[0.07em] font-medium text-[#7A1F1F] hover:text-[#141414] underline underline-offset-4 cursor-pointer"
+                    className="no-print inline-flex items-center gap-1 font-sans text-[11px] uppercase tracking-[0.07em] font-medium text-[#4f1117] hover:text-[#f3300e] underline underline-offset-4 cursor-pointer"
                   >
                     <span>{diagramMeta.plateLabel.split('·')[0].trim()}</span>
                     <ArrowDown className="w-3 h-3" />
@@ -215,17 +216,17 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
               )}
             </div>
 
-            <p className="text-base sm:text-[17px] font-serif italic text-[#141414] leading-relaxed bg-[#ECE8DD]/65 p-4 border-y border-[#D9D4C7] my-6">
-              {chapter.summaryDeck}
+            <p className="text-base sm:text-[17px] font-serif italic text-[#010101] leading-relaxed bg-[#ecece7] p-4 border-y border-[#010101]/25 my-6">
+              {renderDemopocrisy(chapter.summaryDeck)}
             </p>
           </div>
 
           {/* Essay Body Prose */}
-          <div className="space-y-8 text-left sm:text-justify font-serif text-[#141414] text-[16px] sm:text-[17.5px] leading-[1.82]">
+          <div className="space-y-8 text-left sm:text-justify font-serif text-[#010101] text-[16px] sm:text-[17.5px] leading-[1.82]">
             {chapter.sections.map((section, sIdx) => (
               <section key={sIdx} className="space-y-5">
-                <h2 className="text-xl sm:text-2xl font-display text-[#141414] font-normal tracking-tight pt-4 border-b border-[#D9D4C7] pb-2">
-                  {section.title}
+                <h2 className="text-xl sm:text-2xl font-display text-[#010101] font-medium tracking-tight pt-4 border-b border-[#010101]/25 pb-2">
+                  {renderDemopocrisy(section.title)}
                 </h2>
 
                 {section.paragraphs.map((p, pIdx) => {
@@ -243,19 +244,19 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
 
                 {/* Optional Callout / Formula Box */}
                 {section.callout && (
-                  <div className="my-6 p-4 sm:p-5 border border-[#D9D4C7] border-l-[3px] border-l-[#7A1F1F] bg-[#ECE8DD]/60 font-serif text-sm sm:text-[15.5px]">
+                  <div className="my-6 p-4 sm:p-5 border border-[#010101]/25 border-l-[3px] border-l-[#4f1117] bg-[#ecece7] font-serif text-sm sm:text-[15.5px]">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <span className="text-[11px] font-sans uppercase tracking-[0.09em] font-semibold text-[#141414]">
-                        {section.callout.title}
+                      <span className="text-[11px] font-sans uppercase tracking-[0.09em] font-semibold text-[#010101]">
+                        {renderDemopocrisy(section.callout.title)}
                       </span>
                       {section.callout.citation && (
-                        <span className="text-[11px] font-mono text-[#7A1F1F] font-medium">
+                        <span className="text-[11px] font-mono text-[#4f1117] font-medium">
                           {section.callout.citation}
                         </span>
                       )}
                     </div>
-                    <p className="text-[#141414] italic font-serif leading-relaxed text-left">
-                      {section.callout.text}
+                    <p className="text-[#010101] italic font-serif leading-relaxed text-left">
+                      {renderDemopocrisy(section.callout.text)}
                     </p>
                   </div>
                 )}
@@ -263,34 +264,34 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
                 {/* Optional Academic Table */}
                 {section.table && (
                   <div className="my-8 overflow-x-auto">
-                    <p className="text-[11px] font-sans uppercase tracking-[0.09em] text-[#5E5B55] font-semibold mb-2">
-                      {section.table.caption}
+                    <p className="text-[11px] font-sans uppercase tracking-[0.09em] text-[#010101]/70 font-semibold mb-2">
+                      {renderDemopocrisy(section.table.caption)}
                     </p>
-                    <table className="w-full min-w-[540px] border-collapse border border-[#141414] text-xs sm:text-sm font-serif text-left">
+                    <table className="w-full min-w-[540px] border-collapse border border-[#010101] text-xs sm:text-sm font-serif text-left">
                       <thead>
-                        <tr className="bg-[#ECE8DD] border-b-[1.5px] border-[#141414]">
+                        <tr className="bg-[#9cc4ff]/35 border-b-[1.5px] border-[#010101]">
                           {section.table.headers.map((h, hIdx) => (
                             <th
                               key={hIdx}
-                              className="p-2.5 font-sans text-[11px] uppercase tracking-[0.07em] font-semibold text-[#141414] border-r border-[#D9D4C7] last:border-r-0"
+                              className="p-2.5 font-sans text-[11px] uppercase tracking-[0.07em] font-semibold text-[#010101] border-r border-[#010101]/25 last:border-r-0"
                             >
                               {h}
                             </th>
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#D9D4C7]">
+                      <tbody className="divide-y divide-[#010101]/20">
                         {section.table.rows.map((row, rIdx) => (
                           <tr
                             key={rIdx}
-                            className={rIdx % 2 === 0 ? 'bg-[#FAF8F4]' : 'bg-[#F4F1EA]'}
+                            className={rIdx % 2 === 0 ? 'bg-[#fbfbf9]' : 'bg-[#ecece7]/65'}
                           >
                             {row.map((cell, cIdx) => (
                               <td
                                 key={cIdx}
-                                className="p-2.5 text-[#141414] border-r border-[#D9D4C7] last:border-r-0 align-top"
+                                className="p-2.5 text-[#010101] border-r border-[#010101]/20 last:border-r-0 align-top"
                               >
-                                {cell}
+                                {renderDemopocrisy(cell)}
                               </td>
                             ))}
                           </tr>
@@ -305,20 +306,20 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
 
           {/* Inline Plate Pointer inside Prose Column */}
           {diagramMeta && (
-            <div className="no-print mt-10 p-4 sm:p-5 border border-[#D9D4C7] border-l-[3px] border-l-[#7A1F1F] bg-[#ECE8DD]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="no-print mt-10 p-4 sm:p-5 border border-[#010101]/30 border-l-[3px] border-l-[#4f1117] bg-[#ecece7] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="min-w-0">
-                <div className="font-sans text-[10.5px] uppercase tracking-[0.09em] text-[#7A1F1F] font-semibold">
+                <div className="font-sans text-[10.5px] uppercase tracking-[0.09em] text-[#4f1117] font-semibold">
                   {diagramMeta.plateLabel}
                 </div>
-                <div className="font-display text-lg font-normal text-[#141414]">
+                <div className="font-display text-lg font-medium text-[#010101]">
                   {diagramMeta.title}
                 </div>
-                <p className="text-xs font-serif text-[#5E5B55]">{diagramMeta.subtitle}</p>
+                <p className="text-xs font-serif text-[#010101]/75">{diagramMeta.subtitle}</p>
               </div>
               <button
                 type="button"
                 onClick={scrollToPlate}
-                className="px-4 py-2 bg-[#141414] hover:bg-[#7A1F1F] text-[#FAF8F4] font-sans text-[11px] uppercase tracking-[0.08em] font-medium flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors"
+                className="px-4 py-2 bg-[#010101] hover:bg-[#4f1117] text-[#fbfbf9] font-sans text-[11px] uppercase tracking-[0.08em] font-medium flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors"
               >
                 <span>Inspect Plate</span>
                 <ArrowDown className="w-3.5 h-3.5" />
@@ -328,14 +329,14 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
 
           {/* Pagination Controls (if no diagram below) */}
           {!chapter.interactiveDiagram && (
-            <div className="no-print flex flex-wrap items-center justify-between gap-3 pt-8 sm:pt-10 mt-10 border-t border-[#D9D4C7]">
+            <div className="no-print flex flex-wrap items-center justify-between gap-3 pt-8 sm:pt-10 mt-10 border-t border-[#010101]/25">
               <button
                 onClick={() => onSelectChapter(Math.max(0, activeChapterIndex - 1))}
                 disabled={activeChapterIndex === 0}
                 className={`flex items-center gap-1.5 text-[11px] font-sans uppercase tracking-[0.07em] px-3 sm:px-4 py-2 border transition-colors ${
                   activeChapterIndex === 0
-                    ? 'opacity-40 cursor-not-allowed border-[#D9D4C7] text-[#5E5B55]'
-                    : 'border-[#141414] text-[#141414] bg-[#FAF8F4] hover:bg-[#ECE8DD] cursor-pointer font-medium'
+                    ? 'opacity-40 cursor-not-allowed border-[#010101]/25 text-[#010101]/60'
+                    : 'border-[#010101] text-[#010101] bg-[#fbfbf9] hover:bg-[#9cc4ff]/35 cursor-pointer font-medium'
                 }`}
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
@@ -343,7 +344,7 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
                 <span className="sm:hidden">Prev</span>
               </button>
 
-              <span className="text-xs font-mono text-[#5E5B55] tabular-nums">
+              <span className="text-xs font-mono text-[#010101]/75 tabular-nums">
                 Chapter {activeChapterIndex + 1} of {chapters.length}
               </span>
 
@@ -352,8 +353,8 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
                 disabled={activeChapterIndex === chapters.length - 1}
                 className={`flex items-center gap-1.5 text-[11px] font-sans uppercase tracking-[0.07em] px-3 sm:px-4 py-2 border transition-colors ${
                   activeChapterIndex === chapters.length - 1
-                    ? 'opacity-40 cursor-not-allowed border-[#D9D4C7] text-[#5E5B55]'
-                    : 'border-[#141414] text-[#141414] bg-[#FAF8F4] hover:bg-[#ECE8DD] cursor-pointer font-medium'
+                    ? 'opacity-40 cursor-not-allowed border-[#010101]/25 text-[#010101]/60'
+                    : 'border-[#010101] text-[#010101] bg-[#fbfbf9] hover:bg-[#9cc4ff]/35 cursor-pointer font-medium'
                 }`}
               >
                 <span className="hidden sm:inline">Next Chapter</span>
@@ -367,18 +368,18 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
         {/* Marginalia & Critical Notes Sidebar Column */}
         {marginaliaVisible && (
           <aside className="lg:col-span-4 min-w-0 space-y-5 lg:sticky lg:top-20">
-            <div className="border border-[#D9D4C7] border-t-[2px] border-t-[#141414] bg-[#FAF8F4] p-4 sm:p-5">
-              <div className="flex items-center justify-between border-b border-[#D9D4C7] pb-2.5 mb-4">
-                <h3 className="text-[11px] uppercase tracking-[0.11em] font-sans font-semibold text-[#141414] flex items-center gap-2">
-                  <Bookmark className="w-3.5 h-3.5 text-[#7A1F1F]" />
+            <div className="border border-[#010101]/25 border-t-[2px] border-t-[#010101] bg-[#fbfbf9] p-4 sm:p-5">
+              <div className="flex items-center justify-between border-b border-[#010101]/25 pb-2.5 mb-4">
+                <h3 className="text-[11px] uppercase tracking-[0.11em] font-sans font-semibold text-[#010101] flex items-center gap-2">
+                  <Bookmark className="w-3.5 h-3.5 text-[#4f1117]" />
                   <span>Marginalia &amp; Apparat</span>
                 </h3>
-                <span className="text-[10.5px] font-mono text-[#7A1F1F] font-semibold tabular-nums">
+                <span className="text-[10.5px] font-mono text-[#4f1117] font-semibold tabular-nums">
                   {chapter.marginalia.length} NOTES
                 </span>
               </div>
 
-              <p className="no-print text-xs font-serif italic text-[#5E5B55] mb-4">
+              <p className="no-print text-xs font-serif italic text-[#010101]/70 mb-4">
                 Click any highlighted phrase in the essay or select a note below to inspect scholarly commentary, case citations, and Strachey editorial annotations.
               </p>
 
@@ -391,20 +392,20 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
                       onClick={() => onOpenAnnotation(m)}
                       className={`p-3.5 border text-xs font-serif cursor-pointer transition-all ${
                         isSelected
-                          ? 'border-[#7A1F1F] bg-[#EFE3DF]/65'
-                          : 'border-[#D9D4C7] bg-[#F4F1EA]/70 hover:border-[#141414]'
+                          ? 'border-[#4f1117] bg-[#9cc4ff]/25'
+                          : 'border-[#010101]/25 bg-[#ecece7]/70 hover:border-[#010101]'
                       }`}
                     >
-                      <div className="flex items-center justify-between text-[10px] font-sans text-[#7A1F1F] mb-1 font-semibold">
+                      <div className="flex items-center justify-between text-[10px] font-sans text-[#4f1117] mb-1 font-semibold">
                         <span className="uppercase tracking-[0.08em]">{m.author}</span>
-                        {m.pageRef && <span className="font-mono text-[#5E5B55]">{m.pageRef}</span>}
+                        {m.pageRef && <span className="font-mono text-[#010101]/70">{m.pageRef}</span>}
                       </div>
 
-                      <div className="font-serif font-medium text-[#141414] mb-1">
-                        “{m.anchorText}”
+                      <div className="font-serif font-medium text-[#010101] mb-1">
+                        “{renderDemopocrisy(m.anchorText)}”
                       </div>
 
-                      <p className="text-[#5E5B55] leading-relaxed">{m.note}</p>
+                      <p className="text-[#010101]/75 leading-relaxed">{renderDemopocrisy(m.note)}</p>
                     </div>
                   );
                 })}
@@ -412,11 +413,11 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
             </div>
 
             {/* Quick Context Card */}
-            <div className="no-print border border-[#D9D4C7] bg-[#FAF8F4] p-4 text-xs font-serif text-[#141414]">
-              <span className="font-sans text-[10.5px] uppercase tracking-[0.08em] font-semibold text-[#141414] block mb-1">
+            <div className="no-print border border-[#010101]/25 bg-[#fbfbf9] p-4 text-xs font-serif text-[#010101]">
+              <span className="font-sans text-[10.5px] uppercase tracking-[0.08em] font-semibold text-[#010101] block mb-1">
                 Reading Method
               </span>
-              <span className="text-[#5E5B55]">
+              <span className="text-[#010101]/75">
                 Annotations follow classical Strachey collation: substantive variations, legal docket citations, and psychoanalytic interpretations sit beside the narrative.
               </span>
             </div>
@@ -428,7 +429,7 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
       {chapter.interactiveDiagram && (
         <div
           id={`chapter-plate-${chapter.id}`}
-          className="mt-8 sm:mt-10 border border-[#D9D4C7] border-t-[2px] border-t-[#141414] bg-[#ECE8DD]/55 p-4 sm:p-8 scroll-mt-20"
+          className="mt-8 sm:mt-10 border border-[#010101]/30 border-t-[2px] border-t-[#010101] bg-[#fbfbf9] p-4 sm:p-8 scroll-mt-20"
         >
           {chapter.interactiveDiagram === 'motifs' && <FailureMotifsWidget embedded />}
           {chapter.interactiveDiagram === 'bypass' && <CompetencyBypassWidget embedded />}
@@ -440,7 +441,7 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
           {chapter.interactiveDiagram === 'reclamation' && <SovereignReclamationWidget embedded />}
 
           {/* Chapter Pagination Footer after the Plate */}
-          <div className="no-print flex flex-wrap items-center justify-between gap-3 pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-[#D9D4C7]">
+          <div className="no-print flex flex-wrap items-center justify-between gap-3 pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-[#010101]/25">
             <button
               onClick={() => {
                 onSelectChapter(Math.max(0, activeChapterIndex - 1));
@@ -449,8 +450,8 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
               disabled={activeChapterIndex === 0}
               className={`flex items-center gap-1.5 text-[11px] font-sans uppercase tracking-[0.07em] px-3 sm:px-4 py-2 border transition-colors ${
                 activeChapterIndex === 0
-                  ? 'opacity-40 cursor-not-allowed border-[#D9D4C7] text-[#5E5B55]'
-                  : 'border-[#141414] text-[#141414] bg-[#FAF8F4] hover:bg-[#ECE8DD] cursor-pointer font-medium'
+                  ? 'opacity-40 cursor-not-allowed border-[#010101]/25 text-[#010101]/60'
+                  : 'border-[#010101] text-[#010101] bg-[#fbfbf9] hover:bg-[#9cc4ff]/35 cursor-pointer font-medium'
               }`}
             >
               <ChevronLeft className="w-3.5 h-3.5" />
@@ -458,7 +459,7 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
               <span className="sm:hidden">Prev</span>
             </button>
 
-            <span className="text-xs font-mono text-[#5E5B55] tabular-nums">
+            <span className="text-xs font-mono text-[#010101]/75 tabular-nums">
               Chapter {activeChapterIndex + 1} of {chapters.length}
             </span>
 
@@ -470,8 +471,8 @@ export const ChapterViewer: React.FC<ChapterViewerProps> = ({
               disabled={activeChapterIndex === chapters.length - 1}
               className={`flex items-center gap-1.5 text-[11px] font-sans uppercase tracking-[0.07em] px-3 sm:px-4 py-2 border transition-colors ${
                 activeChapterIndex === chapters.length - 1
-                  ? 'opacity-40 cursor-not-allowed border-[#D9D4C7] text-[#5E5B55]'
-                  : 'border-[#141414] text-[#141414] bg-[#FAF8F4] hover:bg-[#ECE8DD] cursor-pointer font-medium'
+                  ? 'opacity-40 cursor-not-allowed border-[#010101]/25 text-[#010101]/60'
+                  : 'border-[#010101] text-[#010101] bg-[#fbfbf9] hover:bg-[#9cc4ff]/35 cursor-pointer font-medium'
               }`}
             >
               <span className="hidden sm:inline">Next Chapter</span>
@@ -492,7 +493,7 @@ function renderAnnotatedText(
   onOpenAnnotation: (a: Annotation) => void,
   selectedAnnotation: Annotation | null
 ): React.ReactNode {
-  if (!annotations || annotations.length === 0) return text;
+  if (!annotations || annotations.length === 0) return renderDemopocrisy(text);
 
   const matches: { index: number; length: number; annotation: Annotation }[] = [];
 
@@ -513,7 +514,7 @@ function renderAnnotatedText(
     }
   });
 
-  if (matches.length === 0) return text;
+  if (matches.length === 0) return renderDemopocrisy(text);
 
   matches.sort((a, b) => a.index - b.index);
 
@@ -531,7 +532,11 @@ function renderAnnotatedText(
 
   nonOverlapping.forEach((match, idx) => {
     if (match.index > cursor) {
-      nodes.push(text.substring(cursor, match.index));
+      nodes.push(
+        <React.Fragment key={`txt-${idx}`}>
+          {renderDemopocrisy(text.substring(cursor, match.index))}
+        </React.Fragment>
+      );
     }
 
     const matchedText = text.substring(match.index, match.index + match.length);
@@ -546,13 +551,13 @@ function renderAnnotatedText(
         }}
         className={`cursor-pointer px-1 py-0.5 transition-colors border-b ${
           isSelected
-            ? 'bg-[#EFE3DF] border-[#7A1F1F] text-[#141414] font-semibold'
-            : 'bg-[#ECE8DD]/80 hover:bg-[#EFE3DF]/80 border-[#7A1F1F]/40 text-[#141414]'
+            ? 'bg-[#9cc4ff]/45 border-[#4f1117] text-[#010101] font-medium'
+            : 'bg-[#9cc4ff]/20 hover:bg-[#9cc4ff]/40 border-[#4f1117]/60 text-[#010101]'
         }`}
         title={`Click to read marginal note from ${match.annotation.author}`}
       >
-        {matchedText}
-        <sup className="ml-0.5 text-[10px] font-mono font-bold text-[#7A1F1F]">[n]</sup>
+        {renderDemopocrisy(matchedText)}
+        <sup className="ml-0.5 text-[10px] font-mono font-bold text-[#4f1117]">[n]</sup>
       </span>
     );
 
@@ -560,7 +565,11 @@ function renderAnnotatedText(
   });
 
   if (cursor < text.length) {
-    nodes.push(text.substring(cursor));
+    nodes.push(
+      <React.Fragment key="txt-tail">
+        {renderDemopocrisy(text.substring(cursor))}
+      </React.Fragment>
+    );
   }
 
   return <>{nodes}</>;

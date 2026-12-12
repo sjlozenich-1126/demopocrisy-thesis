@@ -125,16 +125,16 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
       : CONSTITUTIONAL_MATRIX.filter((e) => e.axis === axisFilter);
 
   return (
-    <section className={`${embedded ? '' : 'max-w-[1200px] mx-auto'} text-[#141414]`}>
+    <section className={`${embedded ? '' : 'max-w-[1200px] mx-auto'} text-[#010101]`}>
       <div className="mb-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#141414] pb-2 mb-3 font-sans text-[10.5px] uppercase tracking-[0.12em] text-[#5E5B55]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#010101] pb-2 mb-3 font-sans text-[10.5px] uppercase tracking-[0.12em] text-[#010101]/70">
           <span>FIG 05.1 · CONSTITUTIONAL RUPTURE MATRIX &amp; SELL 4-PRONG AUDIT</span>
           <span>CHAPTER V · FEDERAL &amp; STATE PRECEDENTS</span>
         </div>
-        <h3 className="font-display text-2xl sm:text-3xl font-normal tracking-tight text-[#141414] mb-2">
+        <h3 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-[#010101] mb-2">
           Six-Axis Constitutional Matrix &amp; Forced Medication Audit
         </h3>
-        <p className="text-sm text-[#5E5B55] max-w-3xl leading-relaxed">
+        <p className="text-sm text-[#010101]/75 max-w-3xl leading-relaxed">
           Filter King County dockets across federal constitutional amendments and inspect why involuntary neuroleptic administration following an in absentia dismissal in Case #658959 fails every prong of <em>Sell v. United States</em>.
         </p>
       </div>
@@ -156,8 +156,8 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
             onClick={() => setAxisFilter(btn.id)}
             className={`px-3 py-1.5 border font-sans text-[11px] uppercase tracking-[0.08em] cursor-pointer transition-colors ${
               axisFilter === btn.id
-                ? 'bg-[#141414] border-[#141414] text-[#F4F1EA] font-semibold'
-                : 'bg-[#FAF8F4] border-[#D9D4C7] text-[#5E5B55] hover:border-[#141414] hover:text-[#141414]'
+                ? 'bg-[#010101] border-[#010101] text-[#fbfbf9] font-semibold'
+                : 'bg-[#fbfbf9] border-[#010101]/25 text-[#010101]/75 hover:border-[#010101] hover:text-[#010101]'
             }`}
           >
             {btn.label}
@@ -171,34 +171,34 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
           {visibleEntries.map((item) => (
             <div
               key={item.docket}
-              className="bg-[#FAF8F4] border border-[#141414] border-t-2 border-t-[#141414] p-4"
+              className="bg-[#fbfbf9] border border-[#010101] border-t-2 border-t-[#010101] p-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                <span className="font-mono text-xs font-semibold text-[#141414]">
+                <span className="font-mono text-xs font-semibold text-[#010101]">
                   {item.docket} · {item.forum}
                 </span>
-                <span className="px-2 py-0.5 bg-[#EFE3DF] border border-[#7A1F1F]/35 font-sans text-[10px] uppercase tracking-[0.06em] font-semibold text-[#7A1F1F]">
+                <span className="px-2 py-0.5 bg-[#9cc4ff]/35 border border-[#010101]/35 font-sans text-[10px] uppercase tracking-[0.06em] font-semibold text-[#010101]">
                   {item.axisLabel}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-[#141414] font-medium mb-1.5 leading-snug">
+              <p className="text-xs sm:text-sm text-[#010101] font-medium mb-1.5 leading-snug">
                 {item.mechanism}
               </p>
-              <div className="text-xs font-mono text-[#5E5B55] mb-1">
+              <div className="text-xs font-mono text-[#4f1117] mb-1">
                 {item.precedent}
               </div>
-              <p className="text-xs text-[#5E5B55] leading-relaxed">{item.holding}</p>
+              <p className="text-xs text-[#010101]/75 leading-relaxed">{item.holding}</p>
             </div>
           ))}
         </div>
 
         {/* Right: Sell v. United States 4-Prong Simulator */}
-        <aside className="lg:col-span-5 min-w-0 bg-[#FAF8F4] border border-[#141414] p-5 space-y-4">
-          <div className="border-b border-[#D9D4C7] pb-3">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#7A1F1F] font-semibold block mb-1">
+        <aside className="lg:col-span-5 min-w-0 bg-[#fbfbf9] border border-[#010101] p-4 sm:p-5 space-y-4">
+          <div className="border-b border-[#010101]/25 pb-3">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#4f1117] font-semibold block mb-1">
               Sell v. United States, 539 U.S. 166 (2003)
             </span>
-            <h4 className="font-display text-xl font-normal text-[#141414]">
+            <h4 className="font-display text-xl font-medium text-[#010101]">
               4-Prong Substantive Due Process Test
             </h4>
           </div>
@@ -209,8 +209,8 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
               onClick={() => setSellMode('actual')}
               className={`flex-1 min-w-[140px] px-2.5 py-2 border font-sans text-[10px] uppercase tracking-[0.08em] cursor-pointer transition-colors ${
                 sellMode === 'actual'
-                  ? 'bg-[#7A1F1F] border-[#141414] text-[#F4F1EA] font-semibold'
-                  : 'bg-[#F4F1EA] border-[#D9D4C7] text-[#141414] hover:border-[#141414]'
+                  ? 'bg-[#4f1117] border-[#010101] text-[#fbfbf9] font-semibold'
+                  : 'bg-[#ecece7] border-[#010101]/25 text-[#010101] hover:border-[#010101]'
               }`}
             >
               Case #658959 Actual (Post-Dismissal)
@@ -220,8 +220,8 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
               onClick={() => setSellMode('trial')}
               className={`flex-1 min-w-[140px] px-2.5 py-2 border font-sans text-[10px] uppercase tracking-[0.08em] cursor-pointer transition-colors ${
                 sellMode === 'trial'
-                  ? 'bg-[#141414] border-[#141414] text-[#F4F1EA] font-semibold'
-                  : 'bg-[#F4F1EA] border-[#D9D4C7] text-[#141414] hover:border-[#141414]'
+                  ? 'bg-[#9cc4ff] border-[#010101] text-[#010101] font-semibold'
+                  : 'bg-[#ecece7] border-[#010101]/25 text-[#010101] hover:border-[#010101]'
               }`}
             >
               Constitutional Standard (Pending Trial)
@@ -234,26 +234,26 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
                 key={p.num}
                 className={`p-3 border text-xs ${
                   sellMode === 'actual'
-                    ? 'border-[#7A1F1F]/35 bg-[#EFE3DF]/55'
-                    : 'border-[#141414] bg-[#ECE8DD]/65'
+                    ? 'border-[#4f1117]/40 bg-[#4f1117]/[0.06]'
+                    : 'border-[#010101] bg-[#9cc4ff]/20'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="font-mono text-[10px] uppercase font-semibold text-[#5E5B55]">
+                  <span className="font-mono text-[10px] uppercase font-semibold text-[#010101]/70">
                     {p.num}
                   </span>
                   <span
                     className={`font-sans text-[10px] uppercase tracking-[0.08em] font-bold ${
-                      sellMode === 'actual' ? 'text-[#7A1F1F]' : 'text-[#141414]'
+                      sellMode === 'actual' ? 'text-[#f3300e]' : 'text-[#010101]'
                     }`}
                   >
                     {sellMode === 'actual' ? 'VIOLATED' : 'MANDATORY FINDING'}
                   </span>
                 </div>
-                <div className="font-serif font-semibold text-[#141414] mb-1">
+                <div className="font-serif font-medium text-[#010101] mb-1">
                   {p.title}
                 </div>
-                <p className="text-[#5E5B55] leading-relaxed">
+                <p className="text-[#010101]/75 leading-relaxed">
                   {sellMode === 'actual' ? p.actualFinding : p.trialFinding}
                 </p>
               </div>

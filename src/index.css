@@ -1,38 +1,100 @@
 @import "tailwindcss";
 
+/* Rhymes (Maxitype) local font-face bindings: Medium + Medium Italic for titles, Regular + Italic for serif prose */
+@font-face {
+  font-family: "Rhymes";
+  src:
+    local("Rhymes Regular"),
+    local("Rhymes-Regular"),
+    local("Rhymes Text Regular"),
+    local("RhymesText-Regular"),
+    local("Rhymes");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rhymes";
+  src:
+    local("Rhymes Italic"),
+    local("Rhymes-Italic"),
+    local("Rhymes Regular Italic"),
+    local("Rhymes Text Italic"),
+    local("RhymesText-Italic");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rhymes";
+  src:
+    local("Rhymes Medium"),
+    local("Rhymes-Medium"),
+    local("Rhymes Display Medium"),
+    local("RhymesDisplay-Medium"),
+    local("Rhymes Text Medium"),
+    local("RhymesText-Medium");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rhymes";
+  src:
+    local("Rhymes Medium Italic"),
+    local("Rhymes-MediumItalic"),
+    local("Rhymes Display Medium Italic"),
+    local("RhymesDisplay-MediumItalic"),
+    local("Rhymes Text Medium Italic"),
+    local("RhymesText-MediumItalic");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
 @theme {
-  --font-serif: "Newsreader", Georgia, serif;
-  --font-display: "Newsreader", Georgia, serif;
+  --font-serif: "Rhymes", "STIX Two Text", Georgia, serif;
+  --font-display: "Rhymes", "STIX Two Text", Georgia, serif;
   --font-sans: "Instrument Sans", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  /* Broadsheet Editorial Palette: Paper (#F4F1EA), Ink (#141414), Restrained Oxblood (#7A1F1F) */
-  --color-canvas: #F4F1EA;
-  --color-paper: #F4F1EA;
-  --color-paper-inset: #ECE8DD;
-  --color-paper-lifted: #FAF8F4;
-  --color-ink: #141414;
-  --color-ink-soft: #35332F;
-  --color-muted: #5E5B55;
-  --color-ghost: #8F8A7E;
-  --color-rule: #D9D4C7;
-  --color-rule-strong: #141414;
-  --color-oxblood: #7A1F1F;
-  --color-oxblood-soft: #EFE3DF;
-  --color-electric-lime: #ABD822;
+  /* Editorial Broadsheet Palette: #ecece7 Ground, #fbfbf9 Lifted Paper, #010101 Ink & Rules, Accents #9cc4ff / #4f1117 / #f3300e */
+  --color-canvas: #ecece7;
+  --color-paper: #ecece7;
+  --color-paper-lifted: #fbfbf9;
+  --color-ink: #010101;
+  --color-rule: #010101;
+  --color-accent-blue: #9cc4ff;
+  --color-accent-burgundy: #4f1117;
+  --color-accent-vermilion: #f3300e;
 }
 
-/* Archival broadsheet typography on crisp matte paper */
+/* Archival broadsheet typography: Rhymes Regular (400) for prose, Rhymes Medium (500) + Medium Italic for titles */
 body {
   font-family: var(--font-serif);
-  background-color: #F4F1EA;
-  color: #141414;
+  font-weight: 400;
+  background-color: #ecece7;
+  color: #010101;
   overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  color: #141414;
+  color: #010101;
   font-family: var(--font-display);
+  font-weight: 500;
+}
+
+h1 em,
+h2 em,
+h3 em,
+h4 em,
+.font-display em,
+.font-display .italic {
+  font-style: italic;
+  font-weight: 500;
 }
 
 .drop-cap::first-letter {
@@ -43,7 +105,7 @@ h1, h2, h3, h4, h5, h6 {
   padding-top: 4px;
   padding-right: 9px;
   padding-bottom: 2px;
-  color: #7A1F1F;
+  color: #4f1117;
   font-weight: 500;
 }
 
@@ -61,26 +123,26 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Dotted broadsheet table-of-contents leader */
 .toc-leader {
-  background-image: radial-gradient(circle, #BDB7A9 0.85px, transparent 0.85px);
+  background-image: radial-gradient(circle, rgba(1, 1, 1, 0.38) 0.85px, transparent 0.85px);
   background-position: 0 calc(100% - 4px);
   background-size: 6px 2px;
   background-repeat: repeat-x;
 }
 
-/* Scrollbar aligned with Paper / Ink / Rule palette */
+/* Scrollbar aligned with #ecece7 / #010101 / #4f1117 */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F4F1EA;
-  border-left: 1px solid #D9D4C7;
+  background: #ecece7;
+  border-left: 1px solid #010101;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C9C3B5;
+  background: rgba(1, 1, 1, 0.35);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #7A1F1F;
+  background: #4f1117;
 }
 
 /* Clean archival print formatting */
@@ -93,7 +155,7 @@ h1, h2, h3, h4, h5, h6 {
   body {
     background: #ffffff !important;
     background-image: none !important;
-    color: #141414 !important;
+    color: #010101 !important;
     font-size: 11pt !important;
   }
 
@@ -102,7 +164,8 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   h1, h2, h3, h4, h5, h6 {
-    color: #141414 !important;
+    color: #010101 !important;
+    font-weight: 500 !important;
     break-after: avoid;
   }
 

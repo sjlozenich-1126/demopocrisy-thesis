@@ -16,36 +16,36 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
   onOpenPolicyOfTruth,
 }) => {
   return (
-    <div className="bg-[#F4F1EA] text-[#141414]">
+    <div className="bg-[#ecece7] text-[#010101]">
       {/* SPACE 2 JUST UNDER THE HEADER KICKER: Broadsheet Hero & Two-Column Index */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-7 sm:pt-10 pb-10 sm:pb-14 border-b border-[#141414]">
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-10 sm:pb-14 border-b border-[#010101]">
         {/* Hero Headline Block */}
-        <div className="pb-7 sm:pb-9 border-b border-[#D9D4C7]">
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.09em] text-[#7A1F1F] mb-3">
+        <div className="pb-6 sm:pb-9 border-b border-[#010101]">
+          <p className="font-sans text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.09em] text-[#4f1117] mb-3">
             {RESEARCH_METADATA.editionTitle} · {RESEARCH_METADATA.volume}
           </p>
 
-          <h1 className="font-display font-light text-4xl sm:text-6xl lg:text-[66px] leading-[0.96] tracking-[-0.04em] text-[#141414] max-w-5xl">
-            Demopocrisy: mapping{' '}
-            <em className="italic font-normal text-[#7A1F1F]">administrative</em>{' '}
+          <h1 className="font-display font-medium text-4xl sm:text-6xl lg:text-[66px] leading-[0.98] tracking-[-0.035em] text-[#010101] max-w-5xl">
+            Mapping{' '}
+            <em className="italic font-medium text-[#4f1117]">administrative</em>{' '}
             substitution.
           </h1>
 
-          <p className="mt-4 font-serif italic text-base sm:text-xl text-[#5E5B55] max-w-3xl leading-relaxed">
+          <p className="mt-4 font-serif italic text-base sm:text-xl text-[#010101]/75 max-w-3xl leading-relaxed">
             Systemic Mapping and Procedural Analysis of Due Process Failures in King County Judicial Proceedings (2021–2026)
           </p>
         </div>
 
-        {/* 12-Column Broadsheet Hero Split (Standfirst + Actions left · Contents & Terms right) */}
+        {/* 12-Column Broadsheet Hero Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-7 sm:pt-9 items-start">
           {/* Left 7 Columns: Editorial Standfirst & Action Row */}
-          <div className="lg:col-span-7 space-y-6">
-            <p className="font-serif text-lg sm:text-[21px] leading-[1.48] text-[#141414]">
+          <div className="lg:col-span-7 space-y-6 min-w-0">
+            <p className="font-serif text-lg sm:text-[21px] leading-[1.5] text-[#010101]">
               An empirical, mathematical, and psychoanalytic inquiry into administrative compression, competency restoration loops, and federal constitutional conflicts across nine proceedings with zero jury trials.
             </p>
 
-            <div className="border-y border-[#D9D4C7] bg-[#ECE8DD]/55 px-4 py-3.5 text-sm sm:text-[15px] font-serif leading-relaxed text-[#141414]">
-              <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#7A1F1F] mr-2">
+            <div className="border-y border-[#010101] bg-[#fbfbf9] px-4 sm:px-5 py-4 text-sm sm:text-[15.5px] font-serif leading-relaxed text-[#010101]">
+              <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#4f1117] mr-2">
                 Note on the Present Edition
               </span>
               The core shift enacted within these pages is from documentation of <em>what occurred</em> to an inquiry into <em>why the system moved the way it did</em>. Recursive RCW 10.77 orders, CAD database primacy, and in absentia transfers represent only the surface mechanics; what is audited here is the deeper institutional operating system.
@@ -55,7 +55,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               <button
                 type="button"
                 onClick={onStartReading}
-                className="inline-flex items-center gap-2.5 px-5 h-11 bg-[#141414] hover:bg-[#7A1F1F] text-[#F4F1EA] font-sans text-[13px] font-medium transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-5 h-11 bg-[#010101] hover:bg-[#4f1117] text-[#fbfbf9] font-sans text-[13px] font-medium transition-colors cursor-pointer"
               >
                 <span>Begin the Monograph</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -64,7 +64,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               <button
                 type="button"
                 onClick={onExploreAnalyses}
-                className="py-2 font-serif italic text-[15px] text-[#141414] hover:text-[#7A1F1F] border-b border-[#141414] hover:border-[#7A1F1F] transition-colors cursor-pointer"
+                className="py-2 font-serif italic text-[15px] text-[#010101] hover:text-[#4f1117] border-b border-[#010101] hover:border-[#4f1117] transition-colors cursor-pointer"
               >
                 Inspect 9 Case Analyses →
               </button>
@@ -72,7 +72,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               <button
                 type="button"
                 onClick={onExploreFilings}
-                className="py-2 font-serif italic text-[15px] text-[#5E5B55] hover:text-[#141414] border-b border-transparent hover:border-[#141414] transition-colors cursor-pointer"
+                className="py-2 font-serif italic text-[15px] text-[#010101]/70 hover:text-[#010101] border-b border-transparent hover:border-[#010101] transition-colors cursor-pointer"
               >
                 150 Court Filings
               </button>
@@ -80,28 +80,28 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
           </div>
 
           {/* Right 5 Columns: Broadsheet Table of Contents + At a Glance */}
-          <div className="lg:col-span-5 space-y-7 lg:border-l lg:border-[#D9D4C7] lg:pl-8">
+          <div className="lg:col-span-5 space-y-7 lg:border-l lg:border-[#010101] lg:pl-8 min-w-0">
             {/* In This Issue */}
             <div>
-              <div className="flex items-center justify-between border-b border-[#D9D4C7] pb-1.5 mb-3">
-                <span className="font-sans text-[11px] font-medium uppercase tracking-[0.09em] text-[#141414]">
+              <div className="flex items-center justify-between border-b border-[#010101] pb-1.5 mb-3">
+                <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.09em] text-[#010101]">
                   In this edition
                 </span>
-                <span className="font-sans text-[11px] font-medium uppercase tracking-[0.09em] text-[#5E5B55]">
+                <span className="font-sans text-[11px] font-medium uppercase tracking-[0.09em] text-[#010101]/65">
                   Sec.
                 </span>
               </div>
 
-              <ul className="space-y-2 text-[14.5px] font-serif">
+              <ul className="space-y-2.5 text-[14.5px] font-serif">
                 <li>
                   <button
                     type="button"
                     onClick={onStartReading}
-                    className="w-full flex items-baseline gap-2 text-left hover:text-[#7A1F1F] transition-colors cursor-pointer"
+                    className="w-full flex items-baseline gap-2 text-left hover:text-[#4f1117] transition-colors cursor-pointer min-w-0"
                   >
-                    <span className="shrink-0">The Monograph (Ch. I–VIII)</span>
-                    <span className="flex-1 toc-leader h-3" />
-                    <span className="shrink-0 font-mono text-xs text-[#5E5B55] tabular-nums">
+                    <span className="truncate">The Monograph (Ch. I–VIII)</span>
+                    <span className="flex-1 toc-leader h-3 min-w-[16px]" />
+                    <span className="shrink-0 font-mono text-xs text-[#010101]/75 tabular-nums">
                       01
                     </span>
                   </button>
@@ -110,11 +110,11 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
                   <button
                     type="button"
                     onClick={onExploreAnalyses}
-                    className="w-full flex items-baseline gap-2 text-left hover:text-[#7A1F1F] transition-colors cursor-pointer"
+                    className="w-full flex items-baseline gap-2 text-left hover:text-[#4f1117] transition-colors cursor-pointer min-w-0"
                   >
-                    <span className="shrink-0">Case Analyses (2021–2026)</span>
-                    <span className="flex-1 toc-leader h-3" />
-                    <span className="shrink-0 font-mono text-xs text-[#5E5B55] tabular-nums">
+                    <span className="truncate">Case Analyses (2021–2026)</span>
+                    <span className="flex-1 toc-leader h-3 min-w-[16px]" />
+                    <span className="shrink-0 font-mono text-xs text-[#010101]/75 tabular-nums">
                       02
                     </span>
                   </button>
@@ -123,11 +123,11 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
                   <button
                     type="button"
                     onClick={onExploreFilings}
-                    className="w-full flex items-baseline gap-2 text-left hover:text-[#7A1F1F] transition-colors cursor-pointer"
+                    className="w-full flex items-baseline gap-2 text-left hover:text-[#4f1117] transition-colors cursor-pointer min-w-0"
                   >
-                    <span className="shrink-0">Court Docs &amp; Filings (150 PDFs)</span>
-                    <span className="flex-1 toc-leader h-3" />
-                    <span className="shrink-0 font-mono text-xs text-[#5E5B55] tabular-nums">
+                    <span className="truncate">Court Docs &amp; Filings (150 PDFs)</span>
+                    <span className="flex-1 toc-leader h-3 min-w-[16px]" />
+                    <span className="shrink-0 font-mono text-xs text-[#010101]/75 tabular-nums">
                       03
                     </span>
                   </button>
@@ -136,11 +136,11 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
                   <button
                     type="button"
                     onClick={onOpenPolicyOfTruth}
-                    className="w-full flex items-baseline gap-2 text-left hover:text-[#7A1F1F] transition-colors cursor-pointer"
+                    className="w-full flex items-baseline gap-2 text-left hover:text-[#4f1117] transition-colors cursor-pointer min-w-0"
                   >
-                    <span className="shrink-0">Policy of Truth (#ABD822)</span>
-                    <span className="flex-1 toc-leader h-3" />
-                    <span className="shrink-0 font-mono text-xs text-[#7A1F1F] tabular-nums">
+                    <span className="truncate">Policy of Truth (#ABD822)</span>
+                    <span className="flex-1 toc-leader h-3 min-w-[16px]" />
+                    <span className="shrink-0 font-mono text-xs text-[#f3300e] font-semibold tabular-nums">
                       04
                     </span>
                   </button>
@@ -150,50 +150,50 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
 
             {/* Corpus At a Glance */}
             <div>
-              <div className="border-b border-[#D9D4C7] pb-1.5 mb-2.5">
-                <span className="font-sans text-[11px] font-medium uppercase tracking-[0.09em] text-[#141414]">
+              <div className="border-b border-[#010101] pb-1.5 mb-2.5">
+                <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.09em] text-[#010101]">
                   Volume I, at a glance
                 </span>
               </div>
 
-              <dl className="divide-y divide-[#D9D4C7] text-[13.5px]">
+              <dl className="divide-y divide-[#010101]/25 text-[13.5px]">
                 <div className="py-1.5 flex items-baseline justify-between gap-4">
-                  <dt className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#5E5B55]">
+                  <dt className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#010101]/70">
                     Mean discrepancy (D̄)
                   </dt>
-                  <dd className="font-serif text-[16px] font-medium text-[#7A1F1F] tabular-nums">
+                  <dd className="font-serif text-[16px] font-medium text-[#f3300e] tabular-nums">
                     89.75 / 100
                   </dd>
                 </div>
                 <div className="py-1.5 flex items-baseline justify-between gap-4">
-                  <dt className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#5E5B55]">
+                  <dt className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#010101]/70">
                     Cases / jury trials
                   </dt>
-                  <dd className="font-serif text-[15px] text-[#141414] tabular-nums">
+                  <dd className="font-serif text-[15px] text-[#010101] tabular-nums">
                     9 audited / 0 held
                   </dd>
                 </div>
                 <div className="py-1.5 flex items-baseline justify-between gap-4">
-                  <dt className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#5E5B55]">
+                  <dt className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#010101]/70">
                     Pretrial detention
                   </dt>
-                  <dd className="font-serif text-[15px] text-[#141414] tabular-nums">
+                  <dd className="font-serif text-[15px] text-[#010101] tabular-nums">
                     365+ cumulative days
                   </dd>
                 </div>
                 <div className="py-1.5 flex items-baseline justify-between gap-4">
-                  <dt className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#5E5B55]">
+                  <dt className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#010101]/70">
                     Network topology
                   </dt>
-                  <dd className="font-serif text-[15px] text-[#141414] tabular-nums">
+                  <dd className="font-serif text-[15px] text-[#010101] tabular-nums">
                     57 nodes · 80 edges
                   </dd>
                 </div>
                 <div className="py-1.5 flex items-baseline justify-between gap-4">
-                  <dt className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#5E5B55]">
+                  <dt className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#010101]/70">
                     SPD betweenness
                   </dt>
-                  <dd className="font-mono text-xs text-[#141414] tabular-nums">
+                  <dd className="font-mono text-xs text-[#010101] tabular-nums">
                     0.0040 (Primary bridge)
                   </dd>
                 </div>
@@ -205,30 +205,30 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
 
       {/* § 01 — THESIS ESSAY & THE FOUR LAYERS OF WHY */}
       <section id="thesis" className="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-14">
-        {/* Running Head matching Framer's § 01 — The thesis bar */}
-        <div className="flex items-center justify-between border-b border-[#D9D4C7] pb-2 mb-8 font-sans text-[11px] font-medium uppercase tracking-[0.09em]">
-          <span className="text-[#141414]">§ 01 — Editorial Preface &amp; Analytical Matrix</span>
-          <span className="font-serif italic normal-case tracking-normal text-[13px] text-[#5E5B55]">
+        {/* Running Head */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#010101] pb-2 mb-8 font-sans text-[11px] font-semibold uppercase tracking-[0.09em]">
+          <span className="text-[#010101]">§ 01 — Editorial Preface &amp; Analytical Matrix</span>
+          <span className="font-serif italic font-normal normal-case tracking-normal text-[13px] text-[#010101]/70">
             Comprehensive &amp; Coherent Edition · p. 1
           </span>
         </div>
 
         {/* Essay Prose + Editorial Preface */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-10 border-b border-[#D9D4C7]">
-          <div className="lg:col-span-4">
-            <h2 className="font-display font-normal text-3xl sm:text-4xl leading-[1.06] tracking-[-0.03em] text-[#141414]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-10 border-b border-[#010101]">
+          <div className="lg:col-span-4 min-w-0">
+            <h2 className="font-display font-medium text-3xl sm:text-4xl leading-[1.06] tracking-[-0.025em] text-[#010101]">
               In praise of{' '}
-              <em className="italic text-[#7A1F1F]">evidentiary</em>{' '}
+              <em className="italic font-medium text-[#4f1117]">evidentiary</em>{' '}
               thickness.
             </h2>
-            <p className="mt-3 font-sans text-[11px] uppercase tracking-[0.09em] text-[#5E5B55]">
+            <p className="mt-3 font-sans text-[11px] uppercase tracking-[0.09em] text-[#010101]/70">
               By {RESEARCH_METADATA.author}
               <br />
               {RESEARCH_METADATA.date}
             </p>
           </div>
 
-          <div className="lg:col-span-8 font-serif text-[16.5px] sm:text-[18px] leading-[1.68] text-[#141414] space-y-5 text-left sm:text-justify">
+          <div className="lg:col-span-8 min-w-0 font-serif text-[16.5px] sm:text-[18px] leading-[1.68] text-[#010101] space-y-5 text-left sm:text-justify">
             <p className="drop-cap">
               It has long been accepted in critical jurisprudence that legal archives do not merely record events; they establish which formats of experience become legible as evidence, and conversely, which human voices are rendered structurally invisible. Between 2021 and 2026, across nine interconnected criminal, psychiatric, and civil proceedings in King County and Western Washington, an extraordinary departure from adversarial constitutional norms was enacted under the cloak of administrative efficiency.
             </p>
@@ -239,82 +239,82 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
         </div>
 
         {/* The Four Layers of Why */}
-        <div className="pt-10 pb-10 border-b border-[#D9D4C7]">
+        <div className="pt-10 pb-10 border-b border-[#010101]">
           <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
-            <h2 className="font-display text-2xl sm:text-3xl font-normal tracking-[-0.025em] text-[#141414]">
+            <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[#010101]">
               The Four Layers of “Why” Interrogated in This Thesis
             </h2>
-            <span className="font-sans text-[11px] uppercase tracking-[0.09em] text-[#5E5B55]">
+            <span className="font-sans text-[11px] uppercase tracking-[0.09em] text-[#010101]/70">
               Strachey Critical Framework
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-[#141414] divide-y sm:divide-y-0 sm:divide-x divide-[#D9D4C7]">
-            <div className="p-4 sm:p-5 bg-[#FAF8F4]/60">
-              <span className="block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#7A1F1F] mb-1.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#010101] divide-y sm:divide-y-0 sm:divide-x divide-[#010101]">
+            <div className="p-4 sm:p-5 bg-[#fbfbf9] sm:border-b lg:border-b-0 border-[#010101]">
+              <span className="inline-block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#4f1117] mb-1.5">
                 01 · Institutional
               </span>
-              <h3 className="font-display text-lg font-medium text-[#141414] mb-1.5">
+              <h3 className="font-display text-lg font-medium text-[#010101] mb-1.5">
                 Institutional Incentive Layer
               </h3>
-              <p className="text-[13.5px] text-[#5E5B55] font-serif leading-relaxed">
+              <p className="text-[13.5px] text-[#010101]/75 font-serif leading-relaxed">
                 Why did the system repeatedly choose competency restoration and database-driven holds over trial or dismissal? Examining liability, speedy trial compliance, and jail population quotas.
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 bg-[#FAF8F4]/60">
-              <span className="block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#5E5B55] mb-1.5">
+            <div className="p-4 sm:p-5 bg-[#fbfbf9] sm:border-b lg:border-b-0 border-[#010101]">
+              <span className="inline-block px-1.5 py-0.5 bg-[#9cc4ff]/45 font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#010101] mb-1.5">
                 02 · Epistemic
               </span>
-              <h3 className="font-display text-lg font-medium text-[#141414] mb-1.5">
+              <h3 className="font-display text-lg font-medium text-[#010101] mb-1.5">
                 Epistemic / Cognitive Layer
               </h3>
-              <p className="text-[13.5px] text-[#5E5B55] font-serif leading-relaxed">
+              <p className="text-[13.5px] text-[#010101]/75 font-serif leading-relaxed">
                 Why did electronic records and clinical labels become higher-order truth than physical evidence? How administrative memory hardens into unassailable strata.
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 bg-[#FAF8F4]/60">
-              <span className="block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#5E5B55] mb-1.5">
+            <div className="p-4 sm:p-5 bg-[#fbfbf9]">
+              <span className="inline-block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#f3300e] mb-1.5">
                 03 · Psychological
               </span>
-              <h3 className="font-display text-lg font-medium text-[#141414] mb-1.5">
+              <h3 className="font-display text-lg font-medium text-[#010101] mb-1.5">
                 Psychological &amp; Cultural Force
               </h3>
-              <p className="text-[13.5px] text-[#5E5B55] font-serif leading-relaxed">
+              <p className="text-[13.5px] text-[#010101]/75 font-serif leading-relaxed">
                 The Bureaucratic Unconscious: modeling the state as a collective psychic persona utilizing projective identification, narcissistic panic, and the coercive caregiver defense.
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 bg-[#FAF8F4]/60">
-              <span className="block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#7A1F1F] mb-1.5">
+            <div className="p-4 sm:p-5 bg-[#fbfbf9]">
+              <span className="inline-block px-1.5 py-0.5 bg-[#9cc4ff] font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#010101] mb-1.5">
                 04 · Trajectory
               </span>
-              <h3 className="font-display text-lg font-medium text-[#141414] mb-1.5">
+              <h3 className="font-display text-lg font-medium text-[#010101] mb-1.5">
                 Forward Trajectory &amp; Reclamation
               </h3>
-              <p className="text-[13.5px] text-[#5E5B55] font-serif leading-relaxed">
+              <p className="text-[13.5px] text-[#010101]/75 font-serif leading-relaxed">
                 The Parallel Review solution, the re-inflation of the Z-axis (evidential thickness), the #ABD822 frequency anchor, and reclaiming narrative sovereignty.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Biological Frequency Key Callout (#ABD822 preserved verbatim as scientific anchor) */}
-        <div className="mt-8 p-5 border border-[#141414] bg-[#ECE8DD]/65 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        {/* Biological Frequency Key Callout */}
+        <div className="mt-8 p-4 sm:p-5 border border-[#010101] bg-[#fbfbf9] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-4 min-w-0">
             <div
-              className="w-9 h-9 shrink-0 border border-[#141414] flex items-center justify-center font-mono text-[9.5px] font-bold"
-              style={{ backgroundColor: '#ABD822', color: '#141414' }}
+              className="w-9 h-9 shrink-0 border border-[#010101] flex items-center justify-center font-mono text-[9.5px] font-bold"
+              style={{ backgroundColor: '#ABD822', color: '#010101' }}
               title="Frequency Anchor #ABD822 (Electric Lime)"
             >
               #822
             </div>
             <div className="min-w-0">
-              <p className="font-sans text-[11px] uppercase tracking-[0.08em] font-semibold text-[#141414] mb-0.5">
+              <p className="font-sans text-[11px] uppercase tracking-[0.08em] font-semibold text-[#010101] mb-0.5">
                 Sovereign Counter-Architecture Frequency Anchor · #ABD822 (“Electric Lime”)
               </p>
-              <p className="text-sm font-serif text-[#5E5B55] leading-relaxed">
+              <p className="text-sm font-serif text-[#010101]/75 leading-relaxed">
                 Derived from <em>Policy of Truth Ground 0</em>, this 24-bit biological key stabilizes the Z-axis (Evidential Thickness) against cybernetic administrative gaslighting.
               </p>
             </div>
@@ -323,14 +323,14 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
           <button
             type="button"
             onClick={onOpenPolicyOfTruth}
-            className="no-print shrink-0 font-sans text-[11.5px] font-medium uppercase tracking-[0.06em] text-[#7A1F1F] hover:text-[#141414] border-b border-[#7A1F1F] hover:border-[#141414] pb-0.5 transition-colors cursor-pointer self-start sm:self-center"
+            className="no-print shrink-0 font-sans text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#4f1117] hover:text-[#f3300e] border-b border-[#4f1117] hover:border-[#f3300e] pb-0.5 transition-colors cursor-pointer self-start sm:self-center"
           >
             Inspect Physics &amp; Z-Axis →
           </button>
         </div>
 
         {/* Colophon */}
-        <div className="mt-10 pt-6 border-t border-[#D9D4C7] flex flex-wrap items-center justify-between gap-2 font-sans text-[10.5px] uppercase tracking-[0.12em] text-[#5E5B55]">
+        <div className="mt-10 pt-6 border-t border-[#010101] flex flex-wrap items-center justify-between gap-2 font-sans text-[10.5px] uppercase tracking-[0.12em] text-[#010101]/70">
           <span>London · The Hogarth Press &amp; The Institute of Psycho-Analysis</span>
           <span>Seattle-Bremerton Archive · 2021–2026</span>
         </div>
