@@ -39,13 +39,13 @@ export const ReadingSettingsBar: React.FC<ReadingSettingsBarProps> = ({
               onClick={onToggleMarginalia}
               className={`inline-flex items-center gap-1.5 py-1 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                 marginaliaVisible
-                  ? 'border-[#fc5a5a] text-[#222a36]'
+                  ? 'border-[#fa3636] text-[#222a36]'
                   : 'border-transparent text-[#222a36]/65 hover:text-[#222a36] hover:border-[#222a36]'
               }`}
             >
               <Bookmark
                 className={`w-3 h-3 shrink-0 ${
-                  marginaliaVisible ? 'text-[#fc5a5a]' : 'text-[#222a36]/65'
+                  marginaliaVisible ? 'text-[#fa3636]' : 'text-[#222a36]/65'
                 }`}
               />
               <span>
@@ -56,10 +56,10 @@ export const ReadingSettingsBar: React.FC<ReadingSettingsBarProps> = ({
             <button
               type="button"
               onClick={onPrint}
-              className="inline-flex items-center gap-1.5 py-1 border-b-2 border-transparent hover:border-[#fc5a5a] text-[#222a36] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 py-1 border-b-2 border-transparent hover:border-[#fa3636] text-[#222a36] transition-colors cursor-pointer whitespace-nowrap"
               title="Print or export archival edition"
             >
-              <Printer className="w-3 h-3 text-[#fc5a5a] shrink-0" />
+              <Printer className="w-3 h-3 text-[#fa3636] shrink-0" />
               <span>Print / Export</span>
             </button>
           </div>

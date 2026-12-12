@@ -21,13 +21,13 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-10 sm:pb-14 border-b border-[#222a36]">
         {/* Hero Headline Block */}
         <div className="pb-6 sm:pb-9 border-b border-[#222a36]">
-          <p className="font-sans text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.09em] text-[#fc5a5a] mb-3">
+          <p className="font-sans text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.09em] text-[#fa3636] mb-3">
             {RESEARCH_METADATA.editionTitle} · {RESEARCH_METADATA.volume}
           </p>
 
           <h1 className="font-display font-medium text-[42px] sm:text-[64px] lg:text-[76px] leading-[0.98] tracking-[-0.03em] text-[#222a36] max-w-5xl">
             Mapping{' '}
-            <em className="italic font-medium text-[#fc5a5a]">administrative</em>{' '}
+            <em className="italic font-medium text-[#fa3636]">administrative</em>{' '}
             substitution.
           </h1>
 
@@ -44,8 +44,8 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               An empirical, mathematical, and psychoanalytic inquiry into administrative compression, competency restoration loops, and federal constitutional conflicts across nine proceedings with zero jury trials.
             </p>
 
-            <div className="border-y border-[#222a36] bg-[#ffffff] px-4 sm:px-5 py-4 text-sm sm:text-[15.5px] font-serif leading-relaxed text-[#222a36]">
-              <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#fc5a5a] mr-2">
+            <div className="border-y border-[#222a36] bg-[#edece8] px-4 sm:px-5 py-4 text-sm sm:text-[15.5px] font-serif leading-relaxed text-[#222a36]">
+              <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#fa3636] mr-2">
                 Note on the Present Edition
               </span>
               The core shift enacted within these pages is from documentation of <em>what occurred</em> to an inquiry into <em>why the system moved the way it did</em>. Recursive RCW 10.77 orders, CAD database primacy, and in absentia transfers represent only the surface mechanics; what is audited here is the deeper institutional operating system.
@@ -55,7 +55,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               <button
                 type="button"
                 onClick={onStartReading}
-                className="inline-flex items-center gap-2.5 px-5 h-11 bg-[#222a36] hover:bg-[#fc5a5a] text-[#ffffff] font-sans text-[13px] font-medium transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-5 h-11 bg-[#222a36] hover:bg-[#fa3636] text-[#edece8] font-sans text-[13px] font-medium transition-colors cursor-pointer"
               >
                 <span>Begin the Monograph</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -64,7 +64,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               <button
                 type="button"
                 onClick={onExploreAnalyses}
-                className="py-2 font-serif italic text-[15px] text-[#222a36] hover:text-[#fc5a5a] border-b border-[#222a36] hover:border-[#fc5a5a] transition-colors cursor-pointer"
+                className="py-2 font-serif italic text-[15px] text-[#222a36] hover:text-[#fa3636] border-b border-[#222a36] hover:border-[#fa3636] transition-colors cursor-pointer"
               >
                 Inspect 9 Case Analyses →
               </button>
@@ -97,7 +97,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
                   <button
                     type="button"
                     onClick={onStartReading}
-                    className="w-full flex items-baseline gap-2 text-left hover:text-[#fc5a5a] transition-colors cursor-pointer min-w-0"
+                    className="w-full flex items-baseline gap-2 text-left hover:text-[#fa3636] transition-colors cursor-pointer min-w-0"
                   >
                     <span className="truncate">The Monograph (Ch. I–VIII)</span>
                     <span className="flex-1 toc-leader h-3 min-w-[16px]" />
@@ -110,7 +110,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
                   <button
                     type="button"
                     onClick={onExploreAnalyses}
-                    className="w-full flex items-baseline gap-2 text-left hover:text-[#fc5a5a] transition-colors cursor-pointer min-w-0"
+                    className="w-full flex items-baseline gap-2 text-left hover:text-[#fa3636] transition-colors cursor-pointer min-w-0"
                   >
                     <span className="truncate">Case Analyses (2021–2026)</span>
                     <span className="flex-1 toc-leader h-3 min-w-[16px]" />
@@ -123,7 +123,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
                   <button
                     type="button"
                     onClick={onExploreFilings}
-                    className="w-full flex items-baseline gap-2 text-left hover:text-[#fc5a5a] transition-colors cursor-pointer min-w-0"
+                    className="w-full flex items-baseline gap-2 text-left hover:text-[#fa3636] transition-colors cursor-pointer min-w-0"
                   >
                     <span className="truncate">Court Docs &amp; Filings (150 PDFs)</span>
                     <span className="flex-1 toc-leader h-3 min-w-[16px]" />
@@ -136,11 +136,11 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
                   <button
                     type="button"
                     onClick={onOpenPolicyOfTruth}
-                    className="w-full flex items-baseline gap-2 text-left hover:text-[#fc5a5a] transition-colors cursor-pointer min-w-0"
+                    className="w-full flex items-baseline gap-2 text-left hover:text-[#fa3636] transition-colors cursor-pointer min-w-0"
                   >
                     <span className="truncate">Policy of Truth (#ABD822)</span>
                     <span className="flex-1 toc-leader h-3 min-w-[16px]" />
-                    <span className="shrink-0 font-mono text-xs text-[#fc5a5a] font-semibold tabular-nums">
+                    <span className="shrink-0 font-mono text-xs text-[#fa3636] font-semibold tabular-nums">
                       04
                     </span>
                   </button>
@@ -161,7 +161,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
                   <dt className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#222a36]/70">
                     Mean discrepancy (D̄)
                   </dt>
-                  <dd className="font-serif text-[16px] font-medium text-[#fc5a5a] tabular-nums">
+                  <dd className="font-serif text-[16px] font-medium text-[#fa3636] tabular-nums">
                     89.75 / 100
                   </dd>
                 </div>
@@ -218,7 +218,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
           <div className="lg:col-span-4 min-w-0">
             <h2 className="font-display font-medium text-[34px] sm:text-[42px] lg:text-[46px] leading-[1.04] tracking-[-0.025em] text-[#222a36]">
               In praise of{' '}
-              <em className="italic font-medium text-[#fc5a5a]">evidentiary</em>{' '}
+              <em className="italic font-medium text-[#fa3636]">evidentiary</em>{' '}
               thickness.
             </h2>
             <p className="mt-3 font-sans text-[11px] uppercase tracking-[0.09em] text-[#222a36]/70">
@@ -250,8 +250,8 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#222a36] divide-y sm:divide-y-0 sm:divide-x divide-[#222a36]">
-            <div className="p-4 sm:p-5 bg-[#ffffff] sm:border-b lg:border-b-0 border-[#222a36]">
-              <span className="inline-block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#fc5a5a] mb-1.5">
+            <div className="p-4 sm:p-5 bg-[#edece8] sm:border-b lg:border-b-0 border-[#222a36]">
+              <span className="inline-block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#fa3636] mb-1.5">
                 01 · Institutional
               </span>
               <h3 className="font-display text-xl sm:text-[21px] font-medium text-[#222a36] mb-1.5 leading-snug">
@@ -262,7 +262,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 bg-[#ffffff] sm:border-b lg:border-b-0 border-[#222a36]">
+            <div className="p-4 sm:p-5 bg-[#edece8] sm:border-b lg:border-b-0 border-[#222a36]">
               <span className="inline-block px-1.5 py-0.5 bg-[#9cc4ff]/45 font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#222a36] mb-1.5">
                 02 · Epistemic
               </span>
@@ -274,8 +274,8 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 bg-[#ffffff]">
-              <span className="inline-block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#fc5a5a] mb-1.5">
+            <div className="p-4 sm:p-5 bg-[#edece8]">
+              <span className="inline-block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#fa3636] mb-1.5">
                 03 · Psychological
               </span>
               <h3 className="font-display text-xl sm:text-[21px] font-medium text-[#222a36] mb-1.5 leading-snug">
@@ -286,7 +286,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 bg-[#ffffff]">
+            <div className="p-4 sm:p-5 bg-[#edece8]">
               <span className="inline-block px-1.5 py-0.5 bg-[#9cc4ff] font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#222a36] mb-1.5">
                 04 · Trajectory
               </span>
@@ -301,7 +301,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
         </div>
 
         {/* Biological Frequency Key Callout */}
-        <div className="mt-8 p-4 sm:p-5 border border-[#222a36] bg-[#ffffff] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-8 p-4 sm:p-5 border border-[#222a36] bg-[#edece8] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-4 min-w-0">
             <div
               className="w-9 h-9 shrink-0 border border-[#222a36] flex items-center justify-center font-mono text-[9.5px] font-bold"
@@ -323,7 +323,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
           <button
             type="button"
             onClick={onOpenPolicyOfTruth}
-            className="no-print shrink-0 font-sans text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#fc5a5a] hover:text-[#222a36] border-b border-[#fc5a5a] hover:border-[#222a36] pb-0.5 transition-colors cursor-pointer self-start sm:self-center"
+            className="no-print shrink-0 font-sans text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#fa3636] hover:text-[#222a36] border-b border-[#fa3636] hover:border-[#222a36] pb-0.5 transition-colors cursor-pointer self-start sm:self-center"
           >
             Inspect Physics &amp; Z-Axis →
           </button>

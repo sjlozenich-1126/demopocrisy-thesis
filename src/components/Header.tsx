@@ -26,10 +26,10 @@ export const Header: React.FC<HeaderProps> = ({
     NAV_ITEMS.find((n) => n.id === currentTab)?.folio || 'p. 1 — Front page';
 
   return (
-    <header className="no-print sticky top-0 z-40 bg-[#ffffff]/95 backdrop-blur-md transition-colors text-[#222a36]">
+    <header className="no-print sticky top-0 z-40 bg-[#edece8] transition-colors text-[#222a36]">
       {/* Main Header Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-3 sm:gap-6">
-        {/* Left: Twin-stroke brand mark + Freight Display wordmark + Terracotta edition numeral */}
+        {/* Left: Twin-stroke brand mark + Libre Caslon Text wordmark + Red edition numeral */}
         <div className="flex items-center gap-6 lg:gap-9 min-w-0">
           <button
             type="button"
@@ -44,10 +44,10 @@ export const Header: React.FC<HeaderProps> = ({
             </span>
 
             <span className="flex items-start gap-1">
-              <span className="font-display font-medium text-[24px] sm:text-[27px] tracking-[-0.025em] text-[#222a36] leading-none">
-                Demo<em className="italic font-medium">pocrisy</em>
+              <span className="font-display font-normal text-[24px] sm:text-[27px] tracking-[-0.025em] text-[#222a36] leading-none">
+                Demo<em className="italic">pocrisy</em>
               </span>
-              <span className="font-sans text-[10.5px] font-semibold tracking-[0.09em] uppercase text-[#fc5a5a] leading-none mt-0.5">
+              <span className="font-sans text-[10.5px] font-semibold tracking-[0.09em] uppercase text-[#fa3636] leading-none mt-0.5">
                 I
               </span>
             </span>
@@ -71,7 +71,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <span>{item.label}</span>
                   <span
                     className={`absolute left-0 right-0 -bottom-[1px] h-[2px] transition-opacity ${
-                      isActive ? 'bg-[#fc5a5a] opacity-100' : 'bg-[#222a36] opacity-0'
+                      isActive ? 'bg-[#fa3636] opacity-100' : 'bg-[#222a36] opacity-0'
                     }`}
                   />
                 </button>
@@ -89,13 +89,13 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenSearch}
-            className="flex items-center gap-2 px-3 sm:px-4 h-9 sm:h-10 text-[12px] sm:text-[12.5px] font-sans font-medium text-[#ffffff] bg-[#222a36] hover:bg-[#fc5a5a] border border-[#222a36] hover:border-[#fc5a5a] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="flex items-center gap-2 px-3 sm:px-4 h-9 sm:h-10 text-[12px] sm:text-[12.5px] font-sans font-medium text-[#edece8] bg-[#222a36] hover:bg-[#fa3636] border border-[#222a36] hover:border-[#fa3636] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             aria-label="Open Scholarly Concordance Search"
           >
             <Search className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline">Search archive</span>
             <span className="sm:hidden">Search</span>
-            <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-[#ffffff]/15 text-[#ffffff] border border-[#ffffff]/30 leading-none">
+            <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-[#edece8]/15 text-[#edece8] border border-[#edece8]/30 leading-none">
               ⌘K
             </kbd>
           </button>
@@ -114,7 +114,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={() => onSelectTab(tab.id)}
                 className={`whitespace-nowrap shrink-0 pb-1 border-b-[2px] transition-colors cursor-pointer ${
                   isActive
-                    ? 'border-[#fc5a5a] text-[#222a36] font-semibold'
+                    ? 'border-[#fa3636] text-[#222a36] font-semibold'
                     : 'border-transparent text-[#222a36]/65 hover:text-[#222a36]'
                 }`}
               >

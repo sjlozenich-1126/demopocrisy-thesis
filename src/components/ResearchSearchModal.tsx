@@ -229,10 +229,10 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
 
   return (
     <div className="no-print fixed inset-0 z-50 flex items-start justify-center pt-4 sm:pt-14 p-3 sm:p-4 bg-[#222a36]/55 backdrop-blur-xs">
-      <div className="bg-[#ffffff] border border-[#222a36] w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden font-serif text-[#222a36]">
+      <div className="bg-[#edece8] border border-[#222a36] w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden font-serif text-[#222a36]">
         {/* Search Header Bar */}
-        <div className="p-3.5 sm:p-5 border-b border-[#222a36] bg-[#ffffff] flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <Search className="w-5 h-5 text-[#fc5a5a] shrink-0" />
+        <div className="p-3.5 sm:p-5 border-b border-[#222a36] bg-[#edece8] flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <Search className="w-5 h-5 text-[#fa3636] shrink-0" />
           <input
             type="text"
             value={searchQuery}
@@ -267,7 +267,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
             <select
               value={selectedLayer}
               onChange={(e) => setSelectedLayer(e.target.value)}
-              className="w-full sm:w-auto max-w-full bg-[#ffffff] border border-[#222a36] px-2.5 py-1 text-xs font-sans text-[#222a36] focus:outline-none"
+              className="w-full sm:w-auto max-w-full bg-[#edece8] border border-[#222a36] px-2.5 py-1 text-xs font-sans text-[#222a36] focus:outline-none"
             >
               <option value="all">All 4 Epistemic Layers</option>
               <option value="Institutional">Institutional Incentive Layer</option>
@@ -282,7 +282,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
             <select
               value={selectedForum}
               onChange={(e) => setSelectedForum(e.target.value)}
-              className="w-full sm:w-auto max-w-full bg-[#ffffff] border border-[#222a36] px-2.5 py-1 text-xs font-sans text-[#222a36] focus:outline-none"
+              className="w-full sm:w-auto max-w-full bg-[#edece8] border border-[#222a36] px-2.5 py-1 text-xs font-sans text-[#222a36] focus:outline-none"
             >
               <option value="all">All Forums &amp; Apparatus</option>
               <option value="Municipal">Seattle Municipal Court</option>
@@ -293,8 +293,8 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
         </div>
 
         {/* Suggested Quick Concordance Tags */}
-        <div className="px-4 sm:px-5 py-2.5 border-b border-[#222a36]/25 bg-[#ffffff] overflow-x-auto whitespace-nowrap text-xs text-[#222a36]/75 flex items-center gap-2">
-          <span className="font-sans font-semibold text-[10px] uppercase tracking-[0.12em] text-[#fc5a5a]">
+        <div className="px-4 sm:px-5 py-2.5 border-b border-[#222a36]/25 bg-[#edece8] overflow-x-auto whitespace-nowrap text-xs text-[#222a36]/75 flex items-center gap-2">
+          <span className="font-sans font-semibold text-[10px] uppercase tracking-[0.12em] text-[#fa3636]">
             Concordance Index:
           </span>
           {CONCORDANCE_TERMS.slice(0, 6).map((term) => (
@@ -318,7 +318,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
           {results.length === 0 ? (
             <div className="text-center py-12 text-[#222a36]/70 font-serif">
               <p className="text-base italic">No archival entries matched your research parameters.</p>
-              <p className="text-xs mt-1 text-[#fc5a5a]">
+              <p className="text-xs mt-1 text-[#fa3636]">
                 Try searching for &quot;Competency&quot;, &quot;Harborview&quot;, &quot;CAD&quot;, &quot;Sell&quot;, or &quot;Discrepancy&quot;.
               </p>
             </div>
@@ -327,7 +327,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
               <div
                 key={item.id}
                 onClick={item.action}
-                className="p-3.5 sm:p-4 border border-[#222a36]/25 bg-[#ffffff] hover:border-[#222a36] hover:bg-[#edece8]/80 transition-all cursor-pointer group"
+                className="p-3.5 sm:p-4 border border-[#222a36]/25 bg-[#edece8] hover:border-[#222a36] hover:bg-[#9cc4ff]/15 transition-all cursor-pointer group"
               >
                 <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs font-serif mb-1">
                   <span className="px-1.5 py-0.5 text-[10px] uppercase font-sans tracking-[0.1em] bg-[#9cc4ff]/35 border border-[#222a36]/30 text-[#222a36] font-semibold">
@@ -336,7 +336,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
                   <span className="text-[11px] font-sans text-[#222a36]/70">{item.source}</span>
                 </div>
 
-                <h4 className="font-display text-lg sm:text-xl font-medium text-[#222a36] group-hover:text-[#fc5a5a] transition-colors mb-1.5 leading-snug">
+                <h4 className="font-display text-lg sm:text-xl font-medium text-[#222a36] group-hover:text-[#fa3636] transition-colors mb-1.5 leading-snug">
                   {renderDemopocrisy(item.title)}
                 </h4>
 
@@ -347,7 +347,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
                 <div className="mt-3 pt-2 border-t border-[#222a36]/20 flex items-center justify-between text-xs text-[#222a36]/70">
                   <span className="group-hover:text-[#222a36] flex items-center gap-1 font-sans text-[11px] uppercase tracking-[0.08em] font-medium">
                     <span>Inspect Entry in Text</span>
-                    <ArrowRight className="w-3 h-3 text-[#fc5a5a]" />
+                    <ArrowRight className="w-3 h-3 text-[#fa3636]" />
                   </span>
 
                   <button
@@ -358,7 +358,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
                         `Shane J. Lozenich, "${item.title}", in Demopocrisy: The Comprehensive and Coherent Edition of the Forensic, Systemic, and Psychoanalytic Works Volume I (2026).`
                       );
                     }}
-                    className="p-1 text-[#222a36] hover:text-[#fc5a5a] flex items-center gap-1 font-mono text-[11px] cursor-pointer"
+                    className="p-1 text-[#222a36] hover:text-[#fa3636] flex items-center gap-1 font-mono text-[11px] cursor-pointer"
                     title="Copy Bluebook/Chicago Citation"
                   >
                     {copiedCitationIndex === item.id ? (
@@ -387,7 +387,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="w-full sm:w-auto px-4 py-1.5 bg-[#222a36] text-[#ffffff] font-sans text-[11px] uppercase tracking-[0.1em] hover:bg-[#fc5a5a] transition-colors shrink-0 cursor-pointer"
+            className="w-full sm:w-auto px-4 py-1.5 bg-[#222a36] text-[#edece8] font-sans text-[11px] uppercase tracking-[0.1em] hover:bg-[#fa3636] transition-colors shrink-0 cursor-pointer"
           >
             Close Search
           </button>

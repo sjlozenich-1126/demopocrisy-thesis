@@ -11,7 +11,7 @@ export const PolicyOfTruthModal: React.FC<PolicyOfTruthModalProps> = ({ isOpen, 
 
   return (
     <div className="no-print fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#222a36]/55 backdrop-blur-xs font-serif">
-      <div className="bg-[#ffffff] border border-[#222a36] w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl p-4 sm:p-10 relative text-[#222a36]">
+      <div className="bg-[#edece8] border border-[#222a36] w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl p-4 sm:p-10 relative text-[#222a36]">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-1.5 text-[#222a36]/70 hover:text-[#222a36] border border-[#222a36] bg-[#edece8] cursor-pointer"
@@ -22,8 +22,8 @@ export const PolicyOfTruthModal: React.FC<PolicyOfTruthModalProps> = ({ isOpen, 
 
         {/* Header */}
         <div className="border-b border-[#222a36] pb-4 mb-6 pr-8">
-          <div className="flex items-center gap-2 text-[10.5px] font-sans uppercase tracking-[0.14em] text-[#fc5a5a] font-semibold mb-1">
-            <Anchor className="w-3.5 h-3.5 text-[#fc5a5a]" />
+          <div className="flex items-center gap-2 text-[10.5px] font-sans uppercase tracking-[0.14em] text-[#fa3636] font-semibold mb-1">
+            <Anchor className="w-3.5 h-3.5 text-[#fa3636]" />
             <span>Sovereign Counter-Architecture</span>
           </div>
           <h2 className="text-2xl sm:text-[34px] font-display text-[#222a36] font-medium leading-tight">
@@ -76,7 +76,7 @@ export const PolicyOfTruthModal: React.FC<PolicyOfTruthModalProps> = ({ isOpen, 
               2. The Flattening Trap vs. Sovereign Re-Inflation
             </h3>
             <p>
-              Administrative hegemony controls a subject by “flattening” the case—forcing the Z-axis (Evidential Thickness) to approach zero: <em className="text-[#fc5a5a]">lim(Z→0) V_case = 0</em>. By eliminating evidentiary substance, the court converts a complex 3D constitutional challenge into a flat, 2D administrative surface that can be easily dismissed without prejudice or swept into psychiatric containment.
+              Administrative hegemony controls a subject by “flattening” the case—forcing the Z-axis (Evidential Thickness) to approach zero: <em className="text-[#fa3636]">lim(Z→0) V_case = 0</em>. By eliminating evidentiary substance, the court converts a complex 3D constitutional challenge into a flat, 2D administrative surface that can be easily dismissed without prejudice or swept into psychiatric containment.
             </p>
             <p className="mt-2">
               Re-inflation requires forcing <em>Z ≫ 0</em> by injecting dense, un-erasable forensic bedrock (certified clerk dockets, laboratory panels, network logs) directly into the public archive.
@@ -92,8 +92,8 @@ export const PolicyOfTruthModal: React.FC<PolicyOfTruthModalProps> = ({ isOpen, 
             </p>
           </div>
 
-          <div className="p-4 bg-[#9cc4ff]/25 border border-[#222a36]/30 border-l-2 border-l-[#fc5a5a] text-xs">
-            <span className="font-sans uppercase text-[10px] tracking-[0.12em] font-semibold text-[#fc5a5a] block mb-1">
+          <div className="p-4 bg-[#9cc4ff]/25 border border-[#222a36]/30 border-l-2 border-l-[#fa3636] text-xs">
+            <span className="font-sans uppercase text-[10px] tracking-[0.12em] font-semibold text-[#fa3636] block mb-1">
               The Seven Stages of Sovereign Reclamation:
             </span>
             <div className="font-mono text-[11px] text-[#222a36] leading-normal">
@@ -105,7 +105,7 @@ export const PolicyOfTruthModal: React.FC<PolicyOfTruthModalProps> = ({ isOpen, 
         <div className="mt-8 pt-4 border-t border-[#222a36] flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 text-xs font-sans uppercase tracking-[0.1em] text-[#ffffff] bg-[#222a36] hover:bg-[#fc5a5a] transition-colors cursor-pointer"
+            className="px-5 py-2 text-xs font-sans uppercase tracking-[0.1em] text-[#edece8] bg-[#222a36] hover:bg-[#fa3636] transition-colors cursor-pointer"
           >
             Acknowledge &amp; Close
           </button>

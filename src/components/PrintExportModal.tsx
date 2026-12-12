@@ -70,7 +70,7 @@ export const PrintExportModal: React.FC<PrintExportModalProps> = ({
 
   return (
     <div className="no-print fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#222a36]/55 backdrop-blur-xs font-serif">
-      <div className="bg-[#ffffff] border border-[#222a36] w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl p-5 sm:p-8 relative text-[#222a36]">
+      <div className="bg-[#edece8] border border-[#222a36] w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl p-5 sm:p-8 relative text-[#222a36]">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-1.5 text-[#222a36]/70 hover:text-[#222a36] border border-[#222a36] bg-[#edece8] cursor-pointer"
@@ -81,8 +81,8 @@ export const PrintExportModal: React.FC<PrintExportModalProps> = ({
 
         {/* Header */}
         <div className="border-b border-[#222a36] pb-4 mb-6 pr-8">
-          <div className="flex items-center gap-2 text-[10.5px] font-sans uppercase tracking-[0.14em] text-[#fc5a5a] font-semibold mb-1">
-            <Printer className="w-3.5 h-3.5 text-[#fc5a5a]" />
+          <div className="flex items-center gap-2 text-[10.5px] font-sans uppercase tracking-[0.14em] text-[#fa3636] font-semibold mb-1">
+            <Printer className="w-3.5 h-3.5 text-[#fa3636]" />
             <span>Archival Press &amp; Export</span>
           </div>
           <h2 className="text-2xl sm:text-[28px] font-display text-[#222a36] font-medium leading-tight">
@@ -104,7 +104,7 @@ export const PrintExportModal: React.FC<PrintExportModalProps> = ({
               onClick={() => setScope('current-chapter')}
               className={`p-3 border text-left transition-colors cursor-pointer ${
                 scope === 'current-chapter'
-                  ? 'border-[#222a36] bg-[#9cc4ff]/30 text-[#222a36] border-l-2 border-l-[#fc5a5a]'
+                  ? 'border-[#222a36] bg-[#9cc4ff]/30 text-[#222a36] border-l-2 border-l-[#fa3636]'
                   : 'border-[#222a36]/25 bg-[#edece8] text-[#222a36]/75 hover:border-[#222a36]'
               }`}
             >
@@ -119,7 +119,7 @@ export const PrintExportModal: React.FC<PrintExportModalProps> = ({
               onClick={() => setScope('all-chapters')}
               className={`p-3 border text-left transition-colors cursor-pointer ${
                 scope === 'all-chapters'
-                  ? 'border-[#222a36] bg-[#9cc4ff]/30 text-[#222a36] border-l-2 border-l-[#fc5a5a]'
+                  ? 'border-[#222a36] bg-[#9cc4ff]/30 text-[#222a36] border-l-2 border-l-[#fa3636]'
                   : 'border-[#222a36]/25 bg-[#edece8] text-[#222a36]/75 hover:border-[#222a36]'
               }`}
             >
@@ -136,7 +136,7 @@ export const PrintExportModal: React.FC<PrintExportModalProps> = ({
               onClick={() => setScope('dockets')}
               className={`p-3 border text-left transition-colors cursor-pointer ${
                 scope === 'dockets'
-                  ? 'border-[#222a36] bg-[#9cc4ff]/30 text-[#222a36] border-l-2 border-l-[#fc5a5a]'
+                  ? 'border-[#222a36] bg-[#9cc4ff]/30 text-[#222a36] border-l-2 border-l-[#fa3636]'
                   : 'border-[#222a36]/25 bg-[#edece8] text-[#222a36]/75 hover:border-[#222a36]'
               }`}
             >
@@ -153,7 +153,7 @@ export const PrintExportModal: React.FC<PrintExportModalProps> = ({
               onClick={() => setScope('complete-edition')}
               className={`p-3 border text-left transition-colors cursor-pointer ${
                 scope === 'complete-edition'
-                  ? 'border-[#222a36] bg-[#9cc4ff]/30 text-[#222a36] border-l-2 border-l-[#fc5a5a]'
+                  ? 'border-[#222a36] bg-[#9cc4ff]/30 text-[#222a36] border-l-2 border-l-[#fa3636]'
                   : 'border-[#222a36]/25 bg-[#edece8] text-[#222a36]/75 hover:border-[#222a36]'
               }`}
             >
@@ -176,7 +176,7 @@ export const PrintExportModal: React.FC<PrintExportModalProps> = ({
             <button
               type="button"
               onClick={() => handleExport('html')}
-              className="p-3.5 border border-[#222a36] bg-[#222a36] hover:bg-[#fc5a5a] text-[#ffffff] transition-colors text-left cursor-pointer"
+              className="p-3.5 border border-[#222a36] bg-[#222a36] hover:bg-[#fa3636] text-[#edece8] transition-colors text-left cursor-pointer"
             >
               <div className="flex items-center justify-between mb-1">
                 <FileText className="w-4 h-4" />
@@ -216,7 +216,7 @@ export const PrintExportModal: React.FC<PrintExportModalProps> = ({
 
         {downloadedMessage && (
           <div className="mb-5 p-3 bg-[#9cc4ff]/35 border border-[#222a36] text-xs text-[#222a36] flex items-center gap-2">
-            <Check className="w-4 h-4 text-[#fc5a5a] shrink-0" />
+            <Check className="w-4 h-4 text-[#fa3636] shrink-0" />
             <span>
               <strong>{downloadedMessage}</strong> — Open the downloaded HTML file in your browser and choose Print → Save as PDF for an exact Comprehensive &amp; Coherent Edition Volume I printout.
             </span>
@@ -235,15 +235,15 @@ export const PrintExportModal: React.FC<PrintExportModalProps> = ({
             <button
               type="button"
               onClick={handleBrowserPrint}
-              className="flex items-center gap-1.5 px-4 py-2 border border-[#222a36] bg-[#ffffff] hover:bg-[#9cc4ff]/35 text-[#222a36] font-sans text-[11px] uppercase tracking-[0.08em] transition-colors shrink-0 cursor-pointer font-medium"
+              className="flex items-center gap-1.5 px-4 py-2 border border-[#222a36] bg-[#edece8] hover:bg-[#9cc4ff]/35 text-[#222a36] font-sans text-[11px] uppercase tracking-[0.08em] transition-colors shrink-0 cursor-pointer font-medium"
             >
-              <Printer className="w-3.5 h-3.5 text-[#fc5a5a]" />
+              <Printer className="w-3.5 h-3.5 text-[#fa3636]" />
               <span>Print Page Now</span>
             </button>
           </div>
 
           {printAttempted && (
-            <p className="text-[11px] text-[#fc5a5a] pt-1 border-t border-[#222a36]/20">
+            <p className="text-[11px] text-[#fa3636] pt-1 border-t border-[#222a36]/20">
               Print dialog invoked. If no system print dialog appeared inside this preview frame, download the <strong>Printable Folio (.html)</strong> above and print from a standalone tab.
             </p>
           )}

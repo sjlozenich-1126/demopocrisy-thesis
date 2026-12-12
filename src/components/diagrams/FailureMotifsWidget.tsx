@@ -497,7 +497,7 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
 
   const badgeStyle =
     activeCell.level === 'strong'
-      ? 'bg-[#fc5a5a]/10 text-[#fc5a5a] border-[#fc5a5a]/40'
+      ? 'bg-[#fa3636] text-[#edece8] border-[#222a36]'
       : activeCell.level === 'moderate'
       ? 'bg-[#9cc4ff]/40 text-[#222a36] border-[#222a36]/35'
       : 'bg-[#edece8] text-[#222a36]/70 border-[#222a36]/25';
@@ -510,7 +510,7 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
           <span>9 CHRONOLOGICAL DOCKETS × 5 FAILURE AXES</span>
         </div>
         <h3 className="font-display text-[26px] sm:text-[34px] leading-[1.12] font-medium tracking-tight text-[#222a36] mb-2">
-          Institutional failure <em className="italic font-medium text-[#fc5a5a]">motifs</em>.
+          Institutional failure <em className="italic font-medium text-[#fa3636]">motifs</em>.
         </h3>
         <p className="text-sm text-[#222a36]/75 max-w-2xl leading-relaxed">
           Cross-reference RCW 10.77/71.05 competency loops, database lag, undocumented hospital transfers, diagnostic substitution, and tech-facilitated harassment across all audited dockets.
@@ -519,7 +519,7 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
 
       {/* Matrix + Inspector Split */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-        <div className="xl:col-span-7 min-w-0 overflow-x-auto border border-[#222a36] bg-[#ffffff]">
+        <div className="xl:col-span-7 min-w-0 overflow-x-auto border border-[#222a36] bg-[#edece8]">
           <table className="w-full border-collapse text-xs">
             <thead>
               <tr>
@@ -552,7 +552,7 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
                     const isActive = selectedCell.rowIdx === rIdx && selectedCell.colId === col.id;
                     const cellColors =
                       cell.level === 'strong'
-                        ? 'bg-[#fc5a5a]/10 text-[#fc5a5a]'
+                        ? 'bg-[#edece8] text-[#fa3636] font-semibold'
                         : cell.level === 'moderate'
                         ? 'bg-[#9cc4ff]/35 text-[#222a36]'
                         : 'bg-transparent text-[#222a36]/65';
@@ -582,7 +582,7 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
         </div>
 
         {/* Cell Inspector */}
-        <aside className="xl:col-span-5 min-w-0 bg-[#ffffff] border border-[#222a36] p-4 sm:p-5 flex flex-col gap-3.5" aria-live="polite">
+        <aside className="xl:col-span-5 min-w-0 bg-[#edece8] border border-[#222a36] p-4 sm:p-5 flex flex-col gap-3.5" aria-live="polite">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className={`inline-block font-sans text-[10px] uppercase tracking-[0.08em] px-2 py-0.5 border font-semibold ${badgeStyle}`}>
               {activeCell.level === 'strong'
@@ -619,8 +619,8 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
             </div>
           </div>
 
-          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#fc5a5a] p-3.5">
-            <div className="font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#fc5a5a] font-semibold mb-1">
+          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#fa3636] p-3.5">
+            <div className="font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#fa3636] font-semibold mb-1">
               Institutional psychoanalysis
             </div>
             <p className="text-xs text-[#222a36] leading-relaxed">{activeCell.psycho}</p>
@@ -637,9 +637,9 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
           {SIX_PHASES.map((p) => (
             <div
               key={p.num}
-              className="bg-[#ffffff] border border-[#222a36]/25 border-t-2 border-t-[#222a36] p-4"
+              className="bg-[#edece8] border border-[#222a36]/25 border-t-2 border-t-[#222a36] p-4"
             >
-              <div className="font-mono text-[10px] tracking-[0.06em] text-[#fc5a5a] font-semibold">
+              <div className="font-mono text-[10px] tracking-[0.06em] text-[#fa3636] font-semibold">
                 {p.num}
               </div>
               <h5 className="font-display text-xl font-medium text-[#222a36] mt-0.5 mb-1.5">

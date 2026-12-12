@@ -74,10 +74,10 @@ const BYPASS_CASES: Record<BypassDocketId, BypassCaseData> = {
 
 const BYPASS_STEPS: PipelineStep[] = [
   { n: '01', t1: 'Unverified', t2: 'Entry', s1: 'No warrant /', s2: 'decoy knock', barColor: '#222a36', labelColor: '#222a36' },
-  { n: '02', t1: 'RCW 10.77', t2: 'Invoked', s1: 'Before counsel', s2: 'verification', barColor: '#fc5a5a', labelColor: '#fc5a5a' },
-  { n: '03', t1: 'CrR 3.3', t2: 'Clock Tolled', s1: 'Speedy trial', s2: 'suspended', barColor: '#fc5a5a', labelColor: '#fc5a5a' },
-  { n: '04', t1: 'Brady / 4.7', t2: 'Frozen', s1: 'Audio & logs', s2: 'withheld', barColor: '#fc5a5a', labelColor: '#fc5a5a' },
-  { n: '05', t1: 'Ex Parte /', t2: 'Pre-Signed', s1: '45-day order', s2: 'template', barColor: '#fc5a5a', labelColor: '#fc5a5a' },
+  { n: '02', t1: 'RCW 10.77', t2: 'Invoked', s1: 'Before counsel', s2: 'verification', barColor: '#fa3636', labelColor: '#fa3636' },
+  { n: '03', t1: 'CrR 3.3', t2: 'Clock Tolled', s1: 'Speedy trial', s2: 'suspended', barColor: '#fa3636', labelColor: '#fa3636' },
+  { n: '04', t1: 'Brady / 4.7', t2: 'Frozen', s1: 'Audio & logs', s2: 'withheld', barColor: '#fa3636', labelColor: '#fa3636' },
+  { n: '05', t1: 'Ex Parte /', t2: 'Pre-Signed', s1: '45-day order', s2: 'template', barColor: '#fa3636', labelColor: '#fa3636' },
   { n: '06', t1: 'Multi-Year', t2: 'Limbo', s1: '1,300+ days /', s2: 'zero trials', barColor: '#222a36', labelColor: '#222a36' },
 ];
 
@@ -154,8 +154,8 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
             onClick={() => setSeqMode('bypass')}
             className={`px-3.5 py-2 border border-[#222a36] font-sans text-[11px] uppercase tracking-[0.08em] cursor-pointer transition-colors ${
               seqMode === 'bypass'
-                ? 'bg-[#fc5a5a] text-[#ffffff] font-semibold'
-                : 'bg-[#ffffff] text-[#222a36] hover:bg-[#9cc4ff]/35'
+                ? 'bg-[#fa3636] text-[#edece8] font-semibold'
+                : 'bg-[#edece8] text-[#222a36] hover:bg-[#9cc4ff]/35'
             }`}
           >
             Bypass Track (RCW 10.77 Loop)
@@ -166,7 +166,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
             className={`px-3.5 py-2 border border-[#222a36] font-sans text-[11px] uppercase tracking-[0.08em] cursor-pointer transition-colors ${
               seqMode === 'constitutional'
                 ? 'bg-[#9cc4ff] text-[#222a36] font-semibold'
-                : 'bg-[#ffffff] text-[#222a36] hover:bg-[#9cc4ff]/35'
+                : 'bg-[#edece8] text-[#222a36] hover:bg-[#9cc4ff]/35'
             }`}
           >
             Constitutional Baseline (CrR 3.3 / Brady)
@@ -181,8 +181,8 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
               onClick={() => setSelectedDocket(id)}
               className={`px-3 py-1.5 border font-mono text-[11px] cursor-pointer transition-colors ${
                 selectedDocket === id
-                  ? 'bg-[#222a36] border-[#222a36] text-[#ffffff] font-semibold'
-                  : 'bg-[#ffffff] border-[#222a36]/25 text-[#222a36]/70 hover:border-[#222a36] hover:text-[#222a36]'
+                  ? 'bg-[#222a36] border-[#222a36] text-[#edece8] font-semibold'
+                  : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]/70 hover:border-[#222a36] hover:text-[#222a36]'
               }`}
             >
               #{id}
@@ -192,14 +192,14 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
       </div>
 
       {/* Pipeline Diagram Container */}
-      <div className="bg-[#ffffff] border border-[#222a36] p-4 sm:p-5 mb-5">
+      <div className="bg-[#edece8] border border-[#222a36] p-4 sm:p-5 mb-5">
         <div className="font-sans text-[10px] uppercase tracking-[0.1em] text-[#222a36]/70 mb-4 flex flex-wrap justify-between gap-2 border-b border-[#222a36]/20 pb-2.5">
           <span>
             {seqMode === 'bypass'
               ? 'Active Operational Loop: Trial Clocks & Discovery Frozen Indefinitely'
               : 'Constitutional Baseline: Prompt Probable Cause, Mandatory Discovery & Jury Trial'}
           </span>
-          <span className={`font-semibold ${seqMode === 'bypass' ? 'text-[#fc5a5a]' : 'text-[#222a36]'}`}>
+          <span className={`font-semibold ${seqMode === 'bypass' ? 'text-[#fa3636]' : 'text-[#222a36]'}`}>
             {seqMode === 'bypass' ? 'STATUS: DUE PROCESS BYPASSED' : 'STATUS: 6TH / 14TH AMEND. COMPLIANT'}
           </span>
         </div>
@@ -241,7 +241,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
             {steps.map((step, i) => {
               const x = 6 + i * 160;
               const boxW = 144;
-              const arrowColor = seqMode === 'bypass' ? '#fc5a5a' : '#222a36';
+              const arrowColor = seqMode === 'bypass' ? '#fa3636' : '#222a36';
               return (
                 <g key={step.n}>
                   {i < 5 && (
@@ -275,9 +275,9 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
                   <text
                     x={x + 12}
                     y={58}
-                    fontFamily="'Freight Display', 'Playfair Display', Georgia, serif"
+                    fontFamily="'Libre Caslon Text', Georgia, serif"
                     fontSize="13.5"
-                    fontWeight="500"
+                    fontWeight="400"
                     fill="#222a36"
                   >
                     <tspan x={x + 12} dy="0">{step.t1}</tspan>
@@ -304,10 +304,10 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
       {/* 2-Column Interactive Deep Dive */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left: Selected Docket Bypass Record + Barker 4-Prong Failure */}
-        <div className="lg:col-span-7 min-w-0 bg-[#ffffff] border border-[#222a36] p-4 sm:p-5 space-y-4">
+        <div className="lg:col-span-7 min-w-0 bg-[#edece8] border border-[#222a36] p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#222a36]/25 pb-2.5">
             <div>
-              <span className="font-sans text-[10px] uppercase tracking-[0.1em] text-[#fc5a5a] font-semibold block">
+              <span className="font-sans text-[10px] uppercase tracking-[0.1em] text-[#fa3636] font-semibold block">
                 {caseData.court}
               </span>
               <h4 className="font-display text-2xl font-medium text-[#222a36]">
@@ -327,15 +327,15 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
               <p className="text-[#222a36] leading-relaxed">{caseData.trigger}</p>
             </div>
             <div className="bg-[#edece8] border border-[#222a36]/25 p-3">
-              <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fc5a5a] font-semibold block mb-1">
+              <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fa3636] font-semibold block mb-1">
                 Procedural Order Anomaly
               </span>
               <p className="text-[#222a36] leading-relaxed">{caseData.orderAnomaly}</p>
             </div>
           </div>
 
-          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#fc5a5a] p-3.5 text-xs">
-            <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fc5a5a] font-semibold block mb-1">
+          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#fa3636] p-3.5 text-xs">
+            <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fa3636] font-semibold block mb-1">
               CrR 4.7 / Brady Discovery Freeze
             </span>
             <p className="text-[#222a36] leading-relaxed">{caseData.discoveryVoid}</p>
@@ -348,7 +348,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {caseData.barkerBreaches.map((b) => (
                 <div key={b.prong} className="p-2.5 border border-[#222a36]/25 bg-[#edece8]/75 text-xs">
-                  <div className="font-mono text-[10px] font-semibold text-[#fc5a5a] mb-0.5">
+                  <div className="font-mono text-[10px] font-semibold text-[#fa3636] mb-0.5">
                     {b.prong}
                   </div>
                   <div className="text-[#222a36] leading-snug">{b.finding}</div>
@@ -359,12 +359,12 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
         </div>
 
         {/* Right: Dr. Jamie Leavey Feb 2026 Dusky Checklist */}
-        <aside className="lg:col-span-5 min-w-0 bg-[#ffffff] border border-[#222a36] p-4 sm:p-5 space-y-3.5">
+        <aside className="lg:col-span-5 min-w-0 bg-[#edece8] border border-[#222a36] p-4 sm:p-5 space-y-3.5">
           <div className="flex items-center justify-between border-b border-[#222a36]/25 pb-2">
             <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#222a36]">
               Feb 2026 Forensic Benchmark
             </span>
-            <span className="font-mono text-[11px] font-semibold text-[#fc5a5a] tabular-nums">
+            <span className="font-mono text-[11px] font-semibold text-[#fa3636] tabular-nums">
               {checkedDusky.length}/4 Verified
             </span>
           </div>

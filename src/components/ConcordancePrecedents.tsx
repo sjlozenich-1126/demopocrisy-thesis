@@ -69,7 +69,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
     <div className="max-w-7xl mx-auto py-6 sm:py-10 px-4 sm:px-6 font-serif text-[#222a36]">
       {/* Title */}
       <div className="border-b border-[#222a36] pb-6 mb-8">
-        <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#fc5a5a] font-semibold mb-2">
+        <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#fa3636] font-semibold mb-2">
           Critical Apparatus · Volume I Reference Section
         </p>
         <h1 className="text-[32px] sm:text-[42px] lg:text-[46px] font-display text-[#222a36] font-medium tracking-[-0.02em] leading-[1.08] mb-3">
@@ -86,8 +86,8 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
           onClick={() => setActiveTab('concordance')}
           className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 border font-sans text-[11px] uppercase tracking-[0.07em] transition-colors cursor-pointer ${
             activeTab === 'concordance'
-              ? 'bg-[#222a36] border-[#222a36] text-[#ffffff] font-medium'
-              : 'bg-[#ffffff] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
+              ? 'bg-[#222a36] border-[#222a36] text-[#edece8] font-medium'
+              : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
           }`}
         >
           <BookMarked className="w-3.5 h-3.5" />
@@ -98,8 +98,8 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
           onClick={() => setActiveTab('precedents')}
           className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 border font-sans text-[11px] uppercase tracking-[0.07em] transition-colors cursor-pointer ${
             activeTab === 'precedents'
-              ? 'bg-[#222a36] border-[#222a36] text-[#ffffff] font-medium'
-              : 'bg-[#ffffff] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
+              ? 'bg-[#222a36] border-[#222a36] text-[#edece8] font-medium'
+              : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
           }`}
         >
           <Scale className="w-3.5 h-3.5" />
@@ -110,8 +110,8 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
           onClick={() => setActiveTab('reforms')}
           className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 border font-sans text-[11px] uppercase tracking-[0.07em] transition-colors cursor-pointer ${
             activeTab === 'reforms'
-              ? 'bg-[#222a36] border-[#222a36] text-[#ffffff] font-medium'
-              : 'bg-[#ffffff] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
+              ? 'bg-[#222a36] border-[#222a36] text-[#edece8] font-medium'
+              : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
           }`}
         >
           <ShieldCheck className="w-3.5 h-3.5" />
@@ -125,7 +125,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
           {CONCORDANCE_TERMS.map((item) => (
             <div
               key={item.term}
-              className="p-4 sm:p-5 border border-[#222a36]/25 border-t-[2px] border-t-[#222a36] bg-[#ffffff] flex flex-col justify-between"
+              className="p-4 sm:p-5 border border-[#222a36]/25 border-t-[2px] border-t-[#222a36] bg-[#edece8] flex flex-col justify-between"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#222a36]/70 mb-1.5">
@@ -149,7 +149,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
               <div className="pt-3 border-t border-[#222a36]/20 flex items-center justify-between text-xs">
                 <button
                   onClick={() => onSelectTermQuery(item.term)}
-                  className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#fc5a5a] hover:text-[#222a36] underline underline-offset-4 font-medium cursor-pointer"
+                  className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#fa3636] hover:text-[#222a36] underline underline-offset-4 font-medium cursor-pointer"
                 >
                   Locate all passages in text →
                 </button>
@@ -165,7 +165,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
           {PRECEDENT_AUTHORITIES.map((pr) => (
             <div
               key={pr.caseName}
-              className="p-4 sm:p-5 border border-[#222a36]/25 border-t-[2px] border-t-[#222a36] bg-[#ffffff] space-y-3"
+              className="p-4 sm:p-5 border border-[#222a36]/25 border-t-[2px] border-t-[#222a36] bg-[#edece8] space-y-3"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#222a36]/25 pb-2">
                 <div>
@@ -190,7 +190,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
                 </span>
                 <button
                   onClick={() => handleCopyCitation(pr.caseName, `${pr.caseName}, ${pr.citation}`)}
-                  className="flex items-center gap-1 font-sans text-[11px] uppercase tracking-[0.06em] text-[#222a36] hover:text-[#fc5a5a] cursor-pointer font-medium"
+                  className="flex items-center gap-1 font-sans text-[11px] uppercase tracking-[0.06em] text-[#222a36] hover:text-[#fa3636] cursor-pointer font-medium"
                 >
                   {copiedCite === pr.caseName ? (
                     <>
@@ -199,7 +199,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 text-[#fc5a5a]" />
+                      <Copy className="w-3.5 h-3.5 text-[#fa3636]" />
                       <span>Copy Citation</span>
                     </>
                   )}
@@ -213,7 +213,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
       {/* TAB 3: STATUTORY REFORMS */}
       {activeTab === 'reforms' && (
         <div className="space-y-6">
-          <div className="bg-[#ffffff] border border-[#222a36]/25 border-t-2 border-t-[#222a36] p-5">
+          <div className="bg-[#edece8] border border-[#222a36]/25 border-t-2 border-t-[#222a36] p-5">
             <h2 className="text-[11px] font-sans uppercase tracking-[0.09em] font-semibold text-[#222a36] mb-1">
               Legislative &amp; Policy Reform Directives
             </h2>
@@ -226,10 +226,10 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
             {statutoryReforms.map((ref) => (
               <div
                 key={ref.num}
-                className="p-4 sm:p-6 border border-[#222a36]/25 border-t-[2px] border-t-[#222a36] bg-[#ffffff] space-y-3"
+                className="p-4 sm:p-6 border border-[#222a36]/25 border-t-[2px] border-t-[#222a36] bg-[#edece8] space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#222a36]/25 pb-2">
-                  <span className="text-[11px] font-mono font-bold text-[#fc5a5a]">
+                  <span className="text-[11px] font-mono font-bold text-[#fa3636]">
                     DIRECTIVE {ref.num} OF 5
                   </span>
                   <span className="text-xs font-serif italic text-[#222a36]/70">
@@ -246,7 +246,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
                 </p>
 
                 <div className="p-3 bg-[#edece8] border border-[#222a36]/25 text-xs text-[#222a36]">
-                  <strong className="text-[#fc5a5a]">Targeted Case Breakdown:</strong> {ref.addressedFailure}
+                  <strong className="text-[#fa3636]">Targeted Case Breakdown:</strong> {ref.addressedFailure}
                 </div>
               </div>
             ))}

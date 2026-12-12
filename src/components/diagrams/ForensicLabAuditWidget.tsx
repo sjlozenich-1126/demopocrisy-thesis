@@ -100,7 +100,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
       {/* Upper 2-Col: CSF Visual Comparator + 4-Item Diagnostic Inflation */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mb-5">
         {/* CSF Cytology Visual Gauge */}
-        <div className="lg:col-span-6 min-w-0 bg-[#ffffff] border border-[#222a36] p-4 sm:p-5 space-y-4">
+        <div className="lg:col-span-6 min-w-0 bg-[#edece8] border border-[#222a36] p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#222a36]/25 pb-2.5">
             <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#222a36]">
               CSF Differential Comparator
@@ -111,7 +111,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
                 onClick={() => setLabView('recorded')}
                 className={`px-2.5 py-1 border font-sans text-[10px] uppercase tracking-[0.06em] cursor-pointer transition-colors ${
                   labView === 'recorded'
-                    ? 'bg-[#fc5a5a] border-[#222a36] text-[#ffffff] font-semibold'
+                    ? 'bg-[#fa3636] border-[#222a36] text-[#edece8] font-semibold'
                     : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]'
                 }`}
               >
@@ -144,7 +144,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
               y="34"
               width={(neutrophilsPct / 100) * totalBarWidth}
               height="34"
-              fill="#fc5a5a"
+              fill="#fa3636"
               stroke="#222a36"
               strokeWidth="1"
             />
@@ -159,11 +159,11 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
             />
 
             {labView === 'recorded' ? (
-              <text x="18" y="55" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#ffffff">
+              <text x="18" y="55" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#edece8">
                 95% Neutrophils
               </text>
             ) : (
-              <text x="12" y="86" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="600" fill="#fc5a5a">
+              <text x="12" y="86" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="600" fill="#fa3636">
                 15% Neutrophils
               </text>
             )}
@@ -175,7 +175,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
               fontFamily="IBM Plex Mono, monospace"
               fontSize="11"
               fontWeight="600"
-              fill={labView === 'recorded' ? '#222a36' : '#ffffff'}
+              fill={labView === 'recorded' ? '#222a36' : '#edece8'}
             >
               {lymphocytesPct}% Lymphocytes
             </text>
@@ -212,9 +212,9 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
         </div>
 
         {/* 4-Item Diagnostic Inflation Audit */}
-        <div className="lg:col-span-6 min-w-0 bg-[#ffffff] border border-[#222a36] p-4 sm:p-5 space-y-4">
+        <div className="lg:col-span-6 min-w-0 bg-[#edece8] border border-[#222a36] p-4 sm:p-5 space-y-4">
           <div className="border-b border-[#222a36]/25 pb-2">
-            <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#fc5a5a] block">
+            <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#fa3636] block">
               Diagnostic Inflation Pattern (4 Clinical Vectors)
             </span>
           </div>
@@ -227,7 +227,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
                 onClick={() => setSelectedInflation(item.id)}
                 className={`p-2 text-left border font-mono text-[10.5px] cursor-pointer transition-colors ${
                   selectedInflation === item.id
-                    ? 'bg-[#222a36] border-[#222a36] text-[#ffffff] font-semibold'
+                    ? 'bg-[#222a36] border-[#222a36] text-[#edece8] font-semibold'
                     : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36] hover:border-[#222a36]'
                 }`}
               >
@@ -236,7 +236,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
             ))}
           </div>
 
-          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#fc5a5a] p-4 space-y-2.5 text-xs">
+          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#fa3636] p-4 space-y-2.5 text-xs">
             <h4 className="font-display text-xl font-medium text-[#222a36]">
               {activeInflation.title}
             </h4>
@@ -253,7 +253,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
               <p className="text-[#222a36] leading-relaxed">{activeInflation.objectiveRecord}</p>
             </div>
             <div className="pt-2 border-t border-[#222a36]/25">
-              <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fc5a5a] font-semibold block">
+              <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fa3636] font-semibold block">
                 Judicial Epistemic Impact
               </span>
               <p className="text-[#222a36]/75 leading-relaxed">{activeInflation.legalEffect}</p>
@@ -263,12 +263,12 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
       </div>
 
       {/* Lower Full-Width 22-Day Over-Detention Interactive Timeline */}
-      <div className="bg-[#ffffff] border border-[#222a36] p-4 sm:p-5">
+      <div className="bg-[#edece8] border border-[#222a36] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#222a36]/25 pb-2 mb-4">
           <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] text-[#222a36] font-semibold">
             22-Day Harborview Hold vs. Day 12 Apple Health Clearance (Mar 24 – Apr 15, 2021)
           </span>
-          <span className="font-mono text-[11px] font-semibold text-[#fc5a5a] tabular-nums">
+          <span className="font-mono text-[11px] font-semibold text-[#fa3636] tabular-nums">
             10 Days Retained Past Medical Clearance
           </span>
         </div>
@@ -281,13 +281,13 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
               onClick={() => setSelectedHoldIdx(idx)}
               className={`p-3 border text-left transition-colors cursor-pointer ${
                 selectedHoldIdx === idx
-                  ? 'border-[#222a36] bg-[#9cc4ff]/35 border-t-2 border-t-[#fc5a5a]'
+                  ? 'border-[#222a36] bg-[#9cc4ff]/35 border-t-2 border-t-[#fa3636]'
                   : idx >= 2
                   ? 'border-[#222a36]/25 bg-[#edece8] hover:border-[#222a36]'
-                  : 'border-[#222a36]/25 bg-[#ffffff] hover:border-[#222a36]'
+                  : 'border-[#222a36]/25 bg-[#edece8] hover:border-[#222a36]'
               }`}
             >
-              <div className="font-mono text-[10px] text-[#fc5a5a] font-semibold tabular-nums">
+              <div className="font-mono text-[10px] text-[#fa3636] font-semibold tabular-nums">
                 {h.day}
               </div>
               <div className="font-serif font-medium text-xs text-[#222a36] mt-0.5 leading-snug">
@@ -299,7 +299,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
 
         <div className="p-3.5 bg-[#edece8] border border-[#222a36]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <div>
-            <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fc5a5a] font-semibold mr-2">
+            <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fa3636] font-semibold mr-2">
               [{activeHold.status}]
             </span>
             <span className="text-[#222a36]">{activeHold.detail}</span>

@@ -46,7 +46,7 @@ export const StratigraphyDiagram: React.FC = () => {
     <div className="max-w-7xl mx-auto py-6 sm:py-10 px-4 sm:px-6 font-serif text-[#222a36]">
       {/* Title */}
       <div className="border-b border-[#222a36] pb-6 mb-6 sm:mb-8">
-        <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#fc5a5a] font-semibold mb-2">
+        <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#fa3636] font-semibold mb-2">
           Interactive Analytical Atlas · Eight Empirical Plates (2020–2026)
         </p>
         <h1 className="text-[32px] sm:text-[42px] lg:text-[46px] font-display text-[#222a36] font-medium tracking-[-0.02em] leading-[1.08] mb-3">
@@ -66,8 +66,8 @@ export const StratigraphyDiagram: React.FC = () => {
             onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-3 sm:px-3.5 py-2 border font-sans text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer ${
               activeTab === tab.id
-                ? 'bg-[#222a36] border-[#222a36] text-[#ffffff] font-medium'
-                : 'bg-[#ffffff] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
+                ? 'bg-[#222a36] border-[#222a36] text-[#edece8] font-medium'
+                : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
             }`}
           >
             {tab.icon}
@@ -77,7 +77,7 @@ export const StratigraphyDiagram: React.FC = () => {
       </div>
 
       {/* Active Plate Content */}
-      <div className="bg-[#ffffff] border border-[#222a36]/30 border-t-[2px] border-t-[#222a36] p-4 sm:p-7">
+      <div className="bg-[#edece8] border border-[#222a36]/30 border-t-[2px] border-t-[#222a36] p-4 sm:p-7">
         {activeTab === 'motifs' && <FailureMotifsWidget embedded />}
         {activeTab === 'bypass' && <CompetencyBypassWidget embedded />}
         {activeTab === 'stratigraphy' && <StratigraphicExcavationWidget embedded />}
