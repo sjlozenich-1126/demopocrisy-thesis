@@ -55,7 +55,7 @@ const STRATA_CONTENT: Record<StratumKey, StratumData> = {
   },
   core: {
     badge: 'Tier 03 · Core Stratum (Bedrock)',
-    badgeStyle: 'bg-[#c3715f]/10 text-[#c3715f] border-[#c3715f]/40',
+    badgeStyle: 'bg-[#fc5a5a]/10 text-[#fc5a5a] border-[#fc5a5a]/40',
     mods: 'Modules 09, 10',
     title: 'Concealed Vulnerabilities, Diagnostic Loops & Reform',
     desc: 'Exposes concealed technical and structural drivers—including CSF laboratory discordance, V2K/electronic harassment pathologization, and CBA bed-line economic incentivization—and maps actionable statutory remedies yielding Cognitive Liberty and Sovereign Restitution.',
@@ -209,7 +209,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
               </text>
             </g>
 
-            <path d="M300 252 L300 268 M294 263 L300 270 L306 263" stroke="#c3715f" strokeWidth="1.5" fill="none" />
+            <path d="M300 252 L300 268 M294 263 L300 270 L306 263" stroke="#fc5a5a" strokeWidth="1.5" fill="none" />
 
             <g
               className="cursor-pointer transition-opacity"
@@ -221,12 +221,12 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
                 y="274"
                 width="572"
                 height="104"
-                fill="#c3715f"
+                fill="#fc5a5a"
                 fillOpacity="0.1"
-                stroke="#c3715f"
+                stroke="#fc5a5a"
                 strokeWidth={selectedStratum === 'core' ? 2.5 : 1.25}
               />
-              <text x="30" y="302" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#c3715f">
+              <text x="30" y="302" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#fc5a5a">
                 TIER 03 · CORE STRATUM (BEDROCK)
               </text>
               <text x="30" y="329" fontFamily="'Freight Display', 'Playfair Display', Georgia, serif" fontSize="17" fontWeight="500" fill="#222a36">
@@ -235,7 +235,7 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
               <text x="30" y="354" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fill="#222a36" fillOpacity="0.75">
                 Modules 09, 10 · Cognitive Liberty &amp; Sovereign Restitution
               </text>
-              <rect x="458" y="288" width="112" height="24" fill="#c3715f" />
+              <rect x="458" y="288" width="112" height="24" fill="#fc5a5a" />
               <text x="514" y="304" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" fill="#ffffff">
                 SUBSTRATE TRUTH
               </text>
@@ -260,8 +260,8 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
             {data.desc}
           </p>
 
-          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#c3715f] p-3.5">
-            <div className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#c3715f] font-semibold mb-1">
+          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#fc5a5a] p-3.5">
+            <div className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fc5a5a] font-semibold mb-1">
               Applied Cross-Section · Case #{selectedCase}
             </div>
             <p className="text-xs sm:text-sm text-[#222a36] leading-relaxed">

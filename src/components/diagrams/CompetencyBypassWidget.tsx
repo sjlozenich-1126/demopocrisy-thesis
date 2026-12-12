@@ -74,10 +74,10 @@ const BYPASS_CASES: Record<BypassDocketId, BypassCaseData> = {
 
 const BYPASS_STEPS: PipelineStep[] = [
   { n: '01', t1: 'Unverified', t2: 'Entry', s1: 'No warrant /', s2: 'decoy knock', barColor: '#222a36', labelColor: '#222a36' },
-  { n: '02', t1: 'RCW 10.77', t2: 'Invoked', s1: 'Before counsel', s2: 'verification', barColor: '#c3715f', labelColor: '#c3715f' },
-  { n: '03', t1: 'CrR 3.3', t2: 'Clock Tolled', s1: 'Speedy trial', s2: 'suspended', barColor: '#c3715f', labelColor: '#c3715f' },
-  { n: '04', t1: 'Brady / 4.7', t2: 'Frozen', s1: 'Audio & logs', s2: 'withheld', barColor: '#c3715f', labelColor: '#c3715f' },
-  { n: '05', t1: 'Ex Parte /', t2: 'Pre-Signed', s1: '45-day order', s2: 'template', barColor: '#c3715f', labelColor: '#c3715f' },
+  { n: '02', t1: 'RCW 10.77', t2: 'Invoked', s1: 'Before counsel', s2: 'verification', barColor: '#fc5a5a', labelColor: '#fc5a5a' },
+  { n: '03', t1: 'CrR 3.3', t2: 'Clock Tolled', s1: 'Speedy trial', s2: 'suspended', barColor: '#fc5a5a', labelColor: '#fc5a5a' },
+  { n: '04', t1: 'Brady / 4.7', t2: 'Frozen', s1: 'Audio & logs', s2: 'withheld', barColor: '#fc5a5a', labelColor: '#fc5a5a' },
+  { n: '05', t1: 'Ex Parte /', t2: 'Pre-Signed', s1: '45-day order', s2: 'template', barColor: '#fc5a5a', labelColor: '#fc5a5a' },
   { n: '06', t1: 'Multi-Year', t2: 'Limbo', s1: '1,300+ days /', s2: 'zero trials', barColor: '#222a36', labelColor: '#222a36' },
 ];
 
@@ -154,7 +154,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
             onClick={() => setSeqMode('bypass')}
             className={`px-3.5 py-2 border border-[#222a36] font-sans text-[11px] uppercase tracking-[0.08em] cursor-pointer transition-colors ${
               seqMode === 'bypass'
-                ? 'bg-[#c3715f] text-[#ffffff] font-semibold'
+                ? 'bg-[#fc5a5a] text-[#ffffff] font-semibold'
                 : 'bg-[#ffffff] text-[#222a36] hover:bg-[#9cc4ff]/35'
             }`}
           >
@@ -199,7 +199,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
               ? 'Active Operational Loop: Trial Clocks & Discovery Frozen Indefinitely'
               : 'Constitutional Baseline: Prompt Probable Cause, Mandatory Discovery & Jury Trial'}
           </span>
-          <span className={`font-semibold ${seqMode === 'bypass' ? 'text-[#c3715f]' : 'text-[#222a36]'}`}>
+          <span className={`font-semibold ${seqMode === 'bypass' ? 'text-[#fc5a5a]' : 'text-[#222a36]'}`}>
             {seqMode === 'bypass' ? 'STATUS: DUE PROCESS BYPASSED' : 'STATUS: 6TH / 14TH AMEND. COMPLIANT'}
           </span>
         </div>
@@ -241,7 +241,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
             {steps.map((step, i) => {
               const x = 6 + i * 160;
               const boxW = 144;
-              const arrowColor = seqMode === 'bypass' ? '#c3715f' : '#222a36';
+              const arrowColor = seqMode === 'bypass' ? '#fc5a5a' : '#222a36';
               return (
                 <g key={step.n}>
                   {i < 5 && (
@@ -307,7 +307,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
         <div className="lg:col-span-7 min-w-0 bg-[#ffffff] border border-[#222a36] p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#222a36]/25 pb-2.5">
             <div>
-              <span className="font-sans text-[10px] uppercase tracking-[0.1em] text-[#c3715f] font-semibold block">
+              <span className="font-sans text-[10px] uppercase tracking-[0.1em] text-[#fc5a5a] font-semibold block">
                 {caseData.court}
               </span>
               <h4 className="font-display text-2xl font-medium text-[#222a36]">
@@ -327,15 +327,15 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
               <p className="text-[#222a36] leading-relaxed">{caseData.trigger}</p>
             </div>
             <div className="bg-[#edece8] border border-[#222a36]/25 p-3">
-              <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#c3715f] font-semibold block mb-1">
+              <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fc5a5a] font-semibold block mb-1">
                 Procedural Order Anomaly
               </span>
               <p className="text-[#222a36] leading-relaxed">{caseData.orderAnomaly}</p>
             </div>
           </div>
 
-          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#c3715f] p-3.5 text-xs">
-            <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#c3715f] font-semibold block mb-1">
+          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#fc5a5a] p-3.5 text-xs">
+            <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fc5a5a] font-semibold block mb-1">
               CrR 4.7 / Brady Discovery Freeze
             </span>
             <p className="text-[#222a36] leading-relaxed">{caseData.discoveryVoid}</p>
@@ -348,7 +348,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {caseData.barkerBreaches.map((b) => (
                 <div key={b.prong} className="p-2.5 border border-[#222a36]/25 bg-[#edece8]/75 text-xs">
-                  <div className="font-mono text-[10px] font-semibold text-[#c3715f] mb-0.5">
+                  <div className="font-mono text-[10px] font-semibold text-[#fc5a5a] mb-0.5">
                     {b.prong}
                   </div>
                   <div className="text-[#222a36] leading-snug">{b.finding}</div>
@@ -364,7 +364,7 @@ export const CompetencyBypassWidget: React.FC<{ embedded?: boolean }> = ({ embed
             <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#222a36]">
               Feb 2026 Forensic Benchmark
             </span>
-            <span className="font-mono text-[11px] font-semibold text-[#c3715f] tabular-nums">
+            <span className="font-mono text-[11px] font-semibold text-[#fc5a5a] tabular-nums">
               {checkedDusky.length}/4 Verified
             </span>
           </div>

@@ -111,7 +111,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
                 onClick={() => setLabView('recorded')}
                 className={`px-2.5 py-1 border font-sans text-[10px] uppercase tracking-[0.06em] cursor-pointer transition-colors ${
                   labView === 'recorded'
-                    ? 'bg-[#c3715f] border-[#222a36] text-[#ffffff] font-semibold'
+                    ? 'bg-[#fc5a5a] border-[#222a36] text-[#ffffff] font-semibold'
                     : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]'
                 }`}
               >
@@ -144,7 +144,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
               y="34"
               width={(neutrophilsPct / 100) * totalBarWidth}
               height="34"
-              fill="#c3715f"
+              fill="#fc5a5a"
               stroke="#222a36"
               strokeWidth="1"
             />
@@ -163,7 +163,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
                 95% Neutrophils
               </text>
             ) : (
-              <text x="12" y="86" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="600" fill="#c3715f">
+              <text x="12" y="86" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="600" fill="#fc5a5a">
                 15% Neutrophils
               </text>
             )}
@@ -214,7 +214,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
         {/* 4-Item Diagnostic Inflation Audit */}
         <div className="lg:col-span-6 min-w-0 bg-[#ffffff] border border-[#222a36] p-4 sm:p-5 space-y-4">
           <div className="border-b border-[#222a36]/25 pb-2">
-            <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#c3715f] block">
+            <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#fc5a5a] block">
               Diagnostic Inflation Pattern (4 Clinical Vectors)
             </span>
           </div>
@@ -236,7 +236,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
             ))}
           </div>
 
-          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#c3715f] p-4 space-y-2.5 text-xs">
+          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#fc5a5a] p-4 space-y-2.5 text-xs">
             <h4 className="font-display text-xl font-medium text-[#222a36]">
               {activeInflation.title}
             </h4>
@@ -253,7 +253,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
               <p className="text-[#222a36] leading-relaxed">{activeInflation.objectiveRecord}</p>
             </div>
             <div className="pt-2 border-t border-[#222a36]/25">
-              <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#c3715f] font-semibold block">
+              <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fc5a5a] font-semibold block">
                 Judicial Epistemic Impact
               </span>
               <p className="text-[#222a36]/75 leading-relaxed">{activeInflation.legalEffect}</p>
@@ -268,7 +268,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
           <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] text-[#222a36] font-semibold">
             22-Day Harborview Hold vs. Day 12 Apple Health Clearance (Mar 24 – Apr 15, 2021)
           </span>
-          <span className="font-mono text-[11px] font-semibold text-[#c3715f] tabular-nums">
+          <span className="font-mono text-[11px] font-semibold text-[#fc5a5a] tabular-nums">
             10 Days Retained Past Medical Clearance
           </span>
         </div>
@@ -281,13 +281,13 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
               onClick={() => setSelectedHoldIdx(idx)}
               className={`p-3 border text-left transition-colors cursor-pointer ${
                 selectedHoldIdx === idx
-                  ? 'border-[#222a36] bg-[#9cc4ff]/35 border-t-2 border-t-[#c3715f]'
+                  ? 'border-[#222a36] bg-[#9cc4ff]/35 border-t-2 border-t-[#fc5a5a]'
                   : idx >= 2
                   ? 'border-[#222a36]/25 bg-[#edece8] hover:border-[#222a36]'
                   : 'border-[#222a36]/25 bg-[#ffffff] hover:border-[#222a36]'
               }`}
             >
-              <div className="font-mono text-[10px] text-[#c3715f] font-semibold tabular-nums">
+              <div className="font-mono text-[10px] text-[#fc5a5a] font-semibold tabular-nums">
                 {h.day}
               </div>
               <div className="font-serif font-medium text-xs text-[#222a36] mt-0.5 leading-snug">
@@ -299,7 +299,7 @@ export const ForensicLabAuditWidget: React.FC<{ embedded?: boolean }> = ({ embed
 
         <div className="p-3.5 bg-[#edece8] border border-[#222a36]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <div>
-            <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#c3715f] font-semibold mr-2">
+            <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fc5a5a] font-semibold mr-2">
               [{activeHold.status}]
             </span>
             <span className="text-[#222a36]">{activeHold.detail}</span>

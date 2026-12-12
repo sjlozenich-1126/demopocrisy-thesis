@@ -293,7 +293,7 @@ export function buildHtmlDocument(scope: ExportScope, activeChapterIndex: number
     }
     .edition {
       font-family: "Instrument Sans", sans-serif;
-      color: #c3715f;
+      color: #fc5a5a;
       text-transform: uppercase;
       letter-spacing: 0.14em;
       font-size: 8.5pt;
@@ -309,12 +309,12 @@ export function buildHtmlDocument(scope: ExportScope, activeChapterIndex: number
     h3 { font-size: 14.5pt; margin-top: 20px; }
     h1 em, h2 em, h3 em { font-weight: 500; font-style: italic; }
     h4 { font-family: "Instrument Sans", sans-serif; color: rgba(34,42,54,0.7); text-transform: uppercase; letter-spacing: 0.12em; font-size: 9pt; margin-top: 18px; }
-    .kicker { font-family: "Instrument Sans", sans-serif; color: #c3715f; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; margin-top: 20px; }
+    .kicker { font-family: "Instrument Sans", sans-serif; color: #fc5a5a; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; margin-top: 20px; }
     .german-sub { font-style: italic; color: rgba(34,42,54,0.7); font-size: 10.5pt; margin-top: -4px; }
     .deck { font-style: italic; border-top: 1px solid rgba(34,42,54,0.25); border-bottom: 1px solid rgba(34,42,54,0.25); padding: 10px 14px; background: #ffffff; margin: 14px 0 18px; }
     p { text-align: justify; margin: 0 0 12px; }
-    .callout { border: 1px solid rgba(34,42,54,0.25); border-left: 3px solid #c3715f; background: #ffffff; padding: 12px 16px; margin: 18px 0; }
-    .callout-title { font-family: "Instrument Sans", sans-serif; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.1em; color: #c3715f; font-weight: 600; margin-bottom: 6px; }
+    .callout { border: 1px solid rgba(34,42,54,0.25); border-left: 3px solid #fc5a5a; background: #ffffff; padding: 12px 16px; margin: 18px 0; }
+    .callout-title { font-family: "Instrument Sans", sans-serif; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.1em; color: #fc5a5a; font-weight: 600; margin-bottom: 6px; }
     .citation { color: rgba(34,42,54,0.7); font-family: "IBM Plex Mono", monospace; font-size: 8.5pt; }
     table { width: 100%; border-collapse: collapse; margin: 14px 0 22px; font-size: 9.5pt; }
     th, td { border: 1px solid rgba(34,42,54,0.25); padding: 6px 8px; text-align: left; vertical-align: top; }

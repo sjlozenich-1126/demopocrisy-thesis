@@ -171,50 +171,50 @@ export default function App() {
               Published in the format of the Hogarth Press / James Strachey Critical Apparatus
             </p>
             <p className="text-[11px] font-mono text-[#222a36]/75 tabular-nums">
-              Dataset Mean Discrepancy Score: <span className="text-[#c3715f] font-semibold">D̄ = {RESEARCH_METADATA.meanDiscrepancy}</span>/100 · 9 Case Analyses · 150 Court Filings (2021–2026)
+              Dataset Mean Discrepancy Score: <span className="text-[#fc5a5a] font-semibold">D̄ = {RESEARCH_METADATA.meanDiscrepancy}</span>/100 · 9 Case Analyses · 150 Court Filings (2021–2026)
             </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-start md:justify-end gap-x-4 gap-y-2.5 font-sans text-[12px] font-medium text-[#222a36]/75 w-full md:w-auto">
             <button
               onClick={() => setCurrentTab('frontispiece')}
-              className="hover:text-[#c3715f] border-b border-transparent hover:border-[#c3715f] transition-colors cursor-pointer"
+              className="hover:text-[#fc5a5a] border-b border-transparent hover:border-[#fc5a5a] transition-colors cursor-pointer"
             >
               Frontispiece
             </button>
             <button
               onClick={() => setCurrentTab('chapters')}
-              className="hover:text-[#c3715f] border-b border-transparent hover:border-[#c3715f] transition-colors cursor-pointer"
+              className="hover:text-[#fc5a5a] border-b border-transparent hover:border-[#fc5a5a] transition-colors cursor-pointer"
             >
               The Monograph
             </button>
             <button
               onClick={() => setCurrentTab('analysis')}
-              className="hover:text-[#c3715f] border-b border-transparent hover:border-[#c3715f] transition-colors cursor-pointer"
+              className="hover:text-[#fc5a5a] border-b border-transparent hover:border-[#fc5a5a] transition-colors cursor-pointer"
             >
               Case Analysis
             </button>
             <button
               onClick={() => setCurrentTab('filings')}
-              className="hover:text-[#c3715f] border-b border-transparent hover:border-[#c3715f] transition-colors cursor-pointer"
+              className="hover:text-[#fc5a5a] border-b border-transparent hover:border-[#fc5a5a] transition-colors cursor-pointer"
             >
               Court Filings
             </button>
             <button
               onClick={() => setCurrentTab('stratigraphy')}
-              className="hover:text-[#c3715f] border-b border-transparent hover:border-[#c3715f] transition-colors cursor-pointer"
+              className="hover:text-[#fc5a5a] border-b border-transparent hover:border-[#fc5a5a] transition-colors cursor-pointer"
             >
               Atlas
             </button>
             <button
               onClick={() => setIsPolicyOfTruthOpen(true)}
-              className="hover:text-[#c3715f] border-b border-transparent hover:border-[#c3715f] transition-colors cursor-pointer"
+              className="hover:text-[#fc5a5a] border-b border-transparent hover:border-[#fc5a5a] transition-colors cursor-pointer"
             >
               Policy of Truth (#ABD822)
             </button>
             <button
               onClick={() => setIsPrintModalOpen(true)}
-              className="hover:text-[#c3715f] border-b border-transparent hover:border-[#c3715f] transition-colors cursor-pointer"
+              className="hover:text-[#fc5a5a] border-b border-transparent hover:border-[#fc5a5a] transition-colors cursor-pointer"
             >
               Print / Export
             </button>

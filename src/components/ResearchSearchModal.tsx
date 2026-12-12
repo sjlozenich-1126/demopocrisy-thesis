@@ -232,7 +232,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
       <div className="bg-[#ffffff] border border-[#222a36] w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden font-serif text-[#222a36]">
         {/* Search Header Bar */}
         <div className="p-3.5 sm:p-5 border-b border-[#222a36] bg-[#ffffff] flex items-center gap-2.5 sm:gap-3 min-w-0">
-          <Search className="w-5 h-5 text-[#c3715f] shrink-0" />
+          <Search className="w-5 h-5 text-[#fc5a5a] shrink-0" />
           <input
             type="text"
             value={searchQuery}
@@ -294,7 +294,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
 
         {/* Suggested Quick Concordance Tags */}
         <div className="px-4 sm:px-5 py-2.5 border-b border-[#222a36]/25 bg-[#ffffff] overflow-x-auto whitespace-nowrap text-xs text-[#222a36]/75 flex items-center gap-2">
-          <span className="font-sans font-semibold text-[10px] uppercase tracking-[0.12em] text-[#c3715f]">
+          <span className="font-sans font-semibold text-[10px] uppercase tracking-[0.12em] text-[#fc5a5a]">
             Concordance Index:
           </span>
           {CONCORDANCE_TERMS.slice(0, 6).map((term) => (
@@ -318,7 +318,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
           {results.length === 0 ? (
             <div className="text-center py-12 text-[#222a36]/70 font-serif">
               <p className="text-base italic">No archival entries matched your research parameters.</p>
-              <p className="text-xs mt-1 text-[#c3715f]">
+              <p className="text-xs mt-1 text-[#fc5a5a]">
                 Try searching for &quot;Competency&quot;, &quot;Harborview&quot;, &quot;CAD&quot;, &quot;Sell&quot;, or &quot;Discrepancy&quot;.
               </p>
             </div>
@@ -336,7 +336,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
                   <span className="text-[11px] font-sans text-[#222a36]/70">{item.source}</span>
                 </div>
 
-                <h4 className="font-display text-lg sm:text-xl font-medium text-[#222a36] group-hover:text-[#c3715f] transition-colors mb-1.5 leading-snug">
+                <h4 className="font-display text-lg sm:text-xl font-medium text-[#222a36] group-hover:text-[#fc5a5a] transition-colors mb-1.5 leading-snug">
                   {renderDemopocrisy(item.title)}
                 </h4>
 
@@ -347,7 +347,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
                 <div className="mt-3 pt-2 border-t border-[#222a36]/20 flex items-center justify-between text-xs text-[#222a36]/70">
                   <span className="group-hover:text-[#222a36] flex items-center gap-1 font-sans text-[11px] uppercase tracking-[0.08em] font-medium">
                     <span>Inspect Entry in Text</span>
-                    <ArrowRight className="w-3 h-3 text-[#c3715f]" />
+                    <ArrowRight className="w-3 h-3 text-[#fc5a5a]" />
                   </span>
 
                   <button
@@ -358,7 +358,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
                         `Shane J. Lozenich, "${item.title}", in Demopocrisy: The Comprehensive and Coherent Edition of the Forensic, Systemic, and Psychoanalytic Works Volume I (2026).`
                       );
                     }}
-                    className="p-1 text-[#222a36] hover:text-[#c3715f] flex items-center gap-1 font-mono text-[11px] cursor-pointer"
+                    className="p-1 text-[#222a36] hover:text-[#fc5a5a] flex items-center gap-1 font-mono text-[11px] cursor-pointer"
                     title="Copy Bluebook/Chicago Citation"
                   >
                     {copiedCitationIndex === item.id ? (
@@ -387,7 +387,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="w-full sm:w-auto px-4 py-1.5 bg-[#222a36] text-[#ffffff] font-sans text-[11px] uppercase tracking-[0.1em] hover:bg-[#c3715f] transition-colors shrink-0 cursor-pointer"
+            className="w-full sm:w-auto px-4 py-1.5 bg-[#222a36] text-[#ffffff] font-sans text-[11px] uppercase tracking-[0.1em] hover:bg-[#fc5a5a] transition-colors shrink-0 cursor-pointer"
           >
             Close Search
           </button>

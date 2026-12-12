@@ -184,7 +184,7 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
               <p className="text-xs sm:text-sm text-[#222a36] font-medium mb-1.5 leading-snug">
                 {item.mechanism}
               </p>
-              <div className="text-xs font-mono text-[#c3715f] mb-1">
+              <div className="text-xs font-mono text-[#fc5a5a] mb-1">
                 {item.precedent}
               </div>
               <p className="text-xs text-[#222a36]/75 leading-relaxed">{item.holding}</p>
@@ -195,7 +195,7 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
         {/* Right: Sell v. United States 4-Prong Simulator */}
         <aside className="lg:col-span-5 min-w-0 bg-[#ffffff] border border-[#222a36] p-4 sm:p-5 space-y-4">
           <div className="border-b border-[#222a36]/25 pb-3">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#c3715f] font-semibold block mb-1">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#fc5a5a] font-semibold block mb-1">
               Sell v. United States, 539 U.S. 166 (2003)
             </span>
             <h4 className="font-display text-2xl font-medium text-[#222a36]">
@@ -209,7 +209,7 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
               onClick={() => setSellMode('actual')}
               className={`flex-1 min-w-[140px] px-2.5 py-2 border font-sans text-[10px] uppercase tracking-[0.08em] cursor-pointer transition-colors ${
                 sellMode === 'actual'
-                  ? 'bg-[#c3715f] border-[#222a36] text-[#ffffff] font-semibold'
+                  ? 'bg-[#fc5a5a] border-[#222a36] text-[#ffffff] font-semibold'
                   : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36] hover:border-[#222a36]'
               }`}
             >
@@ -234,7 +234,7 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
                 key={p.num}
                 className={`p-3 border text-xs ${
                   sellMode === 'actual'
-                    ? 'border-[#c3715f]/40 bg-[#c3715f]/[0.06]'
+                    ? 'border-[#fc5a5a]/40 bg-[#fc5a5a]/[0.06]'
                     : 'border-[#222a36] bg-[#9cc4ff]/20'
                 }`}
               >
@@ -244,7 +244,7 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
                   </span>
                   <span
                     className={`font-sans text-[10px] uppercase tracking-[0.08em] font-bold ${
-                      sellMode === 'actual' ? 'text-[#c3715f]' : 'text-[#222a36]'
+                      sellMode === 'actual' ? 'text-[#fc5a5a]' : 'text-[#222a36]'
                     }`}
                   >
                     {sellMode === 'actual' ? 'VIOLATED' : 'MANDATORY FINDING'}

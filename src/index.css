@@ -135,14 +135,14 @@
   --font-sans: "Instrument Sans", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  /* Editorial Broadsheet Palette: #edece8 Ground, #ffffff Lifted Paper, #222a36 Ink & Rules, Accents #c3715f & #9cc4ff */
+  /* Editorial Broadsheet Palette: #edece8 Ground, #ffffff Lifted Paper, #222a36 Ink & Rules, Accents #fc5a5a & #9cc4ff */
   --color-canvas: #edece8;
   --color-paper: #edece8;
   --color-paper-lifted: #ffffff;
   --color-ink: #222a36;
   --color-rule: #222a36;
   --color-accent-blue: #9cc4ff;
-  --color-accent-terracotta: #c3715f;
+  --color-accent-terracotta: #fc5a5a;
 }
 
 /* Archival broadsheet typography: Rhymes/STIX Two Text for prose, Freight Display for titles & headings */
@@ -178,7 +178,7 @@ h4 em,
   padding-top: 4px;
   padding-right: 9px;
   padding-bottom: 2px;
-  color: #c3715f;
+  color: #fc5a5a;
   font-weight: 500;
 }
 
@@ -202,7 +202,7 @@ h4 em,
   background-repeat: repeat-x;
 }
 
-/* Scrollbar aligned with #edece8 / #222a36 / #c3715f */
+/* Scrollbar aligned with #edece8 / #222a36 / #fc5a5a */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -215,7 +215,7 @@ h4 em,
   background: rgba(34, 42, 54, 0.35);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c3715f;
+  background: #fc5a5a;
 }
 
 /* Clean archival print formatting */

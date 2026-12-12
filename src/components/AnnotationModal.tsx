@@ -27,8 +27,8 @@ export const AnnotationModal: React.FC<AnnotationModalProps> = ({
         </button>
 
         <div className="flex flex-wrap items-center gap-2 text-[10.5px] font-sans uppercase tracking-[0.12em] text-[#222a36]/70 font-semibold mb-2 pr-8">
-          <Bookmark className="w-3.5 h-3.5 text-[#c3715f]" />
-          <span className="text-[#c3715f]">{annotation.author}</span>
+          <Bookmark className="w-3.5 h-3.5 text-[#fc5a5a]" />
+          <span className="text-[#fc5a5a]">{annotation.author}</span>
           {annotation.pageRef && <span className="font-mono text-[#222a36]/70">· {annotation.pageRef}</span>}
         </div>
 
@@ -36,7 +36,7 @@ export const AnnotationModal: React.FC<AnnotationModalProps> = ({
           “{renderDemopocrisy(annotation.anchorText)}”
         </h3>
 
-        <div className="p-4 bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#c3715f] text-sm text-[#222a36] leading-relaxed mb-6 text-left sm:text-justify">
+        <div className="p-4 bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#fc5a5a] text-sm text-[#222a36] leading-relaxed mb-6 text-left sm:text-justify">
           {renderDemopocrisy(annotation.note)}
         </div>
 
@@ -44,7 +44,7 @@ export const AnnotationModal: React.FC<AnnotationModalProps> = ({
           <span className="italic">Comprehensive &amp; Coherent Edition · Vol. I Apparatus · Type: {annotation.type}</span>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 bg-[#222a36] text-[#ffffff] font-sans text-[11px] uppercase tracking-[0.1em] hover:bg-[#c3715f] transition-colors cursor-pointer"
+            className="px-4 py-1.5 bg-[#222a36] text-[#ffffff] font-sans text-[11px] uppercase tracking-[0.1em] hover:bg-[#fc5a5a] transition-colors cursor-pointer"
           >
             Dismiss
           </button>

@@ -69,7 +69,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
     <div className="max-w-7xl mx-auto py-6 sm:py-10 px-4 sm:px-6 font-serif text-[#222a36]">
       {/* Title */}
       <div className="border-b border-[#222a36] pb-6 mb-8">
-        <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#c3715f] font-semibold mb-2">
+        <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#fc5a5a] font-semibold mb-2">
           Critical Apparatus · Volume I Reference Section
         </p>
         <h1 className="text-[32px] sm:text-[42px] lg:text-[46px] font-display text-[#222a36] font-medium tracking-[-0.02em] leading-[1.08] mb-3">
@@ -149,7 +149,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
               <div className="pt-3 border-t border-[#222a36]/20 flex items-center justify-between text-xs">
                 <button
                   onClick={() => onSelectTermQuery(item.term)}
-                  className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#c3715f] hover:text-[#222a36] underline underline-offset-4 font-medium cursor-pointer"
+                  className="font-sans text-[11px] uppercase tracking-[0.06em] text-[#fc5a5a] hover:text-[#222a36] underline underline-offset-4 font-medium cursor-pointer"
                 >
                   Locate all passages in text →
                 </button>
@@ -190,7 +190,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
                 </span>
                 <button
                   onClick={() => handleCopyCitation(pr.caseName, `${pr.caseName}, ${pr.citation}`)}
-                  className="flex items-center gap-1 font-sans text-[11px] uppercase tracking-[0.06em] text-[#222a36] hover:text-[#c3715f] cursor-pointer font-medium"
+                  className="flex items-center gap-1 font-sans text-[11px] uppercase tracking-[0.06em] text-[#222a36] hover:text-[#fc5a5a] cursor-pointer font-medium"
                 >
                   {copiedCite === pr.caseName ? (
                     <>
@@ -199,7 +199,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 text-[#c3715f]" />
+                      <Copy className="w-3.5 h-3.5 text-[#fc5a5a]" />
                       <span>Copy Citation</span>
                     </>
                   )}
@@ -229,7 +229,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
                 className="p-4 sm:p-6 border border-[#222a36]/25 border-t-[2px] border-t-[#222a36] bg-[#ffffff] space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#222a36]/25 pb-2">
-                  <span className="text-[11px] font-mono font-bold text-[#c3715f]">
+                  <span className="text-[11px] font-mono font-bold text-[#fc5a5a]">
                     DIRECTIVE {ref.num} OF 5
                   </span>
                   <span className="text-xs font-serif italic text-[#222a36]/70">
@@ -246,7 +246,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
                 </p>
 
                 <div className="p-3 bg-[#edece8] border border-[#222a36]/25 text-xs text-[#222a36]">
-                  <strong className="text-[#c3715f]">Targeted Case Breakdown:</strong> {ref.addressedFailure}
+                  <strong className="text-[#fc5a5a]">Targeted Case Breakdown:</strong> {ref.addressedFailure}
                 </div>
               </div>
             ))}

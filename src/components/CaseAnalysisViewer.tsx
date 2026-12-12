@@ -93,7 +93,7 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
             </>
           ) : (
             <>
-              <Copy className="w-3.5 h-3.5 text-[#c3715f]" />
+              <Copy className="w-3.5 h-3.5 text-[#fc5a5a]" />
               <span className="hidden sm:inline">Cite Dossier</span>
             </>
           )}
@@ -124,7 +124,7 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
               <div className="text-[11px] font-sans uppercase tracking-[0.11em] text-[#222a36]/70 font-medium">
                 {dossier.jurisdiction} · <span className="text-[#222a36]">{dossier.statusBadge}</span>
               </div>
-              <span className="px-2.5 py-0.5 text-[11px] font-mono font-semibold text-[#c3715f] bg-[#9cc4ff]/35 border border-[#222a36]/40 tabular-nums">
+              <span className="px-2.5 py-0.5 text-[11px] font-mono font-semibold text-[#fc5a5a] bg-[#9cc4ff]/35 border border-[#222a36]/40 tabular-nums">
                 D = {dossier.discrepancyScore}/100
               </span>
             </div>
@@ -154,7 +154,7 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
                 <span className="sm:col-span-4 font-sans text-[11px] uppercase tracking-[0.07em] text-[#222a36]/70 font-medium">
                   Discrepancy Score
                 </span>
-                <span className="sm:col-span-8 font-mono font-semibold text-[#c3715f] tabular-nums">
+                <span className="sm:col-span-8 font-mono font-semibold text-[#fc5a5a] tabular-nums">
                   D = {dossier.discrepancyScore} / 100
                 </span>
               </div>
@@ -202,7 +202,7 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
                 <span className="sm:col-span-4 font-sans text-[11px] uppercase tracking-[0.07em] text-[#222a36]/70 font-medium">
                   Final Disposition
                 </span>
-                <span className="sm:col-span-8 font-medium text-[#c3715f]">
+                <span className="sm:col-span-8 font-medium text-[#fc5a5a]">
                   {dossier.finalDisposition}
                 </span>
               </div>
@@ -232,7 +232,7 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
               <h2 className="text-xl sm:text-2xl font-display text-[#222a36] font-medium tracking-tight">
                 Systemic Audit: Pipeline, Governing Federal Precedents &amp; Statutory Reforms
               </h2>
-              <span className="font-mono text-[11px] font-semibold text-[#c3715f] tabular-nums">
+              <span className="font-mono text-[11px] font-semibold text-[#fc5a5a] tabular-nums">
                 D = {dossier.discrepancyScore}/100
               </span>
             </div>
@@ -250,7 +250,7 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
                         {stage}
                       </span>
                       {idx < pipelineStages.length - 1 && (
-                        <span className="text-[#c3715f] font-bold">→</span>
+                        <span className="text-[#fc5a5a] font-bold">→</span>
                       )}
                     </React.Fragment>
                   ))}
@@ -260,14 +260,14 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {/* Governing Federal Precedents */}
-              <div className="bg-[#ffffff] border border-[#222a36]/25 border-t-2 border-t-[#c3715f] p-4">
-                <span className="block font-sans text-[10.5px] uppercase tracking-[0.09em] text-[#c3715f] font-semibold mb-2.5">
+              <div className="bg-[#ffffff] border border-[#222a36]/25 border-t-2 border-t-[#fc5a5a] p-4">
+                <span className="block font-sans text-[10.5px] uppercase tracking-[0.09em] text-[#fc5a5a] font-semibold mb-2.5">
                   Governing Federal Precedents
                 </span>
                 <ul className="space-y-2 text-xs sm:text-sm font-serif text-[#222a36]">
                   {dossier.governingFederalPrecedents.map((prec, idx) => (
                     <li key={idx} className="flex items-start gap-2 leading-relaxed">
-                      <span className="font-mono text-[10.5px] text-[#c3715f] font-semibold mt-0.5 shrink-0 tabular-nums">
+                      <span className="font-mono text-[10.5px] text-[#fc5a5a] font-semibold mt-0.5 shrink-0 tabular-nums">
                         [{idx + 1}]
                       </span>
                       <span>{prec}</span>
@@ -314,7 +314,7 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
                     className="border border-[#222a36]/25 border-l-[3px] border-l-[#222a36] bg-[#edece8]/70 p-3.5 sm:p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                      <span className="font-mono text-xs font-semibold text-[#c3715f] tabular-nums">
+                      <span className="font-mono text-xs font-semibold text-[#fc5a5a] tabular-nums">
                         [{evt.timestamp}]
                       </span>
                       <span className="font-sans text-[10.5px] uppercase tracking-[0.08em] text-[#222a36]/70 font-medium">
@@ -340,7 +340,7 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
                 {dossier.narrativeSections.map((sec, sIdx) => (
                   <div key={sIdx} className="space-y-4">
                     <h3 className="text-xl sm:text-2xl font-display text-[#222a36] font-medium border-b border-[#222a36]/25 pb-1.5 leading-snug">
-                      <span className="font-mono text-xs text-[#c3715f] mr-2">
+                      <span className="font-mono text-xs text-[#fc5a5a] mr-2">
                         {sec.number}.
                       </span>
                       {sec.title}
@@ -375,7 +375,7 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
                     className="p-3.5 border border-[#222a36]/25 bg-[#edece8]/70 text-sm font-serif"
                   >
                     <div className="font-semibold text-[#222a36] mb-1 break-words">
-                      <span className="font-mono text-xs text-[#c3715f] mr-2 tabular-nums">
+                      <span className="font-mono text-xs text-[#fc5a5a] mr-2 tabular-nums">
                         [{cit.index}]
                       </span>
                       {cit.authority}
@@ -390,9 +390,9 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
           )}
 
           {/* Cross-Link to Dedicated Court Filings Page */}
-          <div className="no-print mt-10 p-4 sm:p-5 border border-[#222a36]/30 border-l-[3px] border-l-[#c3715f] bg-[#edece8] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="no-print mt-10 p-4 sm:p-5 border border-[#222a36]/30 border-l-[3px] border-l-[#fc5a5a] bg-[#edece8] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="min-w-0">
-              <span className="block font-sans text-[10.5px] uppercase tracking-[0.09em] text-[#c3715f] font-semibold">
+              <span className="block font-sans text-[10.5px] uppercase tracking-[0.09em] text-[#fc5a5a] font-semibold">
                 Primary Documentary Record
               </span>
               <div className="font-display text-xl font-medium text-[#222a36]">
@@ -405,7 +405,7 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
             <button
               type="button"
               onClick={() => onOpenFilingsForDocket(dossier.caseKey)}
-              className="px-4 py-2 bg-[#222a36] hover:bg-[#c3715f] text-[#ffffff] font-sans text-[11px] uppercase tracking-[0.08em] font-medium flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors"
+              className="px-4 py-2 bg-[#222a36] hover:bg-[#fc5a5a] text-[#ffffff] font-sans text-[11px] uppercase tracking-[0.08em] font-medium flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors"
             >
               <FolderOpen className="w-3.5 h-3.5" />
               <span>View Docket Filings</span>
@@ -462,10 +462,10 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
             <div className="border border-[#222a36]/25 border-t-[2px] border-t-[#222a36] bg-[#ffffff] p-4 sm:p-5">
               <div className="flex items-center justify-between border-b border-[#222a36]/25 pb-2.5 mb-4">
                 <h3 className="text-[11px] uppercase tracking-[0.11em] font-sans font-semibold text-[#222a36] flex items-center gap-2">
-                  <Scale className="w-3.5 h-3.5 text-[#c3715f]" />
+                  <Scale className="w-3.5 h-3.5 text-[#fc5a5a]" />
                   <span>Dossier Apparatus</span>
                 </h3>
-                <span className="text-[11px] font-mono text-[#c3715f] font-semibold tabular-nums">
+                <span className="text-[11px] font-mono text-[#fc5a5a] font-semibold tabular-nums">
                   D = {dossier.discrepancyScore}/100
                 </span>
               </div>
@@ -488,7 +488,7 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
                   </span>
                 </div>
                 <div className="p-2.5">
-                  <span className="block text-xl font-display font-medium text-[#c3715f] tabular-nums">
+                  <span className="block text-xl font-display font-medium text-[#fc5a5a] tabular-nums">
                     {matchingFilings.length}
                   </span>
                   <span className="text-[9.5px] font-sans uppercase tracking-[0.07em] text-[#222a36]/70">
@@ -514,7 +514,7 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
                         className="w-full text-left p-2.5 border border-[#222a36]/25 bg-[#edece8]/70 hover:border-[#222a36] text-xs font-serif transition-colors cursor-pointer flex items-start justify-between gap-2"
                       >
                         <div className="min-w-0">
-                          <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#c3715f] font-semibold block">
+                          <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fc5a5a] font-semibold block">
                             Ch. {chap.romanNumeral}
                           </span>
                           <span className="text-[#222a36] font-medium">
@@ -537,7 +537,7 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenFilingsForDocket(dossier.caseKey)}
-                    className="text-[11px] font-sans font-medium text-[#c3715f] hover:underline cursor-pointer"
+                    className="text-[11px] font-sans font-medium text-[#fc5a5a] hover:underline cursor-pointer"
                   >
                     See All →
                   </button>
@@ -550,7 +550,7 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
                       href={doc.directUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-start justify-between gap-2 p-2 border border-[#222a36]/25 bg-[#edece8]/60 hover:border-[#222a36] text-xs font-serif text-[#222a36] hover:text-[#c3715f] transition-colors"
+                      className="flex items-start justify-between gap-2 p-2 border border-[#222a36]/25 bg-[#edece8]/60 hover:border-[#222a36] text-xs font-serif text-[#222a36] hover:text-[#fc5a5a] transition-colors"
                     >
                       <span className="line-clamp-2 leading-snug">
                         {doc.documentName}
@@ -565,7 +565,7 @@ export const CaseAnalysisViewer: React.FC<CaseAnalysisViewerProps> = ({
             {/* Chronological Context Box */}
             <div className="border border-[#222a36]/25 bg-[#ffffff] p-4 text-xs font-serif text-[#222a36]/75">
               <div className="flex items-center gap-1.5 font-sans text-[10.5px] uppercase tracking-[0.08em] font-semibold text-[#222a36] mb-1">
-                <Clock className="w-3.5 h-3.5 text-[#c3715f]" />
+                <Clock className="w-3.5 h-3.5 text-[#fc5a5a]" />
                 <span>Chronological Case Sequence</span>
               </div>
               <p className="leading-relaxed">

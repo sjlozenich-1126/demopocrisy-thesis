@@ -171,7 +171,7 @@ const NETWORK_EDGES: NetworkEdge[] = [
 function getNodeColor(type: NodeType): string {
   if (type === 'Case') return '#222a36';
   if (type === 'Agency') return '#9cc4ff';
-  if (type === 'Failure Mode') return '#c3715f';
+  if (type === 'Failure Mode') return '#fc5a5a';
   if (type === 'Reform') return '#4b5563';
   return '#7c8696';
 }
@@ -364,7 +364,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
       .attr('fill', 'none')
       .attr('stroke', (d) => {
         const active = selectedNodeId && (d.source.id === selectedNodeId || d.target.id === selectedNodeId);
-        return active ? '#c3715f' : 'rgba(34, 42, 54, 0.22)';
+        return active ? '#fc5a5a' : 'rgba(34, 42, 54, 0.22)';
       })
       .attr('stroke-width', (d) => {
         const active = selectedNodeId && (d.source.id === selectedNodeId || d.target.id === selectedNodeId);
@@ -395,7 +395,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
       })
       .attr('fill', (d) => getNodeColor(d.type))
       .attr('stroke', (d) => {
-        if (d.id === selectedNodeId) return '#c3715f';
+        if (d.id === selectedNodeId) return '#fc5a5a';
         return d.type === 'Agency' ? '#222a36' : '#ffffff';
       })
       .attr('stroke-width', (d) => (d.id === selectedNodeId ? 3 : d.type === 'Agency' ? 1.25 : 1.5))
@@ -503,7 +503,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
 
   const badgeStyle =
     inspectedNode.type === 'Failure Mode'
-      ? 'bg-[#c3715f]/15 text-[#c3715f] border-[#c3715f]/40'
+      ? 'bg-[#fc5a5a]/15 text-[#fc5a5a] border-[#fc5a5a]/40'
       : inspectedNode.type === 'Agency'
       ? 'bg-[#9cc4ff] text-[#222a36] border-[#222a36]'
       : inspectedNode.type === 'Reform'
@@ -626,7 +626,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
               <span className="inline-block w-2.5 h-2.5 bg-[#9cc4ff] border border-[#222a36]" />
               Agencies (18)
             </span>
-            <span><strong style={{ color: '#c3715f' }}>▲</strong> Failure Modes (19)</span>
+            <span><strong style={{ color: '#fc5a5a' }}>▲</strong> Failure Modes (19)</span>
             <span><strong style={{ color: '#4b5563' }}>⬢</strong> Reforms (10)</span>
             <span><strong style={{ color: '#7c8696' }}>◆</strong> Anchors (3)</span>
           </div>
@@ -687,7 +687,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
                         <strong>{isOut ? '→' : '←'} {other.short}</strong>{' '}
                         <span className="text-[#222a36]/70">({other.type})</span>
                       </span>
-                      <span className="font-mono text-[9.5px] uppercase px-1.5 py-0.5 bg-[#c3715f]/10 text-[#c3715f] border border-[#c3715f]/30 shrink-0">
+                      <span className="font-mono text-[9.5px] uppercase px-1.5 py-0.5 bg-[#fc5a5a]/10 text-[#fc5a5a] border border-[#fc5a5a]/30 shrink-0">
                         {e.rel}
                       </span>
                     </button>
