@@ -88,7 +88,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col font-serif bg-[#ecece7] text-[#010101] transition-colors selection:bg-[#9cc4ff]/45">
+    <div className="min-h-screen flex flex-col font-serif bg-[#edece8] text-[#222a36] transition-colors selection:bg-[#9cc4ff]/45">
       {/* Top Navigation Bar */}
       <Header
         currentTab={currentTab}
@@ -161,60 +161,60 @@ export default function App() {
       </main>
 
       {/* Archival Broadsheet Footer */}
-      <footer className="no-print border-t-[2px] border-[#010101] bg-[#fbfbf9] py-8 sm:py-10 px-4 sm:px-8 text-xs font-serif text-[#010101]/75">
+      <footer className="no-print border-t-[2px] border-[#222a36] bg-[#ffffff] py-8 sm:py-10 px-4 sm:px-8 text-xs font-serif text-[#222a36]/75">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-1.5 text-left w-full md:w-auto">
-            <p className="font-sans font-semibold text-[9.5px] sm:text-[10px] tracking-[0.06em] uppercase text-[#010101] leading-snug">
+            <p className="font-sans font-semibold text-[9.5px] sm:text-[10px] tracking-[0.06em] uppercase text-[#222a36] leading-snug">
               {RESEARCH_METADATA.editionTitle} Volume I
             </p>
-            <p className="text-[12px] italic text-[#010101]/70">
+            <p className="text-[12px] italic text-[#222a36]/70">
               Published in the format of the Hogarth Press / James Strachey Critical Apparatus
             </p>
-            <p className="text-[11px] font-mono text-[#010101]/75 tabular-nums">
-              Dataset Mean Discrepancy Score: <span className="text-[#f3300e] font-semibold">D̄ = {RESEARCH_METADATA.meanDiscrepancy}</span>/100 · 9 Case Analyses · 150 Court Filings (2021–2026)
+            <p className="text-[11px] font-mono text-[#222a36]/75 tabular-nums">
+              Dataset Mean Discrepancy Score: <span className="text-[#c3715f] font-semibold">D̄ = {RESEARCH_METADATA.meanDiscrepancy}</span>/100 · 9 Case Analyses · 150 Court Filings (2021–2026)
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-start md:justify-end gap-x-4 gap-y-2.5 font-sans text-[12px] font-medium text-[#010101]/75 w-full md:w-auto">
+          <div className="flex flex-wrap items-center justify-start md:justify-end gap-x-4 gap-y-2.5 font-sans text-[12px] font-medium text-[#222a36]/75 w-full md:w-auto">
             <button
               onClick={() => setCurrentTab('frontispiece')}
-              className="hover:text-[#4f1117] border-b border-transparent hover:border-[#4f1117] transition-colors cursor-pointer"
+              className="hover:text-[#c3715f] border-b border-transparent hover:border-[#c3715f] transition-colors cursor-pointer"
             >
               Frontispiece
             </button>
             <button
               onClick={() => setCurrentTab('chapters')}
-              className="hover:text-[#4f1117] border-b border-transparent hover:border-[#4f1117] transition-colors cursor-pointer"
+              className="hover:text-[#c3715f] border-b border-transparent hover:border-[#c3715f] transition-colors cursor-pointer"
             >
               The Monograph
             </button>
             <button
               onClick={() => setCurrentTab('analysis')}
-              className="hover:text-[#4f1117] border-b border-transparent hover:border-[#4f1117] transition-colors cursor-pointer"
+              className="hover:text-[#c3715f] border-b border-transparent hover:border-[#c3715f] transition-colors cursor-pointer"
             >
               Case Analysis
             </button>
             <button
               onClick={() => setCurrentTab('filings')}
-              className="hover:text-[#4f1117] border-b border-transparent hover:border-[#4f1117] transition-colors cursor-pointer"
+              className="hover:text-[#c3715f] border-b border-transparent hover:border-[#c3715f] transition-colors cursor-pointer"
             >
               Court Filings
             </button>
             <button
               onClick={() => setCurrentTab('stratigraphy')}
-              className="hover:text-[#4f1117] border-b border-transparent hover:border-[#4f1117] transition-colors cursor-pointer"
+              className="hover:text-[#c3715f] border-b border-transparent hover:border-[#c3715f] transition-colors cursor-pointer"
             >
               Atlas
             </button>
             <button
               onClick={() => setIsPolicyOfTruthOpen(true)}
-              className="hover:text-[#4f1117] border-b border-transparent hover:border-[#4f1117] transition-colors cursor-pointer"
+              className="hover:text-[#c3715f] border-b border-transparent hover:border-[#c3715f] transition-colors cursor-pointer"
             >
               Policy of Truth (#ABD822)
             </button>
             <button
               onClick={() => setIsPrintModalOpen(true)}
-              className="hover:text-[#4f1117] border-b border-transparent hover:border-[#4f1117] transition-colors cursor-pointer"
+              className="hover:text-[#c3715f] border-b border-transparent hover:border-[#c3715f] transition-colors cursor-pointer"
             >
               Print / Export
             </button>

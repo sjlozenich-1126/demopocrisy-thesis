@@ -55,34 +55,107 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Freight Display";
+  src:
+    local("Freight Display"),
+    local("FreightDisplay"),
+    local("Freight Display Pro"),
+    local("FreightDisplayPro-Book"),
+    local("Freight Display Book");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Freight Display";
+  src:
+    local("Freight Display Italic"),
+    local("FreightDisplay-Italic"),
+    local("Freight Display Pro Book Italic"),
+    local("FreightDisplayPro-BookItalic"),
+    local("Freight Display Book Italic");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Freight Display";
+  src:
+    local("Freight Display Medium"),
+    local("FreightDisplay-Medium"),
+    local("Freight Display Pro Medium"),
+    local("FreightDisplayPro-Medium");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Freight Display";
+  src:
+    local("Freight Display Medium Italic"),
+    local("FreightDisplay-MediumItalic"),
+    local("Freight Display Pro Medium Italic"),
+    local("FreightDisplayPro-MediumItalic");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Freight Display";
+  src:
+    local("Freight Display SemiBold"),
+    local("FreightDisplay-SemiBold"),
+    local("Freight Display Pro SemiBold"),
+    local("FreightDisplayPro-SemiBold");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Freight Display";
+  src:
+    local("Freight Display SemiBold Italic"),
+    local("FreightDisplay-SemiBoldItalic"),
+    local("Freight Display Pro SemiBold Italic"),
+    local("FreightDisplayPro-SemiBoldItalic");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
 @theme {
   --font-serif: "Rhymes", "STIX Two Text", Georgia, serif;
-  --font-display: "Rhymes", "STIX Two Text", Georgia, serif;
+  --font-display: "Freight Display", "Playfair Display", Georgia, serif;
   --font-sans: "Instrument Sans", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  /* Editorial Broadsheet Palette: #ecece7 Ground, #fbfbf9 Lifted Paper, #010101 Ink & Rules, Accents #9cc4ff / #4f1117 / #f3300e */
-  --color-canvas: #ecece7;
-  --color-paper: #ecece7;
-  --color-paper-lifted: #fbfbf9;
-  --color-ink: #010101;
-  --color-rule: #010101;
+  /* Editorial Broadsheet Palette: #edece8 Ground, #ffffff Lifted Paper, #222a36 Ink & Rules, Accents #c3715f & #9cc4ff */
+  --color-canvas: #edece8;
+  --color-paper: #edece8;
+  --color-paper-lifted: #ffffff;
+  --color-ink: #222a36;
+  --color-rule: #222a36;
   --color-accent-blue: #9cc4ff;
-  --color-accent-burgundy: #4f1117;
-  --color-accent-vermilion: #f3300e;
+  --color-accent-terracotta: #c3715f;
 }
 
-/* Archival broadsheet typography: Rhymes Regular (400) for prose, Rhymes Medium (500) + Medium Italic for titles */
+/* Archival broadsheet typography: Rhymes/STIX Two Text for prose, Freight Display for titles & headings */
 body {
   font-family: var(--font-serif);
   font-weight: 400;
-  background-color: #ecece7;
-  color: #010101;
+  background-color: #edece8;
+  color: #222a36;
   overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  color: #010101;
+  color: #222a36;
   font-family: var(--font-display);
   font-weight: 500;
 }
@@ -100,18 +173,18 @@ h4 em,
 .drop-cap::first-letter {
   float: left;
   font-family: var(--font-display);
-  font-size: 3.65rem;
+  font-size: 3.75rem;
   line-height: 0.84;
   padding-top: 4px;
   padding-right: 9px;
   padding-bottom: 2px;
-  color: #4f1117;
+  color: #c3715f;
   font-weight: 500;
 }
 
 @media (max-width: 639px) {
   .drop-cap::first-letter {
-    font-size: 2.75rem;
+    font-size: 2.85rem;
     padding-top: 2px;
     padding-right: 6px;
   }
@@ -123,26 +196,26 @@ h4 em,
 
 /* Dotted broadsheet table-of-contents leader */
 .toc-leader {
-  background-image: radial-gradient(circle, rgba(1, 1, 1, 0.38) 0.85px, transparent 0.85px);
+  background-image: radial-gradient(circle, rgba(34, 42, 54, 0.35) 0.85px, transparent 0.85px);
   background-position: 0 calc(100% - 4px);
   background-size: 6px 2px;
   background-repeat: repeat-x;
 }
 
-/* Scrollbar aligned with #ecece7 / #010101 / #4f1117 */
+/* Scrollbar aligned with #edece8 / #222a36 / #c3715f */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #ecece7;
-  border-left: 1px solid #010101;
+  background: #edece8;
+  border-left: 1px solid #222a36;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(1, 1, 1, 0.35);
+  background: rgba(34, 42, 54, 0.35);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #4f1117;
+  background: #c3715f;
 }
 
 /* Clean archival print formatting */
@@ -155,7 +228,7 @@ h4 em,
   body {
     background: #ffffff !important;
     background-image: none !important;
-    color: #010101 !important;
+    color: #222a36 !important;
     font-size: 11pt !important;
   }
 
@@ -164,7 +237,7 @@ h4 em,
   }
 
   h1, h2, h3, h4, h5, h6 {
-    color: #010101 !important;
+    color: #222a36 !important;
     font-weight: 500 !important;
     break-after: avoid;
   }

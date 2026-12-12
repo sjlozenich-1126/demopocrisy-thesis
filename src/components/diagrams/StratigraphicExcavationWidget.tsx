@@ -17,7 +17,7 @@ interface StratumData {
 const STRATA_CONTENT: Record<StratumKey, StratumData> = {
   surface: {
     badge: 'Tier 01 · Surface Layer (Crust)',
-    badgeStyle: 'bg-[#ecece7] text-[#010101] border-[#010101]/35',
+    badgeStyle: 'bg-[#edece8] text-[#222a36] border-[#222a36]/35',
     mods: 'Modules 01, 02, 05, 06',
     title: 'The Headline, News Events & Environmental Context',
     desc: 'Anchors each legal docket to real-world news events, political triggers, and institutional culture at the exact moment of intervention. Employs Forensic Reconstruction and Contextual Motive Analysis to prevent viewing an arrest or eviction in a bureaucratic vacuum.',
@@ -36,7 +36,7 @@ const STRATA_CONTENT: Record<StratumKey, StratumData> = {
   },
   intermediate: {
     badge: 'Tier 02 · Intermediate Stratum (Mantle)',
-    badgeStyle: 'bg-[#9cc4ff]/40 text-[#010101] border-[#010101]',
+    badgeStyle: 'bg-[#9cc4ff]/40 text-[#222a36] border-[#222a36]',
     mods: 'Modules 03, 04, 07, 08',
     title: 'Anomalies, Procedural Silence & Due Process Bypass',
     desc: 'Isolates the collision zone where due process collapses—documenting missing complaints, cancelled hearings, in absentia orders, unproduced discovery, and the Dual-Memory divergence between public web portals and internal County Clerk dockets.',
@@ -55,7 +55,7 @@ const STRATA_CONTENT: Record<StratumKey, StratumData> = {
   },
   core: {
     badge: 'Tier 03 · Core Stratum (Bedrock)',
-    badgeStyle: 'bg-[#4f1117]/10 text-[#4f1117] border-[#4f1117]/40',
+    badgeStyle: 'bg-[#c3715f]/10 text-[#c3715f] border-[#c3715f]/40',
     mods: 'Modules 09, 10',
     title: 'Concealed Vulnerabilities, Diagnostic Loops & Reform',
     desc: 'Exposes concealed technical and structural drivers—including CSF laboratory discordance, V2K/electronic harassment pathologization, and CBA bed-line economic incentivization—and maps actionable statutory remedies yielding Cognitive Liberty and Sovereign Restitution.',
@@ -81,16 +81,16 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
   const data = STRATA_CONTENT[selectedStratum];
 
   return (
-    <section className={`${embedded ? '' : 'max-w-[1200px] mx-auto'} text-[#010101]`}>
+    <section className={`${embedded ? '' : 'max-w-[1200px] mx-auto'} text-[#222a36]`}>
       <div className="mb-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#010101] pb-2 mb-3 font-sans text-[10.5px] uppercase tracking-[0.12em] text-[#010101]/70">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#222a36] pb-2 mb-3 font-sans text-[10.5px] uppercase tracking-[0.12em] text-[#222a36]/70">
           <span>FIG 01.1 · THREE-LAYER STRATIGRAPHIC MODEL</span>
           <span>FOUR AUDITED KING COUNTY DOCKETS</span>
         </div>
-        <h3 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-[#010101] mb-2">
+        <h3 className="font-display text-[26px] sm:text-[34px] leading-[1.12] font-medium tracking-tight text-[#222a36] mb-2">
           Three-Layer Stratigraphic Excavation Model
         </h3>
-        <p className="text-sm text-[#010101]/75 max-w-2xl leading-relaxed">
+        <p className="text-sm text-[#222a36]/75 max-w-2xl leading-relaxed">
           Click any geological stratum or select an audited docket below to inspect how public headlines diverge from clerk registers and bedrock laboratory evidence.
         </p>
       </div>
@@ -107,10 +107,10 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
               key={btn.id}
               type="button"
               onClick={() => setSelectedStratum(btn.id)}
-              className={`h-9 px-3.5 border border-[#010101] font-sans text-[11px] uppercase tracking-[0.08em] transition-colors cursor-pointer ${
+              className={`h-9 px-3.5 border border-[#222a36] font-sans text-[11px] uppercase tracking-[0.08em] transition-colors cursor-pointer ${
                 selectedStratum === btn.id
-                  ? 'bg-[#010101] text-[#fbfbf9]'
-                  : 'bg-[#fbfbf9] text-[#010101] hover:bg-[#9cc4ff]/35'
+                  ? 'bg-[#222a36] text-[#ffffff]'
+                  : 'bg-[#ffffff] text-[#222a36] hover:bg-[#9cc4ff]/35'
               }`}
             >
               {btn.label}
@@ -119,14 +119,14 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
         </div>
 
         <div className="flex flex-col gap-1 w-full sm:w-auto min-w-0">
-          <label htmlFor="strata-case-select" className="font-sans text-[10px] uppercase tracking-[0.1em] text-[#010101]/70">
+          <label htmlFor="strata-case-select" className="font-sans text-[10px] uppercase tracking-[0.1em] text-[#222a36]/70">
             Applied Docket Cross-Section
           </label>
           <select
             id="strata-case-select"
             value={selectedCase}
             onChange={(e) => setSelectedCase(e.target.value as DocketKey)}
-            className="w-full max-w-full sm:w-auto h-9 px-3 bg-[#fbfbf9] border border-[#010101] text-xs font-serif text-[#010101] focus:outline-none"
+            className="w-full max-w-full sm:w-auto h-9 px-3 bg-[#ffffff] border border-[#222a36] text-xs font-serif text-[#222a36] focus:outline-none"
           >
             <option value="658931">Case #658931 (Mar 2021 — Ghost Detention)</option>
             <option value="658959">Case #658959 (Mar–Apr 2021 — Harborview CSF)</option>
@@ -138,8 +138,8 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
 
       {/* 2-Col Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 min-w-0 bg-[#fbfbf9] border border-[#010101] p-4 sm:p-5">
-          <div className="font-sans text-[10px] uppercase tracking-[0.1em] text-[#010101]/70 mb-2.5">
+        <div className="lg:col-span-7 min-w-0 bg-[#ffffff] border border-[#222a36] p-4 sm:p-5">
+          <div className="font-sans text-[10px] uppercase tracking-[0.1em] text-[#222a36]/70 mb-2.5">
             Interactive Geological Cross-Section — Click Any Layer
           </div>
           <svg
@@ -158,26 +158,26 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
                 y="14"
                 width="572"
                 height="104"
-                fill="#fbfbf9"
-                stroke="#010101"
+                fill="#ffffff"
+                stroke="#222a36"
                 strokeWidth={selectedStratum === 'surface' ? 2.5 : 1.1}
               />
-              <text x="30" y="42" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#010101" fillOpacity="0.72">
+              <text x="30" y="42" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#222a36" fillOpacity="0.72">
                 TIER 01 · SURFACE LAYER (CRUST)
               </text>
-              <text x="30" y="69" fontFamily="Rhymes, 'STIX Two Text', Georgia, serif" fontSize="17" fontWeight="500" fill="#010101">
+              <text x="30" y="69" fontFamily="'Freight Display', 'Playfair Display', Georgia, serif" fontSize="17" fontWeight="500" fill="#222a36">
                 The Headline, News Events &amp; Environmental Context
               </text>
-              <text x="30" y="94" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fill="#010101" fillOpacity="0.72">
+              <text x="30" y="94" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fill="#222a36" fillOpacity="0.72">
                 Modules 01, 02, 05, 06 · Forensic Reconstruction &amp; Motive Analysis
               </text>
-              <rect x="466" y="28" width="104" height="24" fill="#ecece7" stroke="#010101" strokeWidth="1" />
-              <text x="518" y="44" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" fill="#010101">
+              <rect x="466" y="28" width="104" height="24" fill="#edece8" stroke="#222a36" strokeWidth="1" />
+              <text x="518" y="44" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" fill="#222a36">
                 PUBLIC FACADE
               </text>
             </g>
 
-            <path d="M300 122 L300 138 M294 133 L300 140 L306 133" stroke="#010101" strokeWidth="1.5" fill="none" />
+            <path d="M300 122 L300 138 M294 133 L300 140 L306 133" stroke="#222a36" strokeWidth="1.5" fill="none" />
 
             <g
               className="cursor-pointer transition-opacity"
@@ -191,25 +191,25 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
                 height="104"
                 fill="#9cc4ff"
                 fillOpacity="0.32"
-                stroke="#010101"
+                stroke="#222a36"
                 strokeWidth={selectedStratum === 'intermediate' ? 2.5 : 1.1}
               />
-              <text x="30" y="172" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#010101">
+              <text x="30" y="172" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#222a36">
                 TIER 02 · INTERMEDIATE STRATUM (MANTLE)
               </text>
-              <text x="30" y="199" fontFamily="Rhymes, 'STIX Two Text', Georgia, serif" fontSize="17" fontWeight="500" fill="#010101">
+              <text x="30" y="199" fontFamily="'Freight Display', 'Playfair Display', Georgia, serif" fontSize="17" fontWeight="500" fill="#222a36">
                 Anomalies, Procedural Silence &amp; Due Process Bypass
               </text>
-              <text x="30" y="224" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fill="#010101" fillOpacity="0.75">
+              <text x="30" y="224" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fill="#222a36" fillOpacity="0.75">
                 Modules 03, 04, 07, 08 · Systemic Gap Analysis &amp; Dual-Memory Split
               </text>
-              <rect x="458" y="158" width="112" height="24" fill="#fbfbf9" stroke="#010101" strokeWidth="1" />
-              <text x="514" y="174" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" fill="#010101">
+              <rect x="458" y="158" width="112" height="24" fill="#ffffff" stroke="#222a36" strokeWidth="1" />
+              <text x="514" y="174" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" fill="#222a36">
                 COLLISION ZONE
               </text>
             </g>
 
-            <path d="M300 252 L300 268 M294 263 L300 270 L306 263" stroke="#4f1117" strokeWidth="1.5" fill="none" />
+            <path d="M300 252 L300 268 M294 263 L300 270 L306 263" stroke="#c3715f" strokeWidth="1.5" fill="none" />
 
             <g
               className="cursor-pointer transition-opacity"
@@ -221,22 +221,22 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
                 y="274"
                 width="572"
                 height="104"
-                fill="#4f1117"
+                fill="#c3715f"
                 fillOpacity="0.1"
-                stroke="#4f1117"
+                stroke="#c3715f"
                 strokeWidth={selectedStratum === 'core' ? 2.5 : 1.25}
               />
-              <text x="30" y="302" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#4f1117">
+              <text x="30" y="302" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#c3715f">
                 TIER 03 · CORE STRATUM (BEDROCK)
               </text>
-              <text x="30" y="329" fontFamily="Rhymes, 'STIX Two Text', Georgia, serif" fontSize="17" fontWeight="500" fill="#010101">
+              <text x="30" y="329" fontFamily="'Freight Display', 'Playfair Display', Georgia, serif" fontSize="17" fontWeight="500" fill="#222a36">
                 Concealed Vulnerabilities, Diagnostic Loops &amp; Reform
               </text>
-              <text x="30" y="354" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fill="#010101" fillOpacity="0.75">
+              <text x="30" y="354" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fill="#222a36" fillOpacity="0.75">
                 Modules 09, 10 · Cognitive Liberty &amp; Sovereign Restitution
               </text>
-              <rect x="458" y="288" width="112" height="24" fill="#4f1117" />
-              <text x="514" y="304" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" fill="#fbfbf9">
+              <rect x="458" y="288" width="112" height="24" fill="#c3715f" />
+              <text x="514" y="304" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" fill="#ffffff">
                 SUBSTRATE TRUTH
               </text>
             </g>
@@ -244,45 +244,45 @@ export const StratigraphicExcavationWidget: React.FC<{ embedded?: boolean }> = (
         </div>
 
         {/* Inspector */}
-        <aside className="lg:col-span-5 min-w-0 bg-[#fbfbf9] border border-[#010101] p-4 sm:p-6 flex flex-col gap-4" aria-live="polite">
+        <aside className="lg:col-span-5 min-w-0 bg-[#ffffff] border border-[#222a36] p-4 sm:p-6 flex flex-col gap-4" aria-live="polite">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className={`inline-block font-sans text-[10px] uppercase tracking-[0.08em] px-2 py-0.5 border font-semibold ${data.badgeStyle}`}>
               {data.badge}
             </span>
-            <span className="font-mono text-[11px] text-[#010101]/70">{data.mods}</span>
+            <span className="font-mono text-[11px] text-[#222a36]/70">{data.mods}</span>
           </div>
 
-          <h4 className="font-display text-xl font-medium text-[#010101] leading-snug">
+          <h4 className="font-display text-2xl font-medium text-[#222a36] leading-snug">
             {data.title}
           </h4>
 
-          <p className="text-sm text-[#010101]/75 leading-relaxed">
+          <p className="text-sm text-[#222a36]/75 leading-relaxed">
             {data.desc}
           </p>
 
-          <div className="bg-[#ecece7] border border-[#010101]/25 border-l-2 border-l-[#4f1117] p-3.5">
-            <div className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#4f1117] font-semibold mb-1">
+          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#c3715f] p-3.5">
+            <div className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#c3715f] font-semibold mb-1">
               Applied Cross-Section · Case #{selectedCase}
             </div>
-            <p className="text-xs sm:text-sm text-[#010101] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#222a36] leading-relaxed">
               {data.cases[selectedCase]}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div className="bg-[#ecece7] border border-[#010101]/25 p-3">
-              <span className="block font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#010101]/70 mb-1">
+            <div className="bg-[#edece8] border border-[#222a36]/25 p-3">
+              <span className="block font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#222a36]/70 mb-1">
                 Public Portal Memory
               </span>
-              <span className="text-xs font-medium text-[#010101] leading-snug block">
+              <span className="text-xs font-medium text-[#222a36] leading-snug block">
                 {data.pub}
               </span>
             </div>
-            <div className="bg-[#ecece7] border border-[#010101]/25 p-3">
-              <span className="block font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#010101]/70 mb-1">
+            <div className="bg-[#edece8] border border-[#222a36]/25 p-3">
+              <span className="block font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#222a36]/70 mb-1">
                 Clerk Operational Memory
               </span>
-              <span className="text-xs font-medium text-[#010101] leading-snug block">
+              <span className="text-xs font-medium text-[#222a36] leading-snug block">
                 {data.op}
               </span>
             </div>

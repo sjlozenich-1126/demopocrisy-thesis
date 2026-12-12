@@ -14,19 +14,19 @@ export const ReadingSettingsBar: React.FC<ReadingSettingsBarProps> = ({
   onPrint,
 }) => {
   return (
-    <div className="no-print bg-[#ecece7] text-[#010101]">
+    <div className="no-print bg-[#edece8] text-[#222a36]">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        <div className="border-b border-[#010101] py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div className="border-b border-[#222a36] py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           {/* Left & Center Kickers */}
-          <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-1 font-sans text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#010101]/70">
-            <span className="text-[#010101]">
+          <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-1 font-sans text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.08em] text-[#222a36]/70">
+            <span className="text-[#222a36]">
               The Comprehensive &amp; Coherent Edition — Vol. I
             </span>
-            <span className="hidden md:inline text-[#010101]/40">·</span>
+            <span className="hidden md:inline text-[#222a36]/40">·</span>
             <span className="hidden md:inline tabular-nums">
               D̄ = 89.75 · 9 Dockets · 150 Filings
             </span>
-            <span className="hidden xl:inline text-[#010101]/40">·</span>
+            <span className="hidden xl:inline text-[#222a36]/40">·</span>
             <span className="hidden xl:inline">
               Filed from King County &amp; W.D. Wash.
             </span>
@@ -39,13 +39,13 @@ export const ReadingSettingsBar: React.FC<ReadingSettingsBarProps> = ({
               onClick={onToggleMarginalia}
               className={`inline-flex items-center gap-1.5 py-1 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                 marginaliaVisible
-                  ? 'border-[#4f1117] text-[#010101]'
-                  : 'border-transparent text-[#010101]/65 hover:text-[#010101] hover:border-[#010101]'
+                  ? 'border-[#c3715f] text-[#222a36]'
+                  : 'border-transparent text-[#222a36]/65 hover:text-[#222a36] hover:border-[#222a36]'
               }`}
             >
               <Bookmark
                 className={`w-3 h-3 shrink-0 ${
-                  marginaliaVisible ? 'text-[#4f1117]' : 'text-[#010101]/65'
+                  marginaliaVisible ? 'text-[#c3715f]' : 'text-[#222a36]/65'
                 }`}
               />
               <span>
@@ -56,10 +56,10 @@ export const ReadingSettingsBar: React.FC<ReadingSettingsBarProps> = ({
             <button
               type="button"
               onClick={onPrint}
-              className="inline-flex items-center gap-1.5 py-1 border-b-2 border-transparent hover:border-[#4f1117] text-[#010101] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 py-1 border-b-2 border-transparent hover:border-[#c3715f] text-[#222a36] transition-colors cursor-pointer whitespace-nowrap"
               title="Print or export archival edition"
             >
-              <Printer className="w-3 h-3 text-[#4f1117] shrink-0" />
+              <Printer className="w-3 h-3 text-[#c3715f] shrink-0" />
               <span>Print / Export</span>
             </button>
           </div>

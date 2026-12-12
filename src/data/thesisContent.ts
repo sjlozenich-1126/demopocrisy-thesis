@@ -74,7 +74,7 @@ export const RESEARCH_METADATA = {
   networkEdges: 80,
   spdCentrality: "0.0040 (Highest Betweenness)",
   colorFrequencyAnchor: "#ABD822", // Electric Lime
-  headerAccentColor: "#4f1117", // Burgundy accent
+  headerAccentColor: "#c3715f", // Terracotta accent
 };
 
 export const CASE_STUDIES: CaseStudy[] = [

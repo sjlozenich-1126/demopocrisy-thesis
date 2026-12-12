@@ -497,39 +497,39 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
 
   const badgeStyle =
     activeCell.level === 'strong'
-      ? 'bg-[#4f1117]/10 text-[#4f1117] border-[#4f1117]/40'
+      ? 'bg-[#c3715f]/10 text-[#c3715f] border-[#c3715f]/40'
       : activeCell.level === 'moderate'
-      ? 'bg-[#9cc4ff]/40 text-[#010101] border-[#010101]/35'
-      : 'bg-[#ecece7] text-[#010101]/70 border-[#010101]/25';
+      ? 'bg-[#9cc4ff]/40 text-[#222a36] border-[#222a36]/35'
+      : 'bg-[#edece8] text-[#222a36]/70 border-[#222a36]/25';
 
   return (
-    <section className={`${embedded ? '' : 'max-w-[1180px] mx-auto'} text-[#010101]`}>
+    <section className={`${embedded ? '' : 'max-w-[1180px] mx-auto'} text-[#222a36]`}>
       <div className="mb-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#010101] pb-2 mb-3 font-sans text-[10.5px] uppercase tracking-[0.12em] text-[#010101]/70">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#222a36] pb-2 mb-3 font-sans text-[10.5px] uppercase tracking-[0.12em] text-[#222a36]/70">
           <span>FIG 02.1 · INSTITUTIONAL FAILURE MOTIFS</span>
           <span>9 CHRONOLOGICAL DOCKETS × 5 FAILURE AXES</span>
         </div>
-        <h3 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-[#010101] mb-2">
-          Institutional failure <em className="italic font-medium text-[#4f1117]">motifs</em>.
+        <h3 className="font-display text-[26px] sm:text-[34px] leading-[1.12] font-medium tracking-tight text-[#222a36] mb-2">
+          Institutional failure <em className="italic font-medium text-[#c3715f]">motifs</em>.
         </h3>
-        <p className="text-sm text-[#010101]/75 max-w-2xl leading-relaxed">
+        <p className="text-sm text-[#222a36]/75 max-w-2xl leading-relaxed">
           Cross-reference RCW 10.77/71.05 competency loops, database lag, undocumented hospital transfers, diagnostic substitution, and tech-facilitated harassment across all audited dockets.
         </p>
       </div>
 
       {/* Matrix + Inspector Split */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-        <div className="xl:col-span-7 min-w-0 overflow-x-auto border border-[#010101] bg-[#fbfbf9]">
+        <div className="xl:col-span-7 min-w-0 overflow-x-auto border border-[#222a36] bg-[#ffffff]">
           <table className="w-full border-collapse text-xs">
             <thead>
               <tr>
-                <th className="bg-[#ecece7] border-b-[1.5px] border-b-[#010101] border-r border-r-[#010101]/25 px-2.5 py-2 font-sans text-[10px] uppercase tracking-[0.08em] text-left text-[#010101] min-w-[140px]">
+                <th className="bg-[#edece8] border-b-[1.5px] border-b-[#222a36] border-r border-r-[#222a36]/25 px-2.5 py-2 font-sans text-[10px] uppercase tracking-[0.08em] text-left text-[#222a36] min-w-[140px]">
                   Chronological docket
                 </th>
                 {MOTIF_COLS.map((col) => (
                   <th
                     key={col.id}
-                    className="bg-[#ecece7] border-b-[1.5px] border-b-[#010101] border-r border-r-[#010101]/25 last:border-r-0 px-2 py-2 font-sans text-[10px] uppercase tracking-[0.08em] text-left text-[#010101]"
+                    className="bg-[#edece8] border-b-[1.5px] border-b-[#222a36] border-r border-r-[#222a36]/25 last:border-r-0 px-2 py-2 font-sans text-[10px] uppercase tracking-[0.08em] text-left text-[#222a36]"
                   >
                     {col.shortLabel}
                   </th>
@@ -539,11 +539,11 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
             <tbody>
               {MATRIX_DATA.map((row, rIdx) => (
                 <tr key={row.docket}>
-                  <td className="border-b border-b-[#010101]/20 border-r border-r-[#010101]/20 px-2.5 py-1.5 align-middle">
-                    <div className="font-mono text-[11px] font-semibold text-[#010101] tabular-nums">
+                  <td className="border-b border-b-[#222a36]/20 border-r border-r-[#222a36]/20 px-2.5 py-1.5 align-middle">
+                    <div className="font-mono text-[11px] font-semibold text-[#222a36] tabular-nums">
                       {row.docket}
                     </div>
-                    <div className="text-[11px] text-[#010101]/70">
+                    <div className="text-[11px] text-[#222a36]/70">
                       {row.date} · {row.forum}
                     </div>
                   </td>
@@ -552,22 +552,22 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
                     const isActive = selectedCell.rowIdx === rIdx && selectedCell.colId === col.id;
                     const cellColors =
                       cell.level === 'strong'
-                        ? 'bg-[#4f1117]/10 text-[#4f1117]'
+                        ? 'bg-[#c3715f]/10 text-[#c3715f]'
                         : cell.level === 'moderate'
-                        ? 'bg-[#9cc4ff]/35 text-[#010101]'
-                        : 'bg-transparent text-[#010101]/65';
+                        ? 'bg-[#9cc4ff]/35 text-[#222a36]'
+                        : 'bg-transparent text-[#222a36]/65';
                     return (
                       <td
                         key={col.id}
-                        className="border-b border-b-[#010101]/20 border-r border-r-[#010101]/20 last:border-r-0 p-1 align-middle"
+                        className="border-b border-b-[#222a36]/20 border-r border-r-[#222a36]/20 last:border-r-0 p-1 align-middle"
                       >
                         <button
                           type="button"
                           onClick={() => setSelectedCell({ rowIdx: rIdx, colId: col.id })}
                           className={`w-full min-h-[42px] px-1.5 py-1 font-mono text-[10px] font-medium flex items-center justify-center text-center border transition-colors cursor-pointer ${cellColors} ${
                             isActive
-                              ? 'border-[#010101] shadow-[inset_0_0_0_1px_#010101] font-semibold'
-                              : 'border-transparent hover:border-[#010101]'
+                              ? 'border-[#222a36] shadow-[inset_0_0_0_1px_#222a36] font-semibold'
+                              : 'border-transparent hover:border-[#222a36]'
                           }`}
                         >
                           <span>{cell.tag}</span>
@@ -582,7 +582,7 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
         </div>
 
         {/* Cell Inspector */}
-        <aside className="xl:col-span-5 min-w-0 bg-[#fbfbf9] border border-[#010101] p-4 sm:p-5 flex flex-col gap-3.5" aria-live="polite">
+        <aside className="xl:col-span-5 min-w-0 bg-[#ffffff] border border-[#222a36] p-4 sm:p-5 flex flex-col gap-3.5" aria-live="polite">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className={`inline-block font-sans text-[10px] uppercase tracking-[0.08em] px-2 py-0.5 border font-semibold ${badgeStyle}`}>
               {activeCell.level === 'strong'
@@ -591,61 +591,61 @@ export const FailureMotifsWidget: React.FC<{ embedded?: boolean }> = ({ embedded
                 ? 'Moderate / Contributing'
                 : 'Not Triggered'}
             </span>
-            <span className="font-mono text-[11px] text-[#010101]/70">
+            <span className="font-mono text-[11px] text-[#222a36]/70">
               {activeRow.date} · {activeRow.forum}
             </span>
           </div>
 
-          <h4 className="font-display text-xl font-medium text-[#010101] leading-snug">
+          <h4 className="font-display text-2xl font-medium text-[#222a36] leading-snug">
             Case #{activeRow.docket} × {activeCol.label}
           </h4>
 
-          <p className="text-sm text-[#010101]/75 leading-relaxed">
+          <p className="text-sm text-[#222a36]/75 leading-relaxed">
             {activeCell.text}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div className="bg-[#ecece7] border border-[#010101]/25 p-2.5">
-              <span className="block font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#010101]/70">
+            <div className="bg-[#edece8] border border-[#222a36]/25 p-2.5">
+              <span className="block font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#222a36]/70">
                 Involved agencies
               </span>
-              <span className="text-xs font-medium text-[#010101]">{activeCell.agencies}</span>
+              <span className="text-xs font-medium text-[#222a36]">{activeCell.agencies}</span>
             </div>
-            <div className="bg-[#ecece7] border border-[#010101]/25 p-2.5">
-              <span className="block font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#010101]/70">
+            <div className="bg-[#edece8] border border-[#222a36]/25 p-2.5">
+              <span className="block font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#222a36]/70">
                 Prescribed reform
               </span>
-              <span className="text-xs font-medium text-[#010101]">{activeCell.reform}</span>
+              <span className="text-xs font-medium text-[#222a36]">{activeCell.reform}</span>
             </div>
           </div>
 
-          <div className="bg-[#ecece7] border border-[#010101]/25 border-l-2 border-l-[#f3300e] p-3.5">
-            <div className="font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#f3300e] font-semibold mb-1">
+          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#c3715f] p-3.5">
+            <div className="font-sans text-[9.5px] uppercase tracking-[0.08em] text-[#c3715f] font-semibold mb-1">
               Institutional psychoanalysis
             </div>
-            <p className="text-xs text-[#010101] leading-relaxed">{activeCell.psycho}</p>
+            <p className="text-xs text-[#222a36] leading-relaxed">{activeCell.psycho}</p>
           </div>
         </aside>
       </div>
 
       {/* Six-Phase Institutional Defense Sequence */}
       <div className="mt-7">
-        <div className="font-sans text-[10.5px] uppercase tracking-[0.12em] text-[#010101]/70 mb-3">
+        <div className="font-sans text-[10.5px] uppercase tracking-[0.12em] text-[#222a36]/70 mb-3">
           Six-phase institutional defense sequence
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {SIX_PHASES.map((p) => (
             <div
               key={p.num}
-              className="bg-[#fbfbf9] border border-[#010101]/25 border-t-2 border-t-[#010101] p-4"
+              className="bg-[#ffffff] border border-[#222a36]/25 border-t-2 border-t-[#222a36] p-4"
             >
-              <div className="font-mono text-[10px] tracking-[0.06em] text-[#4f1117] font-semibold">
+              <div className="font-mono text-[10px] tracking-[0.06em] text-[#c3715f] font-semibold">
                 {p.num}
               </div>
-              <h5 className="font-display text-lg font-medium text-[#010101] mt-0.5 mb-1.5">
+              <h5 className="font-display text-xl font-medium text-[#222a36] mt-0.5 mb-1.5">
                 {p.title}
               </h5>
-              <p className="text-xs text-[#010101]/75 leading-relaxed">{p.body}</p>
+              <p className="text-xs text-[#222a36]/75 leading-relaxed">{p.body}</p>
             </div>
           ))}
         </div>

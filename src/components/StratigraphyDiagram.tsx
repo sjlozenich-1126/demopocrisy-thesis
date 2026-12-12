@@ -43,22 +43,22 @@ export const StratigraphyDiagram: React.FC = () => {
   const [activeTab, setActiveTab] = useState<AtlasTab>('stratigraphy');
 
   return (
-    <div className="max-w-7xl mx-auto py-6 sm:py-10 px-4 sm:px-6 font-serif text-[#010101]">
+    <div className="max-w-7xl mx-auto py-6 sm:py-10 px-4 sm:px-6 font-serif text-[#222a36]">
       {/* Title */}
-      <div className="border-b border-[#010101] pb-6 mb-6 sm:mb-8">
-        <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#4f1117] font-semibold mb-2">
+      <div className="border-b border-[#222a36] pb-6 mb-6 sm:mb-8">
+        <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#c3715f] font-semibold mb-2">
           Interactive Analytical Atlas · Eight Empirical Plates (2020–2026)
         </p>
-        <h1 className="text-3xl sm:text-4xl font-display text-[#010101] font-medium tracking-[-0.015em] mb-3">
+        <h1 className="text-[32px] sm:text-[42px] lg:text-[46px] font-display text-[#222a36] font-medium tracking-[-0.02em] leading-[1.08] mb-3">
           Stratigraphy, Competency Bypass, Jurisprudence, Lab Audit &amp; Telemetry
         </h1>
-        <p className="text-sm sm:text-base italic text-[#010101]/70 max-w-3xl leading-relaxed">
+        <p className="text-sm sm:text-base italic text-[#222a36]/70 max-w-3xl leading-relaxed">
           All eight forensic visualization instruments embedded across Chapters I–VIII of the Comprehensive and Coherent Edition Volume I—accessible together here for cross-docket inspection, topological filtering, and quantitative auditing.
         </p>
       </div>
 
       {/* Plate Switcher */}
-      <div className="no-print flex flex-wrap items-center gap-2 mb-6 sm:mb-8 border-b border-[#010101]/25 pb-4">
+      <div className="no-print flex flex-wrap items-center gap-2 mb-6 sm:mb-8 border-b border-[#222a36]/25 pb-4">
         {ATLAS_TABS.map((tab) => (
           <button
             key={tab.id}
@@ -66,8 +66,8 @@ export const StratigraphyDiagram: React.FC = () => {
             onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-3 sm:px-3.5 py-2 border font-sans text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer ${
               activeTab === tab.id
-                ? 'bg-[#010101] border-[#010101] text-[#fbfbf9] font-medium'
-                : 'bg-[#fbfbf9] border-[#010101]/25 text-[#010101]/75 hover:text-[#010101] hover:border-[#010101]'
+                ? 'bg-[#222a36] border-[#222a36] text-[#ffffff] font-medium'
+                : 'bg-[#ffffff] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
             }`}
           >
             {tab.icon}
@@ -77,7 +77,7 @@ export const StratigraphyDiagram: React.FC = () => {
       </div>
 
       {/* Active Plate Content */}
-      <div className="bg-[#fbfbf9] border border-[#010101]/30 border-t-[2px] border-t-[#010101] p-4 sm:p-7">
+      <div className="bg-[#ffffff] border border-[#222a36]/30 border-t-[2px] border-t-[#222a36] p-4 sm:p-7">
         {activeTab === 'motifs' && <FailureMotifsWidget embedded />}
         {activeTab === 'bypass' && <CompetencyBypassWidget embedded />}
         {activeTab === 'stratigraphy' && <StratigraphicExcavationWidget embedded />}
