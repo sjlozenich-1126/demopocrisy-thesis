@@ -72,7 +72,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
         <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#fa3636] font-semibold mb-2">
           Critical Apparatus · Volume I Reference Section
         </p>
-        <h1 className="text-[28px] sm:text-[36px] lg:text-[42px] font-display text-[#222a36] font-normal tracking-[-0.015em] leading-[1.12] mb-3">
+        <h1 className="text-[30px] sm:text-[38px] lg:text-[46px] font-display text-[#222a36] font-normal tracking-[-0.015em] leading-[1.08] mb-3">
           Concordance, Legal Precedents &amp; Reform Directives
         </h1>
         <p className="text-sm sm:text-base italic text-[#222a36]/70 max-w-3xl leading-relaxed">
@@ -86,8 +86,8 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
           onClick={() => setActiveTab('concordance')}
           className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 border font-sans text-[11px] uppercase tracking-[0.07em] transition-colors cursor-pointer ${
             activeTab === 'concordance'
-              ? 'bg-[#222a36] border-[#222a36] text-[#edece8] font-medium'
-              : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
+              ? 'bg-[#222a36] border-[#222a36] text-[#f6f6f4] font-medium'
+              : 'bg-[#f6f6f4] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
           }`}
         >
           <BookMarked className="w-3.5 h-3.5" />
@@ -98,8 +98,8 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
           onClick={() => setActiveTab('precedents')}
           className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 border font-sans text-[11px] uppercase tracking-[0.07em] transition-colors cursor-pointer ${
             activeTab === 'precedents'
-              ? 'bg-[#222a36] border-[#222a36] text-[#edece8] font-medium'
-              : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
+              ? 'bg-[#222a36] border-[#222a36] text-[#f6f6f4] font-medium'
+              : 'bg-[#f6f6f4] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
           }`}
         >
           <Scale className="w-3.5 h-3.5" />
@@ -110,8 +110,8 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
           onClick={() => setActiveTab('reforms')}
           className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 border font-sans text-[11px] uppercase tracking-[0.07em] transition-colors cursor-pointer ${
             activeTab === 'reforms'
-              ? 'bg-[#222a36] border-[#222a36] text-[#edece8] font-medium'
-              : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
+              ? 'bg-[#222a36] border-[#222a36] text-[#f6f6f4] font-medium'
+              : 'bg-[#f6f6f4] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
           }`}
         >
           <ShieldCheck className="w-3.5 h-3.5" />
@@ -125,7 +125,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
           {CONCORDANCE_TERMS.map((item) => (
             <div
               key={item.term}
-              className="p-4 sm:p-5 border border-[#222a36]/25 border-t-[2px] border-t-[#222a36] bg-[#edece8] flex flex-col justify-between"
+              className="p-4 sm:p-5 border border-[#222a36]/25 border-t-[2px] border-t-[#222a36] bg-[#f6f6f4] flex flex-col justify-between"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#222a36]/70 mb-1.5">
@@ -137,7 +137,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
                   </span>
                 </div>
 
-                <h3 className="text-[20px] sm:text-[22px] font-display font-normal text-[#222a36] mb-2 leading-[1.2]">
+                <h3 className="text-[22px] sm:text-[24px] font-display font-medium text-[#222a36] mb-2 leading-[1.18]">
                   {renderDemopocrisy(item.term)}
                 </h3>
 
@@ -165,11 +165,11 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
           {PRECEDENT_AUTHORITIES.map((pr) => (
             <div
               key={pr.caseName}
-              className="p-4 sm:p-5 border border-[#222a36]/25 border-t-[2px] border-t-[#222a36] bg-[#edece8] space-y-3"
+              className="p-4 sm:p-5 border border-[#222a36]/25 border-t-[2px] border-t-[#222a36] bg-[#f6f6f4] space-y-3"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#222a36]/25 pb-2">
                 <div>
-                  <h3 className="text-[19px] sm:text-xl font-display font-normal text-[#222a36] leading-[1.2]">
+                  <h3 className="text-[21px] sm:text-[23px] font-display font-medium text-[#222a36] leading-[1.18]">
                     {pr.caseName}
                   </h3>
                   <span className="text-xs font-mono text-[#222a36]/70 font-medium">{pr.citation}</span>
@@ -213,7 +213,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
       {/* TAB 3: STATUTORY REFORMS */}
       {activeTab === 'reforms' && (
         <div className="space-y-6">
-          <div className="bg-[#edece8] border border-[#222a36]/25 border-t-2 border-t-[#222a36] p-5">
+          <div className="bg-[#f6f6f4] border border-[#222a36]/25 border-t-2 border-t-[#222a36] p-5">
             <h2 className="text-[11px] font-sans uppercase tracking-[0.09em] font-semibold text-[#222a36] mb-1">
               Legislative &amp; Policy Reform Directives
             </h2>
@@ -226,7 +226,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
             {statutoryReforms.map((ref) => (
               <div
                 key={ref.num}
-                className="p-4 sm:p-6 border border-[#222a36]/25 border-t-[2px] border-t-[#222a36] bg-[#edece8] space-y-3"
+                className="p-4 sm:p-6 border border-[#222a36]/25 border-t-[2px] border-t-[#222a36] bg-[#f6f6f4] space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#222a36]/25 pb-2">
                   <span className="text-[11px] font-mono font-bold text-[#fa3636]">
@@ -237,7 +237,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
                   </span>
                 </div>
 
-                <h3 className="text-[20px] sm:text-[22px] font-display font-normal text-[#222a36] leading-[1.2]">
+                <h3 className="text-[22px] sm:text-[24px] font-display font-medium text-[#222a36] leading-[1.18]">
                   {ref.title}
                 </h3>
 
@@ -245,7 +245,7 @@ export const ConcordancePrecedents: React.FC<ConcordancePrecedentsProps> = ({ on
                   {ref.description}
                 </p>
 
-                <div className="p-3 bg-[#edece8] border border-[#222a36]/25 text-xs text-[#222a36]">
+                <div className="p-3 bg-[#f6f6f4] border border-[#222a36]/25 text-xs text-[#222a36]">
                   <strong className="text-[#fa3636]">Targeted Case Breakdown:</strong> {ref.addressedFailure}
                 </div>
               </div>

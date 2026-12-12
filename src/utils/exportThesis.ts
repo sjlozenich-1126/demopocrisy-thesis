@@ -200,7 +200,7 @@ export function buildHtmlDocument(scope: ExportScope, activeChapterIndex: number
   <title>${escapeHtml(RESEARCH_METADATA.monographTitle)} — ${escapeHtml(scopeTitle)}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=STIX+Two+Text:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet" />
   <style>
     @font-face {
       font-family: "Rhymes";
@@ -230,7 +230,7 @@ export function buildHtmlDocument(scope: ExportScope, activeChapterIndex: number
     body {
       font-family: "Rhymes", "STIX Two Text", Georgia, serif;
       font-weight: 400;
-      background: #edece8;
+      background: #f6f6f4;
       color: #222a36;
       max-width: 780px;
       margin: 0 auto;
@@ -245,14 +245,14 @@ export function buildHtmlDocument(scope: ExportScope, activeChapterIndex: number
       padding: 10px 14px;
       margin-bottom: 28px;
       border: 1px solid #222a36;
-      background: #edece8;
+      background: #f6f6f4;
       font-family: "Instrument Sans", sans-serif;
       font-size: 12px;
       gap: 12px;
     }
     .print-toolbar button {
       background: #222a36;
-      color: #edece8;
+      color: #f6f6f4;
       border: none;
       padding: 6px 14px;
       font-family: "Instrument Sans", sans-serif;
@@ -264,12 +264,12 @@ export function buildHtmlDocument(scope: ExportScope, activeChapterIndex: number
     }
     @media print {
       .print-toolbar { display: none; }
-      body { background: #edece8; padding: 0; max-width: none; }
+      body { background: #f6f6f4; padding: 0; max-width: none; }
     }
     .title-page {
       text-align: center;
       border: 1px solid #222a36;
-      background: #edece8;
+      background: #f6f6f4;
       padding: 36px 28px;
       margin-bottom: 40px;
     }
@@ -282,20 +282,20 @@ export function buildHtmlDocument(scope: ExportScope, activeChapterIndex: number
       font-weight: 600;
     }
     h1, h2, h3 {
-      font-family: "Hedvig Letters Serif", Georgia, serif;
+      font-family: "EB Garamond", Georgia, serif;
       color: #222a36;
       font-weight: 400;
     }
-    h1 { font-size: 32pt; margin: 10px 0 6px; letter-spacing: -0.015em; }
-    h2 { font-size: 19pt; margin-top: 28px; border-bottom: 1px solid #222a36; padding-bottom: 6px; }
-    h3 { font-size: 14.5pt; margin-top: 20px; }
+    h1 { font-size: 34pt; margin: 10px 0 6px; letter-spacing: -0.015em; }
+    h2 { font-size: 21pt; margin-top: 28px; border-bottom: 1px solid #222a36; padding-bottom: 6px; }
+    h3 { font-size: 16pt; font-weight: 500; margin-top: 20px; }
     h1 em, h2 em, h3 em { font-weight: 400; font-style: italic; }
     h4 { font-family: "Instrument Sans", sans-serif; color: rgba(34,42,54,0.7); text-transform: uppercase; letter-spacing: 0.12em; font-size: 9pt; margin-top: 18px; }
     .kicker { font-family: "Instrument Sans", sans-serif; color: #fa3636; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; margin-top: 20px; }
     .german-sub { font-style: italic; color: rgba(34,42,54,0.7); font-size: 10.5pt; margin-top: -4px; }
-    .deck { font-style: italic; border-top: 1px solid rgba(34,42,54,0.25); border-bottom: 1px solid rgba(34,42,54,0.25); padding: 10px 14px; background: #edece8; margin: 14px 0 18px; }
+    .deck { font-style: italic; border-top: 1px solid rgba(34,42,54,0.25); border-bottom: 1px solid rgba(34,42,54,0.25); padding: 10px 14px; background: #f6f6f4; margin: 14px 0 18px; }
     p { text-align: justify; margin: 0 0 12px; }
-    .callout { border: 1px solid rgba(34,42,54,0.25); border-left: 3px solid #fa3636; background: #edece8; padding: 12px 16px; margin: 18px 0; }
+    .callout { border: 1px solid rgba(34,42,54,0.25); border-left: 3px solid #fa3636; background: #f6f6f4; padding: 12px 16px; margin: 18px 0; }
     .callout-title { font-family: "Instrument Sans", sans-serif; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.1em; color: #fa3636; font-weight: 600; margin-bottom: 6px; }
     .citation { color: rgba(34,42,54,0.7); font-family: "IBM Plex Mono", monospace; font-size: 8.5pt; }
     table { width: 100%; border-collapse: collapse; margin: 14px 0 22px; font-size: 9.5pt; }
@@ -305,9 +305,9 @@ export function buildHtmlDocument(scope: ExportScope, activeChapterIndex: number
     .footnotes { border-top: 1px solid #222a36; margin-top: 22px; padding-top: 10px; font-size: 10pt; }
     .chapter-block { page-break-after: always; }
     .chapter-block:last-child { page-break-after: auto; }
-    .case-block { border: 1px solid #222a36; background: #edece8; padding: 16px 20px; margin: 20px 0; page-break-after: always; }
+    .case-block { border: 1px solid #222a36; background: #f6f6f4; padding: 16px 20px; margin: 20px 0; page-break-after: always; }
     .case-block:last-child { page-break-after: auto; }
-    .pipeline { font-family: "IBM Plex Mono", monospace; font-size: 9pt; background: #edece8; padding: 6px 10px; border: 1px solid rgba(34,42,54,0.25); }
+    .pipeline { font-family: "IBM Plex Mono", monospace; font-size: 9pt; background: #f6f6f4; padding: 6px 10px; border: 1px solid rgba(34,42,54,0.25); }
   </style>
 </head>
 <body>

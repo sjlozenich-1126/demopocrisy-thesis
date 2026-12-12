@@ -229,9 +229,9 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
 
   return (
     <div className="no-print fixed inset-0 z-50 flex items-start justify-center pt-4 sm:pt-14 p-3 sm:p-4 bg-[#222a36]/55 backdrop-blur-xs">
-      <div className="bg-[#edece8] border border-[#222a36] w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden font-serif text-[#222a36]">
+      <div className="bg-[#f6f6f4] border border-[#222a36] w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden font-serif text-[#222a36]">
         {/* Search Header Bar */}
-        <div className="p-3.5 sm:p-5 border-b border-[#222a36] bg-[#edece8] flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div className="p-3.5 sm:p-5 border-b border-[#222a36] bg-[#f6f6f4] flex items-center gap-2.5 sm:gap-3 min-w-0">
           <Search className="w-5 h-5 text-[#fa3636] shrink-0" />
           <input
             type="text"
@@ -252,14 +252,14 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
           )}
           <button
             onClick={onClose}
-            className="p-1 text-[#222a36]/75 hover:text-[#222a36] ml-1 border border-[#222a36] bg-[#edece8] px-2 font-mono text-[11px] cursor-pointer shrink-0"
+            className="p-1 text-[#222a36]/75 hover:text-[#222a36] ml-1 border border-[#222a36] bg-[#f6f6f4] px-2 font-mono text-[11px] cursor-pointer shrink-0"
           >
             ESC
           </button>
         </div>
 
         {/* Filter Controls Bar */}
-        <div className="px-4 sm:px-5 py-3 border-b border-[#222a36]/25 bg-[#edece8] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+        <div className="px-4 sm:px-5 py-3 border-b border-[#222a36]/25 bg-[#f6f6f4] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
           <div className="flex flex-wrap items-center gap-2 min-w-0">
             <span className="text-[#222a36] font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold flex items-center gap-1 shrink-0">
               <Filter className="w-3.5 h-3.5 text-[#222a36]/70" /> Layer:
@@ -267,7 +267,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
             <select
               value={selectedLayer}
               onChange={(e) => setSelectedLayer(e.target.value)}
-              className="w-full sm:w-auto max-w-full bg-[#edece8] border border-[#222a36] px-2.5 py-1 text-xs font-sans text-[#222a36] focus:outline-none"
+              className="w-full sm:w-auto max-w-full bg-[#f6f6f4] border border-[#222a36] px-2.5 py-1 text-xs font-sans text-[#222a36] focus:outline-none"
             >
               <option value="all">All 4 Epistemic Layers</option>
               <option value="Institutional">Institutional Incentive Layer</option>
@@ -282,7 +282,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
             <select
               value={selectedForum}
               onChange={(e) => setSelectedForum(e.target.value)}
-              className="w-full sm:w-auto max-w-full bg-[#edece8] border border-[#222a36] px-2.5 py-1 text-xs font-sans text-[#222a36] focus:outline-none"
+              className="w-full sm:w-auto max-w-full bg-[#f6f6f4] border border-[#222a36] px-2.5 py-1 text-xs font-sans text-[#222a36] focus:outline-none"
             >
               <option value="all">All Forums &amp; Apparatus</option>
               <option value="Municipal">Seattle Municipal Court</option>
@@ -293,7 +293,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
         </div>
 
         {/* Suggested Quick Concordance Tags */}
-        <div className="px-4 sm:px-5 py-2.5 border-b border-[#222a36]/25 bg-[#edece8] overflow-x-auto whitespace-nowrap text-xs text-[#222a36]/75 flex items-center gap-2">
+        <div className="px-4 sm:px-5 py-2.5 border-b border-[#222a36]/25 bg-[#f6f6f4] overflow-x-auto whitespace-nowrap text-xs text-[#222a36]/75 flex items-center gap-2">
           <span className="font-sans font-semibold text-[10px] uppercase tracking-[0.12em] text-[#fa3636]">
             Concordance Index:
           </span>
@@ -301,7 +301,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
             <button
               key={term.term}
               onClick={() => setSearchQuery(term.term)}
-              className="px-2 py-0.5 bg-[#edece8] hover:bg-[#9cc4ff]/40 text-[#222a36] border border-[#222a36]/25 hover:border-[#222a36] font-sans text-[11px] transition-colors cursor-pointer"
+              className="px-2 py-0.5 bg-[#f6f6f4] hover:bg-[#9cc4ff]/40 text-[#222a36] border border-[#222a36]/25 hover:border-[#222a36] font-sans text-[11px] transition-colors cursor-pointer"
             >
               {term.term}
             </button>
@@ -327,7 +327,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
               <div
                 key={item.id}
                 onClick={item.action}
-                className="p-3.5 sm:p-4 border border-[#222a36]/25 bg-[#edece8] hover:border-[#222a36] hover:bg-[#9cc4ff]/15 transition-all cursor-pointer group"
+                className="p-3.5 sm:p-4 border border-[#222a36]/25 bg-[#f6f6f4] hover:border-[#222a36] hover:bg-[#9cc4ff]/15 transition-all cursor-pointer group"
               >
                 <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs font-serif mb-1">
                   <span className="px-1.5 py-0.5 text-[10px] uppercase font-sans tracking-[0.1em] bg-[#9cc4ff]/35 border border-[#222a36]/30 text-[#222a36] font-semibold">
@@ -336,7 +336,7 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
                   <span className="text-[11px] font-sans text-[#222a36]/70">{item.source}</span>
                 </div>
 
-                <h4 className="font-display text-lg sm:text-[19px] font-normal text-[#222a36] group-hover:text-[#fa3636] transition-colors mb-1.5 leading-[1.22]">
+                <h4 className="font-display text-[20px] sm:text-[21px] font-medium text-[#222a36] group-hover:text-[#fa3636] transition-colors mb-1.5 leading-[1.18]">
                   {renderDemopocrisy(item.title)}
                 </h4>
 
@@ -380,14 +380,14 @@ export const ResearchSearchModal: React.FC<ResearchSearchModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-3.5 sm:p-4 bg-[#edece8] border-t border-[#222a36] text-xs text-[#222a36]/75 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="p-3.5 sm:p-4 bg-[#f6f6f4] border-t border-[#222a36] text-xs text-[#222a36]/75 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
             <strong className="text-[#222a36]">Recommended Research Query Axes:</strong> Filter by{' '}
             <em>Sell / Jackson / Riley</em> doctrines or inspect the <em>Laboratory Overrides</em> dataset.
           </div>
           <button
             onClick={onClose}
-            className="w-full sm:w-auto px-4 py-1.5 bg-[#222a36] text-[#edece8] font-sans text-[11px] uppercase tracking-[0.1em] hover:bg-[#fa3636] transition-colors shrink-0 cursor-pointer"
+            className="w-full sm:w-auto px-4 py-1.5 bg-[#222a36] text-[#f6f6f4] font-sans text-[11px] uppercase tracking-[0.1em] hover:bg-[#fa3636] transition-colors shrink-0 cursor-pointer"
           >
             Close Search
           </button>

@@ -94,7 +94,7 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
         <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#fa3636] font-semibold mb-2">
           Primary Source Documentary Repository · 2021–2026
         </p>
-        <h1 className="text-[28px] sm:text-[36px] lg:text-[42px] font-display text-[#222a36] font-normal tracking-[-0.015em] leading-[1.12] mb-3">
+        <h1 className="text-[30px] sm:text-[38px] lg:text-[46px] font-display text-[#222a36] font-normal tracking-[-0.015em] leading-[1.08] mb-3">
           Court Documents &amp; Official Filings Index
         </h1>
         <p className="text-sm sm:text-base font-serif italic text-[#222a36]/70 max-w-3xl leading-relaxed">
@@ -103,7 +103,7 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
       </div>
 
       {/* Aggregate Telemetry Strip */}
-      <div className="bg-[#edece8] border border-[#222a36] mb-8 grid grid-cols-2 sm:grid-cols-4 text-center font-serif">
+      <div className="bg-[#f6f6f4] border border-[#222a36] mb-8 grid grid-cols-2 sm:grid-cols-4 text-center font-serif">
         <div className="p-4 border-b sm:border-b-0 border-r border-[#222a36]/25">
           <div className="text-2xl sm:text-[28px] font-display font-normal text-[#222a36] tabular-nums">
             {COURT_FILINGS.length}
@@ -139,9 +139,9 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
       </div>
 
       {/* Search & Docket Filter Ribbon */}
-      <div className="no-print bg-[#edece8] border border-[#222a36]/25 border-t-[2px] border-t-[#222a36] p-4 sm:p-5 mb-8 space-y-4">
+      <div className="no-print bg-[#f6f6f4] border border-[#222a36]/25 border-t-[2px] border-t-[#222a36] p-4 sm:p-5 mb-8 space-y-4">
         {/* Search Input */}
-        <div className="flex items-center gap-3 border border-[#222a36]/25 bg-[#edece8] px-3 py-2 focus-within:border-[#222a36]">
+        <div className="flex items-center gap-3 border border-[#222a36]/25 bg-[#f6f6f4] px-3 py-2 focus-within:border-[#222a36]">
           <Search className="w-4 h-4 text-[#fa3636] shrink-0" />
           <input
             type="text"
@@ -169,8 +169,8 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
             onClick={() => onSelectDocket('all')}
             className={`px-3 py-1.5 text-[11px] font-sans uppercase tracking-[0.07em] border transition-colors cursor-pointer ${
               selectedDocket === 'all'
-                ? 'bg-[#222a36] border-[#222a36] text-[#edece8] font-medium'
-                : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]/75 hover:border-[#222a36] hover:text-[#222a36]'
+                ? 'bg-[#222a36] border-[#222a36] text-[#f6f6f4] font-medium'
+                : 'bg-[#f6f6f4] border-[#222a36]/25 text-[#222a36]/75 hover:border-[#222a36] hover:text-[#222a36]'
             }`}
           >
             All Dockets ({COURT_FILINGS.length})
@@ -185,8 +185,8 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
                 onClick={() => onSelectDocket(d.caseKey)}
                 className={`px-2.5 py-1.5 text-xs font-mono tracking-[0.02em] border transition-colors cursor-pointer tabular-nums ${
                   isActive
-                    ? 'bg-[#222a36] border-[#222a36] text-[#edece8] font-semibold'
-                    : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]/75 hover:border-[#222a36] hover:text-[#222a36]'
+                    ? 'bg-[#222a36] border-[#222a36] text-[#f6f6f4] font-semibold'
+                    : 'bg-[#f6f6f4] border-[#222a36]/25 text-[#222a36]/75 hover:border-[#222a36] hover:text-[#222a36]'
                 }`}
                 title={`${d.docketLabel} — ${d.title}`}
               >
@@ -210,7 +210,7 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
             <button
               type="button"
               onClick={() => onOpenCaseAnalysis(activeDocketMeta.caseKey)}
-              className="w-full sm:w-auto justify-center px-3.5 py-1.5 bg-[#222a36] hover:bg-[#fa3636] text-[#edece8] font-sans text-[11px] uppercase tracking-[0.07em] font-medium flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
+              className="w-full sm:w-auto justify-center px-3.5 py-1.5 bg-[#222a36] hover:bg-[#fa3636] text-[#f6f6f4] font-sans text-[11px] uppercase tracking-[0.07em] font-medium flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
             >
               <span>Read Full Case Analysis</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -221,7 +221,7 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
 
       {/* Grouped Docket Tables */}
       {groupedByDocket.length === 0 ? (
-        <div className="border border-[#222a36]/25 bg-[#edece8] p-12 text-center font-serif text-[#222a36]/70">
+        <div className="border border-[#222a36]/25 bg-[#f6f6f4] p-12 text-center font-serif text-[#222a36]/70">
           <p className="text-base italic mb-2">
             No court documents matched your filter criteria.
           </p>
@@ -241,10 +241,10 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
           {groupedByDocket.map((group) => (
             <section
               key={group.caseKey}
-              className="border border-[#222a36] bg-[#edece8]"
+              className="border border-[#222a36] bg-[#f6f6f4]"
             >
               {/* Docket Folder Header */}
-              <div className="bg-[#edece8] border-b border-[#222a36] px-4 sm:px-5 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="bg-[#f6f6f4] border-b border-[#222a36] px-4 sm:px-5 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2 text-[11px] font-sans uppercase tracking-[0.08em] text-[#fa3636] font-semibold">
                     <span className="font-mono">{group.docketLabel}</span>
@@ -255,7 +255,7 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
                       {group.docs.length} Documents
                     </span>
                   </div>
-                  <h2 className="text-[19px] sm:text-[22px] font-display font-normal text-[#222a36] mt-0.5 leading-[1.2]">
+                  <h2 className="text-[21px] sm:text-[24px] font-display font-medium text-[#222a36] mt-0.5 leading-[1.18]">
                     {group.title}
                   </h2>
                 </div>
@@ -264,7 +264,7 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenCaseAnalysis(group.caseKey)}
-                    className="no-print w-full sm:w-auto justify-center px-3.5 py-1.5 border border-[#222a36] bg-[#edece8] hover:bg-[#222a36] hover:text-[#edece8] text-[#222a36] font-sans text-[11px] uppercase tracking-[0.07em] font-medium flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
+                    className="no-print w-full sm:w-auto justify-center px-3.5 py-1.5 border border-[#222a36] bg-[#f6f6f4] hover:bg-[#222a36] hover:text-[#f6f6f4] text-[#222a36] font-sans text-[11px] uppercase tracking-[0.07em] font-medium flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
                   >
                     <span>Case Analysis</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -276,7 +276,7 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left text-xs sm:text-sm font-serif">
                   <thead>
-                    <tr className="border-b border-[#222a36]/25 bg-[#edece8] text-[10.5px] font-sans uppercase tracking-[0.09em] text-[#222a36]/70">
+                    <tr className="border-b border-[#222a36]/25 bg-[#f6f6f4] text-[10.5px] font-sans uppercase tracking-[0.09em] text-[#222a36]/70">
                       <th className="py-2.5 px-3 sm:px-4 w-10 text-center">#</th>
                       <th className="py-2.5 px-3 sm:px-4">Document Name</th>
                       <th className="py-2.5 px-4 whitespace-nowrap hidden md:table-cell">
@@ -323,7 +323,7 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
                             <button
                               type="button"
                               onClick={() => handleCopyUrl(doc)}
-                              className="p-1.5 border border-[#222a36]/25 hover:border-[#222a36] bg-[#edece8] text-[#222a36]/70 hover:text-[#222a36] cursor-pointer"
+                              className="p-1.5 border border-[#222a36]/25 hover:border-[#222a36] bg-[#f6f6f4] text-[#222a36]/70 hover:text-[#222a36] cursor-pointer"
                               title="Copy Google Drive PDF URL"
                             >
                               {copiedId === doc.id ? (
@@ -336,7 +336,7 @@ export const CourtFilingsPage: React.FC<CourtFilingsPageProps> = ({
                               href={doc.directUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 px-2.5 py-1 border border-[#222a36] bg-[#edece8] hover:bg-[#222a36] hover:text-[#edece8] font-sans text-[10.5px] uppercase tracking-[0.07em] font-medium transition-colors"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 border border-[#222a36] bg-[#f6f6f4] hover:bg-[#222a36] hover:text-[#f6f6f4] font-sans text-[10.5px] uppercase tracking-[0.07em] font-medium transition-colors"
                             >
                               <span>Open PDF</span>
                               <ExternalLink className="w-3 h-3" />

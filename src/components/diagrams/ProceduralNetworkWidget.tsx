@@ -396,7 +396,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
       .attr('fill', (d) => getNodeColor(d.type))
       .attr('stroke', (d) => {
         if (d.id === selectedNodeId) return '#fa3636';
-        return d.type === 'Agency' ? '#222a36' : '#edece8';
+        return d.type === 'Agency' ? '#222a36' : '#f6f6f4';
       })
       .attr('stroke-width', (d) => (d.id === selectedNodeId ? 3 : d.type === 'Agency' ? 1.25 : 1.5))
       .attr('opacity', (d) => (!selectedNodeId || neighborIds.has(d.id) ? 1 : 0.25));
@@ -503,14 +503,14 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
 
   const badgeStyle =
     inspectedNode.type === 'Failure Mode'
-      ? 'bg-[#fa3636] text-[#edece8] border-[#222a36]'
+      ? 'bg-[#fa3636] text-[#f6f6f4] border-[#222a36]'
       : inspectedNode.type === 'Agency'
       ? 'bg-[#9cc4ff] text-[#222a36] border-[#222a36]'
       : inspectedNode.type === 'Reform'
-      ? 'bg-[#4b5563] text-[#edece8] border-[#222a36]'
+      ? 'bg-[#4b5563] text-[#f6f6f4] border-[#222a36]'
       : inspectedNode.type === 'Case'
-      ? 'bg-[#222a36] text-[#edece8] border-[#222a36]'
-      : 'bg-[#edece8] text-[#222a36] border-[#222a36]/35';
+      ? 'bg-[#222a36] text-[#f6f6f4] border-[#222a36]'
+      : 'bg-[#f6f6f4] text-[#222a36] border-[#222a36]/35';
 
   const handleReset = () => {
     setSearch('');
@@ -528,7 +528,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
           <span>FIG 04.1 · CLARION SENTINEL RELATIONAL GRAPH</span>
           <span>57 NODES · 80 DIRECTIONAL EDGES</span>
         </div>
-        <h3 className="font-display text-[24px] sm:text-[30px] leading-[1.14] font-normal tracking-[-0.015em] text-[#222a36] mb-2">
+        <h3 className="font-display text-[26px] sm:text-[32px] leading-[1.12] font-normal tracking-[-0.015em] text-[#222a36] mb-2">
           57-node procedural justice network.
         </h3>
         <p className="text-sm text-[#222a36]/75 max-w-2xl leading-relaxed">
@@ -548,7 +548,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="e.g. SPD, Harborview, 658959…"
-            className="h-9 px-3 bg-[#edece8] border border-[#222a36] text-xs font-serif text-[#222a36] placeholder-[#222a36]/45 focus:outline-none w-full sm:w-52"
+            className="h-9 px-3 bg-[#f6f6f4] border border-[#222a36] text-xs font-serif text-[#222a36] placeholder-[#222a36]/45 focus:outline-none w-full sm:w-52"
           />
         </div>
 
@@ -560,7 +560,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
             id="net-pathway"
             value={pathway}
             onChange={(e) => setPathway(e.target.value as PathwayFilter)}
-            className="w-full max-w-full sm:w-auto h-9 px-3 bg-[#edece8] border border-[#222a36] text-xs font-serif text-[#222a36] focus:outline-none"
+            className="w-full max-w-full sm:w-auto h-9 px-3 bg-[#f6f6f4] border border-[#222a36] text-xs font-serif text-[#222a36] focus:outline-none"
           >
             <option value="all">Full 80-Edge Topology</option>
             <option value="spd">SPD Chokepoint (6 of 7 Cases)</option>
@@ -576,8 +576,8 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
             onClick={() => setLayout('clustered')}
             className={`h-9 px-3.5 border border-[#222a36] font-sans text-[11px] uppercase tracking-[0.08em] transition-colors cursor-pointer ${
               layout === 'clustered'
-                ? 'bg-[#222a36] text-[#edece8]'
-                : 'bg-[#edece8] text-[#222a36] hover:bg-[#9cc4ff]/35'
+                ? 'bg-[#222a36] text-[#f6f6f4]'
+                : 'bg-[#f6f6f4] text-[#222a36] hover:bg-[#9cc4ff]/35'
             }`}
           >
             Clustered
@@ -587,8 +587,8 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
             onClick={() => setLayout('force')}
             className={`h-9 px-3.5 border border-[#222a36] font-sans text-[11px] uppercase tracking-[0.08em] transition-colors cursor-pointer ${
               layout === 'force'
-                ? 'bg-[#222a36] text-[#edece8]'
-                : 'bg-[#edece8] text-[#222a36] hover:bg-[#9cc4ff]/35'
+                ? 'bg-[#222a36] text-[#f6f6f4]'
+                : 'bg-[#f6f6f4] text-[#222a36] hover:bg-[#9cc4ff]/35'
             }`}
           >
             Force-Directed
@@ -596,7 +596,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
           <button
             type="button"
             onClick={handleReset}
-            className="h-9 px-3.5 border border-[#222a36] bg-[#edece8] hover:bg-[#edece8] font-sans text-[11px] uppercase tracking-[0.08em] text-[#222a36] cursor-pointer"
+            className="h-9 px-3.5 border border-[#222a36] bg-[#f6f6f4] hover:bg-[#f6f6f4] font-sans text-[11px] uppercase tracking-[0.08em] text-[#222a36] cursor-pointer"
           >
             Reset
           </button>
@@ -605,8 +605,8 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
 
       {/* Canvas + Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div className="lg:col-span-7 min-w-0 bg-[#edece8] border border-[#222a36]">
-          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 border-b border-[#222a36]/25 bg-[#edece8] font-sans text-[10.5px] text-[#222a36]/75">
+        <div className="lg:col-span-7 min-w-0 bg-[#f6f6f4] border border-[#222a36]">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 border-b border-[#222a36]/25 bg-[#f6f6f4] font-sans text-[10.5px] text-[#222a36]/75">
             <span>Click any node to isolate its 1-hop neighborhood. Drag or scroll to pan/zoom.</span>
             <span className="font-mono font-semibold text-[#222a36] tabular-nums">
               {visibleNodes.length} Nodes / {finalEdges.length} Edges
@@ -615,12 +615,12 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
 
           <svg
             ref={svgRef}
-            className="w-full h-[340px] sm:h-[490px] block cursor-grab active:cursor-grabbing bg-[#edece8]"
+            className="w-full h-[340px] sm:h-[490px] block cursor-grab active:cursor-grabbing bg-[#f6f6f4]"
             role="img"
             aria-label="Interactive 57-node relational network"
           />
 
-          <div className="flex flex-wrap gap-3 sm:gap-4 px-3.5 py-2.5 border-t border-[#222a36]/25 bg-[#edece8] font-mono text-[10.5px] text-[#222a36]">
+          <div className="flex flex-wrap gap-3 sm:gap-4 px-3.5 py-2.5 border-t border-[#222a36]/25 bg-[#f6f6f4] font-mono text-[10.5px] text-[#222a36]">
             <span><strong style={{ color: '#222a36' }}>●</strong> Cases (7)</span>
             <span className="inline-flex items-center gap-1">
               <span className="inline-block w-2.5 h-2.5 bg-[#9cc4ff] border border-[#222a36]" />
@@ -633,7 +633,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
         </div>
 
         {/* Inspector */}
-        <aside className="lg:col-span-5 min-w-0 bg-[#edece8] border border-[#222a36] p-4 sm:p-5 flex flex-col gap-3.5" aria-live="polite">
+        <aside className="lg:col-span-5 min-w-0 bg-[#f6f6f4] border border-[#222a36] p-4 sm:p-5 flex flex-col gap-3.5" aria-live="polite">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className={`inline-block font-sans text-[10px] uppercase tracking-[0.08em] px-2 py-0.5 border font-semibold ${badgeStyle}`}>
               {inspectedNode.type}
@@ -641,7 +641,7 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
             <span className="font-mono text-[11px] text-[#222a36]/70">NODE {inspectedNode.id}</span>
           </div>
 
-          <h4 className="font-display text-[20px] sm:text-[22px] font-normal text-[#222a36] leading-[1.2]">
+          <h4 className="font-display text-[22px] sm:text-[24px] font-medium text-[#222a36] leading-[1.18]">
             {inspectedNode.label}
           </h4>
 
@@ -650,19 +650,19 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
           </p>
 
           <div className="grid grid-cols-3 gap-2">
-            <div className="bg-[#edece8] border border-[#222a36]/25 p-2.5">
+            <div className="bg-[#f6f6f4] border border-[#222a36]/25 p-2.5">
               <span className="block font-sans text-[9.5px] tracking-[0.06em] text-[#222a36]/70">DEGREE</span>
-              <span className="font-display font-normal text-xl text-[#222a36] tabular-nums">{inspectedNode.degree}</span>
+              <span className="font-display font-normal text-2xl text-[#222a36] tabular-nums">{inspectedNode.degree}</span>
             </div>
-            <div className="bg-[#edece8] border border-[#222a36]/25 p-2.5">
+            <div className="bg-[#f6f6f4] border border-[#222a36]/25 p-2.5">
               <span className="block font-sans text-[9.5px] tracking-[0.06em] text-[#222a36]/70">BETWEENNESS</span>
-              <span className="font-display font-normal text-xl text-[#222a36] tabular-nums">
+              <span className="font-display font-normal text-2xl text-[#222a36] tabular-nums">
                 {inspectedNode.betweenness.toFixed(4)}
               </span>
             </div>
-            <div className="bg-[#edece8] border border-[#222a36]/25 p-2.5">
+            <div className="bg-[#f6f6f4] border border-[#222a36]/25 p-2.5">
               <span className="block font-sans text-[9.5px] tracking-[0.06em] text-[#222a36]/70">REACH</span>
-              <span className="font-display font-normal text-xl text-[#222a36] tabular-nums">{inspectedNode.reach}</span>
+              <span className="font-display font-normal text-2xl text-[#222a36] tabular-nums">{inspectedNode.reach}</span>
             </div>
           </div>
 
@@ -681,13 +681,13 @@ export const ProceduralNetworkWidget: React.FC<{ embedded?: boolean }> = ({ embe
                     <button
                       type="button"
                       onClick={() => setSelectedNodeId(other.id)}
-                      className="w-full text-left flex items-center justify-between gap-2 px-2.5 py-1.5 bg-[#edece8] border border-[#222a36]/25 hover:border-[#222a36] hover:bg-[#9cc4ff]/25 text-xs text-[#222a36] cursor-pointer transition-colors"
+                      className="w-full text-left flex items-center justify-between gap-2 px-2.5 py-1.5 bg-[#f6f6f4] border border-[#222a36]/25 hover:border-[#222a36] hover:bg-[#9cc4ff]/25 text-xs text-[#222a36] cursor-pointer transition-colors"
                     >
                       <span>
                         <strong>{isOut ? '→' : '←'} {other.short}</strong>{' '}
                         <span className="text-[#222a36]/70">({other.type})</span>
                       </span>
-                      <span className="font-mono text-[9.5px] uppercase px-1.5 py-0.5 bg-[#edece8] text-[#fa3636] border border-[#fa3636] shrink-0 font-semibold">
+                      <span className="font-mono text-[9.5px] uppercase px-1.5 py-0.5 bg-[#f6f6f4] text-[#fa3636] border border-[#fa3636] shrink-0 font-semibold">
                         {e.rel}
                       </span>
                     </button>

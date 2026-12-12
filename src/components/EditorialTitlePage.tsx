@@ -16,13 +16,13 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
   onOpenPolicyOfTruth,
 }) => {
   return (
-    <div className="bg-[#edece8] text-[#222a36]">
+    <div className="bg-[#f6f6f4] text-[#222a36]">
       {/* SPACE 2 JUST UNDER THE HEADER BAR: Balanced Broadsheet Hero (Headline Left + Docket Corpus Panel Right) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-7 sm:pt-11 pb-10 sm:pb-14 border-b border-[#222a36]">
         {/* Hero Headline & Right Corpus Queue Split (mirrors reference layout) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-6 sm:pb-8">
           <div className="lg:col-span-8 min-w-0">
-            <h1 className="font-display font-normal text-[36px] sm:text-[52px] md:text-[60px] lg:text-[66px] leading-[1.08] tracking-[-0.015em] text-[#222a36]">
+            <h1 className="font-display font-normal text-[42px] sm:text-[58px] md:text-[66px] lg:text-[74px] leading-[1.03] tracking-[-0.02em] text-[#222a36]">
               Mapping{' '}
               <em className="italic font-normal text-[#fa3636]">administrative</em>
               <br className="hidden sm:inline" />{' '}
@@ -45,7 +45,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
             </div>
 
             <div className="flex items-start gap-3.5">
-              <span className="font-display font-normal text-[40px] leading-[0.9] text-[#222a36] tabular-nums shrink-0">
+              <span className="font-display font-normal text-[44px] leading-[0.88] text-[#222a36] tabular-nums shrink-0">
                 9
               </span>
               <p className="font-serif italic text-[13px] leading-snug text-[#222a36]/80">
@@ -99,7 +99,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               An empirical, mathematical, and psychoanalytic inquiry into administrative compression, competency restoration loops, and federal constitutional conflicts across nine proceedings with zero jury trials.
             </p>
 
-            <div className="border-y border-[#222a36] bg-[#edece8] px-4 sm:px-5 py-4 text-sm sm:text-[15.5px] font-serif leading-relaxed text-[#222a36]">
+            <div className="border-y border-[#222a36] bg-[#f6f6f4] px-4 sm:px-5 py-4 text-sm sm:text-[15.5px] font-serif leading-relaxed text-[#222a36]">
               <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#fa3636] mr-2">
                 Note on the Present Edition
               </span>
@@ -110,7 +110,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               <button
                 type="button"
                 onClick={onStartReading}
-                className="inline-flex items-center gap-2.5 px-5 h-11 bg-[#222a36] hover:bg-[#fa3636] text-[#edece8] font-sans text-[13px] font-medium transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-5 h-11 bg-[#222a36] hover:bg-[#fa3636] text-[#f6f6f4] font-sans text-[13px] font-medium transition-colors cursor-pointer"
               >
                 <span>Begin the Monograph</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -271,7 +271,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
         {/* Essay Prose + Editorial Preface */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-10 border-b border-[#222a36]">
           <div className="lg:col-span-4 min-w-0">
-            <h2 className="font-display font-normal text-[30px] sm:text-[36px] lg:text-[40px] leading-[1.1] tracking-[-0.015em] text-[#222a36]">
+            <h2 className="font-display font-normal text-[32px] sm:text-[38px] lg:text-[42px] leading-[1.08] tracking-[-0.015em] text-[#222a36]">
               When{' '}
               <em className="italic font-normal text-[#fa3636]">procedure</em>{' '}
               replaces proof.
@@ -296,7 +296,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
         {/* The Four Layers of Why */}
         <div className="pt-10 pb-10 border-b border-[#222a36]">
           <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
-            <h2 className="font-display font-normal text-[24px] sm:text-[30px] lg:text-[34px] leading-[1.14] tracking-[-0.015em] text-[#222a36]">
+            <h2 className="font-display font-normal text-[26px] sm:text-[32px] lg:text-[36px] leading-[1.12] tracking-[-0.015em] text-[#222a36]">
               The Four Layers of “Why” Interrogated in This Thesis
             </h2>
             <span className="font-sans text-[11px] uppercase tracking-[0.09em] text-[#222a36]/70">
@@ -305,11 +305,11 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#222a36] divide-y sm:divide-y-0 sm:divide-x divide-[#222a36]">
-            <div className="p-4 sm:p-5 bg-[#edece8] sm:border-b lg:border-b-0 border-[#222a36]">
+            <div className="p-4 sm:p-5 bg-[#f6f6f4] sm:border-b lg:border-b-0 border-[#222a36]">
               <span className="inline-block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#fa3636] mb-1.5">
                 01 · Institutional
               </span>
-              <h3 className="font-display font-normal text-[18px] sm:text-[20px] text-[#222a36] mb-1.5 leading-[1.2]">
+              <h3 className="font-display font-medium text-[19px] sm:text-[21px] text-[#222a36] mb-1.5 leading-[1.18]">
                 Institutional Incentive Layer
               </h3>
               <p className="text-[13.5px] text-[#222a36]/75 font-serif leading-relaxed">
@@ -317,11 +317,11 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 bg-[#edece8] sm:border-b lg:border-b-0 border-[#222a36]">
+            <div className="p-4 sm:p-5 bg-[#f6f6f4] sm:border-b lg:border-b-0 border-[#222a36]">
               <span className="inline-block px-1.5 py-0.5 bg-[#9cc4ff]/45 font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#222a36] mb-1.5">
                 02 · Epistemic
               </span>
-              <h3 className="font-display font-normal text-[18px] sm:text-[20px] text-[#222a36] mb-1.5 leading-[1.2]">
+              <h3 className="font-display font-medium text-[19px] sm:text-[21px] text-[#222a36] mb-1.5 leading-[1.18]">
                 Epistemic / Cognitive Layer
               </h3>
               <p className="text-[13.5px] text-[#222a36]/75 font-serif leading-relaxed">
@@ -329,11 +329,11 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 bg-[#edece8]">
+            <div className="p-4 sm:p-5 bg-[#f6f6f4]">
               <span className="inline-block font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#fa3636] mb-1.5">
                 03 · Psychological
               </span>
-              <h3 className="font-display font-normal text-[18px] sm:text-[20px] text-[#222a36] mb-1.5 leading-[1.2]">
+              <h3 className="font-display font-medium text-[19px] sm:text-[21px] text-[#222a36] mb-1.5 leading-[1.18]">
                 Psychological &amp; Cultural Force
               </h3>
               <p className="text-[13.5px] text-[#222a36]/75 font-serif leading-relaxed">
@@ -341,11 +341,11 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
               </p>
             </div>
 
-            <div className="p-4 sm:p-5 bg-[#edece8]">
+            <div className="p-4 sm:p-5 bg-[#f6f6f4]">
               <span className="inline-block px-1.5 py-0.5 bg-[#9cc4ff] font-sans text-[10.5px] font-semibold uppercase tracking-[0.09em] text-[#222a36] mb-1.5">
                 04 · Trajectory
               </span>
-              <h3 className="font-display font-normal text-[18px] sm:text-[20px] text-[#222a36] mb-1.5 leading-[1.2]">
+              <h3 className="font-display font-medium text-[19px] sm:text-[21px] text-[#222a36] mb-1.5 leading-[1.18]">
                 Forward Trajectory &amp; Reclamation
               </h3>
               <p className="text-[13.5px] text-[#222a36]/75 font-serif leading-relaxed">
@@ -356,7 +356,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
         </div>
 
         {/* Sovereign Ground-0 Z-Axis Callout */}
-        <div className="mt-8 p-4 sm:p-5 border border-[#222a36] bg-[#edece8] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-8 p-4 sm:p-5 border border-[#222a36] bg-[#f6f6f4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-4 min-w-0">
             <div
               className="w-9 h-9 shrink-0 border border-[#222a36] bg-[#9cc4ff] text-[#222a36] flex items-center justify-center font-mono text-[10px] font-semibold"

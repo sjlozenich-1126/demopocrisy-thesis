@@ -57,25 +57,25 @@
 
 @theme {
   --font-serif: "Rhymes", "STIX Two Text", Georgia, serif;
-  --font-display: "Hedvig Letters Serif", Georgia, serif;
+  --font-display: "EB Garamond", Georgia, serif;
   --font-sans: "Instrument Sans", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  /* Editorial Broadsheet Palette: #edece8 Uniform Archival Ground, #222a36 Ink & Rules, Accents #fa3636 & #9cc4ff */
-  --color-canvas: #edece8;
-  --color-paper: #edece8;
-  --color-paper-lifted: #edece8;
+  /* Editorial Broadsheet Palette: #f6f6f4 Uniform Archival Ground, #222a36 Ink & Rules, Accents #fa3636 & #9cc4ff */
+  --color-canvas: #f6f6f4;
+  --color-paper: #f6f6f4;
+  --color-paper-lifted: #f6f6f4;
   --color-ink: #222a36;
   --color-rule: #222a36;
   --color-accent-blue: #9cc4ff;
   --color-accent-terracotta: #fa3636;
 }
 
-/* Archival broadsheet typography: Rhymes/STIX Two Text for prose, Hedvig Letters Serif for titles & headings */
+/* Archival broadsheet typography: Rhymes/STIX Two Text for prose, EB Garamond for titles & headings */
 body {
   font-family: var(--font-serif);
   font-weight: 400;
-  background-color: #edece8;
+  background-color: #f6f6f4;
   color: #222a36;
   overflow-x: clip;
 }
@@ -127,13 +127,13 @@ h4 em,
   background-repeat: repeat-x;
 }
 
-/* Scrollbar aligned with #edece8 / #222a36 / #fa3636 */
+/* Scrollbar aligned with #f6f6f4 / #222a36 / #fa3636 */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #edece8;
+  background: #f6f6f4;
   border-left: 1px solid #222a36;
 }
 ::-webkit-scrollbar-thumb {
@@ -151,7 +151,7 @@ h4 em,
   }
 
   body {
-    background: #edece8 !important;
+    background: #f6f6f4 !important;
     background-image: none !important;
     color: #222a36 !important;
     font-size: 11pt !important;

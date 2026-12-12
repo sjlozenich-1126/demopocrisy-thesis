@@ -219,10 +219,10 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
 
   const badgeClass =
     selected.phaseType === 'custody'
-      ? 'bg-[#222a36] text-[#edece8] border-[#222a36]'
+      ? 'bg-[#222a36] text-[#f6f6f4] border-[#222a36]'
       : selected.phaseType === 'portal'
       ? 'bg-[#9cc4ff]/45 text-[#222a36] border-[#222a36]'
-      : 'bg-[#fa3636] text-[#edece8] border-[#222a36]';
+      : 'bg-[#fa3636] text-[#f6f6f4] border-[#222a36]';
 
   const rowH = 36;
   const leftPad = 195;
@@ -248,7 +248,7 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
         <span>AUDIT WINDOW: 2020–2026 · 9 DOCKETS</span>
       </div>
 
-      <h3 className="font-display text-[24px] sm:text-[30px] leading-[1.14] font-normal tracking-[-0.015em] text-[#222a36] mb-2">
+      <h3 className="font-display text-[26px] sm:text-[32px] leading-[1.12] font-normal tracking-[-0.015em] text-[#222a36] mb-2">
         Discrepancy Telemetry &amp; Temporal Overlap Matrix
       </h3>
       <p className="text-sm text-[#222a36]/75 max-w-2xl leading-relaxed mb-5">
@@ -269,8 +269,8 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
               onClick={() => setCurrentMetric(m.id)}
               className={`h-9 px-3.5 border border-[#222a36] font-sans text-[11px] uppercase tracking-[0.08em] transition-colors cursor-pointer ${
                 currentMetric === m.id
-                  ? 'bg-[#222a36] text-[#edece8]'
-                  : 'bg-[#edece8] text-[#222a36] hover:bg-[#9cc4ff]/35'
+                  ? 'bg-[#222a36] text-[#f6f6f4]'
+                  : 'bg-[#f6f6f4] text-[#222a36] hover:bg-[#9cc4ff]/35'
               }`}
             >
               {m.label}
@@ -286,7 +286,7 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
             id="telemetry-docket-select"
             value={selectedDocketId}
             onChange={(e) => setSelectedDocketId(e.target.value)}
-            className="w-full max-w-full sm:w-auto h-9 px-3 bg-[#edece8] border border-[#222a36] text-xs font-serif text-[#222a36] focus:outline-none"
+            className="w-full max-w-full sm:w-auto h-9 px-3 bg-[#f6f6f4] border border-[#222a36] text-xs font-serif text-[#222a36] focus:outline-none"
           >
             {TELEMETRY_DATA.map((d) => (
               <option key={d.id} value={d.id}>
@@ -298,12 +298,12 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
       </div>
 
       {/* KPI Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 border border-[#222a36] bg-[#edece8] mb-5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 border border-[#222a36] bg-[#f6f6f4] mb-5">
         <div className="p-3 sm:p-4 border-b lg:border-b-0 border-r border-[#222a36]/25">
           <span className="block font-sans text-[10px] uppercase tracking-[0.1em] text-[#222a36]/70 mb-1">
             Mean Discrepancy Index
           </span>
-          <span className="block font-display font-normal text-xl sm:text-3xl text-[#222a36] leading-none tabular-nums">
+          <span className="block font-display font-normal text-2xl sm:text-[32px] text-[#222a36] leading-none tabular-nums">
             88.4 / 100
           </span>
           <span className="block font-mono text-[10px] sm:text-[10.5px] text-[#fa3636] mt-1">
@@ -314,7 +314,7 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
           <span className="block font-sans text-[10px] uppercase tracking-[0.1em] text-[#222a36]/70 mb-1">
             Unproduced Primary Evidence
           </span>
-          <span className="block font-display font-normal text-xl sm:text-3xl text-[#222a36] leading-none tabular-nums">
+          <span className="block font-display font-normal text-2xl sm:text-[32px] text-[#222a36] leading-none tabular-nums">
             1,340+ Days
           </span>
           <span className="block font-mono text-[10px] sm:text-[10.5px] text-[#fa3636] mt-1">
@@ -325,7 +325,7 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
           <span className="block font-sans text-[10px] uppercase tracking-[0.1em] text-[#222a36]/70 mb-1">
             Dual-Memory Split Rate
           </span>
-          <span className="block font-display font-normal text-xl sm:text-3xl text-[#222a36] leading-none tabular-nums">
+          <span className="block font-display font-normal text-2xl sm:text-[32px] text-[#222a36] leading-none tabular-nums">
             7 of 9 Dockets
           </span>
           <span className="block font-mono text-[10px] sm:text-[10.5px] text-[#fa3636] mt-1">
@@ -336,7 +336,7 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
           <span className="block font-sans text-[10px] uppercase tracking-[0.1em] text-[#222a36]/70 mb-1">
             Max Tolling / Bed-Wait Lag
           </span>
-          <span className="block font-display font-normal text-xl sm:text-3xl text-[#222a36] leading-none tabular-nums">
+          <span className="block font-display font-normal text-2xl sm:text-[32px] text-[#222a36] leading-none tabular-nums">
             200 Days
           </span>
           <span className="block font-mono text-[10px] sm:text-[10.5px] text-[#fa3636] mt-1">
@@ -347,7 +347,7 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
 
       {/* Upper Split: Bar Telemetry + Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mb-5">
-        <div className="lg:col-span-7 min-w-0 overflow-x-auto bg-[#edece8] border border-[#222a36] p-4 sm:p-5">
+        <div className="lg:col-span-7 min-w-0 overflow-x-auto bg-[#f6f6f4] border border-[#222a36] p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3 border-b border-[#222a36]/25">
             <span className="font-sans text-[10.5px] uppercase tracking-[0.08em] text-[#222a36]/70">
               {chartTitle}
@@ -450,7 +450,7 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
         </div>
 
         {/* Inspector */}
-        <aside className="lg:col-span-5 min-w-0 bg-[#edece8] border border-[#222a36] p-4 sm:p-5 flex flex-col gap-3.5" aria-live="polite">
+        <aside className="lg:col-span-5 min-w-0 bg-[#f6f6f4] border border-[#222a36] p-4 sm:p-5 flex flex-col gap-3.5" aria-live="polite">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className={`inline-block font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-0.5 border font-semibold ${badgeClass}`}>
               Docket #{selected.id}
@@ -458,7 +458,7 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
             <span className="font-mono text-[11px] text-[#222a36]/70">{selected.span}</span>
           </div>
 
-          <h4 className="font-display text-[20px] sm:text-[22px] font-normal text-[#222a36] leading-[1.2]">
+          <h4 className="font-display text-[22px] sm:text-[24px] font-medium text-[#222a36] leading-[1.18]">
             {selected.title}
           </h4>
 
@@ -467,19 +467,19 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
           </p>
 
           <div className="grid grid-cols-3 gap-2">
-            <div className="bg-[#edece8] border border-[#222a36]/25 p-2.5">
+            <div className="bg-[#f6f6f4] border border-[#222a36]/25 p-2.5">
               <span className="block font-sans text-[9px] uppercase tracking-[0.08em] text-[#222a36]/70">Audit Score</span>
               <strong className="block font-mono text-sm font-semibold text-[#fa3636] mt-0.5 tabular-nums">
                 {selected[currentMetric]} / 100
               </strong>
             </div>
-            <div className="bg-[#edece8] border border-[#222a36]/25 p-2.5">
+            <div className="bg-[#f6f6f4] border border-[#222a36]/25 p-2.5">
               <span className="block font-sans text-[9px] uppercase tracking-[0.08em] text-[#222a36]/70">Portal Fidelity</span>
               <strong className="block font-mono text-sm font-semibold text-[#222a36] mt-0.5 tabular-nums">
                 {selected.portalFidelity}%
               </strong>
             </div>
-            <div className="bg-[#edece8] border border-[#222a36]/25 p-2.5">
+            <div className="bg-[#f6f6f4] border border-[#222a36]/25 p-2.5">
               <span className="block font-sans text-[9px] uppercase tracking-[0.08em] text-[#222a36]/70">Latency / Lag</span>
               <strong className="block font-mono text-sm font-semibold text-[#222a36] mt-0.5 tabular-nums">
                 {selected.latencyLabel}
@@ -487,7 +487,7 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
             </div>
           </div>
 
-          <div className="bg-[#edece8] border border-[#222a36]/25 border-l-2 border-l-[#fa3636] p-3.5">
+          <div className="bg-[#f6f6f4] border border-[#222a36]/25 border-l-2 border-l-[#fa3636] p-3.5">
             <div className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fa3636] font-semibold mb-1">
               Forensic Divergence Proof
             </div>
@@ -495,13 +495,13 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div className="bg-[#edece8] border border-[#222a36]/25 p-2.5">
+            <div className="bg-[#f6f6f4] border border-[#222a36]/25 p-2.5">
               <span className="block font-sans text-[9px] uppercase tracking-[0.08em] text-[#222a36]/70 mb-1">
                 Public Portal Status
               </span>
               <span className="text-xs font-medium text-[#222a36]">{selected.pub}</span>
             </div>
-            <div className="bg-[#edece8] border border-[#222a36]/25 p-2.5">
+            <div className="bg-[#f6f6f4] border border-[#222a36]/25 p-2.5">
               <span className="block font-sans text-[9px] uppercase tracking-[0.08em] text-[#222a36]/70 mb-1">
                 Clerk / Lab Substrate
               </span>
@@ -512,7 +512,7 @@ export const DiscrepancyTelemetryWidget: React.FC<{ embedded?: boolean }> = ({ e
       </div>
 
       {/* Lower Full-Width Temporal Overlap Swimlane */}
-      <div className="bg-[#edece8] border border-[#222a36] p-4 sm:p-5 overflow-x-auto">
+      <div className="bg-[#f6f6f4] border border-[#222a36] p-4 sm:p-5 overflow-x-auto">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-3 border-b border-[#222a36]/25">
           <span className="font-sans text-[10.5px] uppercase tracking-[0.08em] text-[#222a36]/70">
             Synchronized Chronological Overlap Swimlane (2020–2026) — Click Any Docket Bar to Inspect

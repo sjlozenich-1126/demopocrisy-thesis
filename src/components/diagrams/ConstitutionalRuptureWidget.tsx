@@ -131,7 +131,7 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
           <span>FIG 05.1 · CONSTITUTIONAL RUPTURE MATRIX &amp; SELL 4-PRONG AUDIT</span>
           <span>CHAPTER V · FEDERAL &amp; STATE PRECEDENTS</span>
         </div>
-        <h3 className="font-display text-[24px] sm:text-[30px] leading-[1.14] font-normal tracking-[-0.015em] text-[#222a36] mb-2">
+        <h3 className="font-display text-[26px] sm:text-[32px] leading-[1.12] font-normal tracking-[-0.015em] text-[#222a36] mb-2">
           Six-Axis Constitutional Matrix &amp; Forced Medication Audit
         </h3>
         <p className="text-sm text-[#222a36]/75 max-w-3xl leading-relaxed">
@@ -156,8 +156,8 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
             onClick={() => setAxisFilter(btn.id)}
             className={`px-3 py-1.5 border font-sans text-[11px] uppercase tracking-[0.08em] cursor-pointer transition-colors ${
               axisFilter === btn.id
-                ? 'bg-[#222a36] border-[#222a36] text-[#edece8] font-semibold'
-                : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]/75 hover:border-[#222a36] hover:text-[#222a36]'
+                ? 'bg-[#222a36] border-[#222a36] text-[#f6f6f4] font-semibold'
+                : 'bg-[#f6f6f4] border-[#222a36]/25 text-[#222a36]/75 hover:border-[#222a36] hover:text-[#222a36]'
             }`}
           >
             {btn.label}
@@ -171,7 +171,7 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
           {visibleEntries.map((item) => (
             <div
               key={item.docket}
-              className="bg-[#edece8] border border-[#222a36] border-t-2 border-t-[#222a36] p-4"
+              className="bg-[#f6f6f4] border border-[#222a36] border-t-2 border-t-[#222a36] p-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                 <span className="font-mono text-xs font-semibold text-[#222a36]">
@@ -193,12 +193,12 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
         </div>
 
         {/* Right: Sell v. United States 4-Prong Simulator */}
-        <aside className="lg:col-span-5 min-w-0 bg-[#edece8] border border-[#222a36] p-4 sm:p-5 space-y-4">
+        <aside className="lg:col-span-5 min-w-0 bg-[#f6f6f4] border border-[#222a36] p-4 sm:p-5 space-y-4">
           <div className="border-b border-[#222a36]/25 pb-3">
             <span className="font-mono text-[10px] uppercase tracking-wider text-[#fa3636] font-semibold block mb-1">
               Sell v. United States, 539 U.S. 166 (2003)
             </span>
-            <h4 className="font-display text-[20px] sm:text-[22px] font-normal text-[#222a36] leading-[1.2]">
+            <h4 className="font-display text-[22px] sm:text-[24px] font-medium text-[#222a36] leading-[1.18]">
               4-Prong Substantive Due Process Test
             </h4>
           </div>
@@ -209,8 +209,8 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
               onClick={() => setSellMode('actual')}
               className={`flex-1 min-w-[140px] px-2.5 py-2 border font-sans text-[10px] uppercase tracking-[0.08em] cursor-pointer transition-colors ${
                 sellMode === 'actual'
-                  ? 'bg-[#fa3636] border-[#222a36] text-[#edece8] font-semibold'
-                  : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36] hover:border-[#222a36]'
+                  ? 'bg-[#fa3636] border-[#222a36] text-[#f6f6f4] font-semibold'
+                  : 'bg-[#f6f6f4] border-[#222a36]/25 text-[#222a36] hover:border-[#222a36]'
               }`}
             >
               Case #658959 Actual (Post-Dismissal)
@@ -221,7 +221,7 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
               className={`flex-1 min-w-[140px] px-2.5 py-2 border font-sans text-[10px] uppercase tracking-[0.08em] cursor-pointer transition-colors ${
                 sellMode === 'trial'
                   ? 'bg-[#9cc4ff] border-[#222a36] text-[#222a36] font-semibold'
-                  : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36] hover:border-[#222a36]'
+                  : 'bg-[#f6f6f4] border-[#222a36]/25 text-[#222a36] hover:border-[#222a36]'
               }`}
             >
               Constitutional Standard (Pending Trial)
@@ -234,7 +234,7 @@ export const ConstitutionalRuptureWidget: React.FC<{ embedded?: boolean }> = ({ 
                 key={p.num}
                 className={`p-3 border text-xs ${
                   sellMode === 'actual'
-                    ? 'border-[#fa3636] bg-[#edece8]'
+                    ? 'border-[#fa3636] bg-[#f6f6f4]'
                     : 'border-[#222a36] bg-[#9cc4ff]/20'
                 }`}
               >

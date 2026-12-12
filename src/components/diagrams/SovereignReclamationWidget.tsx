@@ -76,7 +76,7 @@ export const SovereignReclamationWidget: React.FC<{ embedded?: boolean }> = ({ e
           <span>FIG 08.1 · SOVEREIGN RECLAMATION &amp; Z-AXIS VOLUME SIMULATOR</span>
           <span>CHAPTER VIII · COUNTER-ARCHITECTURE &amp; GROUND 0</span>
         </div>
-        <h3 className="font-display text-[24px] sm:text-[30px] leading-[1.14] font-normal tracking-[-0.015em] text-[#222a36] mb-2">
+        <h3 className="font-display text-[26px] sm:text-[32px] leading-[1.12] font-normal tracking-[-0.015em] text-[#222a36] mb-2">
           Compute-Volume Equation (V<sub>case</sub> = W × D × Z) &amp; Parallel Review
         </h3>
         <p className="text-sm text-[#222a36]/75 max-w-3xl leading-relaxed">
@@ -87,7 +87,7 @@ export const SovereignReclamationWidget: React.FC<{ embedded?: boolean }> = ({ e
       {/* Upper Split: V_case Isometric Simulator + Parallel Review Switch */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mb-5">
         {/* Left: Z-Axis Isometric Simulator */}
-        <div className="lg:col-span-6 min-w-0 bg-[#edece8] border border-[#222a36] p-4 sm:p-5 space-y-4">
+        <div className="lg:col-span-6 min-w-0 bg-[#f6f6f4] border border-[#222a36] p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#222a36]/25 pb-2.5">
             <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#222a36]">
               Isometric Case-Volume Engine
@@ -98,8 +98,8 @@ export const SovereignReclamationWidget: React.FC<{ embedded?: boolean }> = ({ e
                 onClick={() => applyPreset('flat')}
                 className={`px-2.5 py-1 border font-sans text-[10px] uppercase tracking-[0.06em] cursor-pointer ${
                   isFlattened
-                    ? 'bg-[#fa3636] border-[#222a36] text-[#edece8] font-semibold'
-                    : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]'
+                    ? 'bg-[#fa3636] border-[#222a36] text-[#f6f6f4] font-semibold'
+                    : 'bg-[#f6f6f4] border-[#222a36]/25 text-[#222a36]'
                 }`}
               >
                 Flatten (Z → 0)
@@ -109,8 +109,8 @@ export const SovereignReclamationWidget: React.FC<{ embedded?: boolean }> = ({ e
                 onClick={() => applyPreset('sovereign')}
                 className={`px-2.5 py-1 border font-sans text-[10px] uppercase tracking-[0.06em] cursor-pointer ${
                   !isFlattened
-                    ? 'bg-[#222a36] border-[#222a36] text-[#edece8] font-semibold'
-                    : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]'
+                    ? 'bg-[#222a36] border-[#222a36] text-[#f6f6f4] font-semibold'
+                    : 'bg-[#f6f6f4] border-[#222a36]/25 text-[#222a36]'
                 }`}
               >
                 Re-Inflate (Z ≫ 0)
@@ -119,7 +119,7 @@ export const SovereignReclamationWidget: React.FC<{ embedded?: boolean }> = ({ e
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-            <div className="sm:col-span-6 bg-[#edece8] border border-[#222a36]/25 p-2">
+            <div className="sm:col-span-6 bg-[#f6f6f4] border border-[#222a36]/25 p-2">
               <svg viewBox="0 0 340 225" className="w-full h-auto block" role="img" aria-label="3D isometric legal case volume model">
                 {/* Back face */}
                 <polygon
@@ -153,7 +153,7 @@ export const SovereignReclamationWidget: React.FC<{ embedded?: boolean }> = ({ e
                   y={originY}
                   width={boxW}
                   height={boxH}
-                  fill="#edece8"
+                  fill="#f6f6f4"
                   fillOpacity="0.94"
                   stroke={isFlattened ? '#fa3636' : '#222a36'}
                   strokeWidth="1.8"
@@ -210,7 +210,7 @@ export const SovereignReclamationWidget: React.FC<{ embedded?: boolean }> = ({ e
                   className="w-full accent-[#fa3636] cursor-pointer"
                 />
               </div>
-              <div className="p-2.5 bg-[#edece8] border border-[#222a36]/25 flex items-center gap-2.5">
+              <div className="p-2.5 bg-[#f6f6f4] border border-[#222a36]/25 flex items-center gap-2.5">
                 <div className="w-7 h-7 shrink-0 border border-[#222a36] bg-[#9cc4ff] text-[#222a36] flex items-center justify-center font-mono text-[8.5px] font-semibold">
                   Z≫0
                 </div>
@@ -223,7 +223,7 @@ export const SovereignReclamationWidget: React.FC<{ embedded?: boolean }> = ({ e
         </div>
 
         {/* Right: Parallel Review Architecture */}
-        <div className="lg:col-span-6 min-w-0 bg-[#edece8] border border-[#222a36] p-4 sm:p-5 space-y-4">
+        <div className="lg:col-span-6 min-w-0 bg-[#f6f6f4] border border-[#222a36] p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#222a36]/25 pb-2.5">
             <span className="font-sans text-[10.5px] uppercase tracking-[0.1em] font-semibold text-[#222a36]">
               Parallel Review Governance Model
@@ -235,7 +235,7 @@ export const SovereignReclamationWidget: React.FC<{ embedded?: boolean }> = ({ e
                 className={`px-2.5 py-1 border font-sans text-[10px] uppercase tracking-[0.06em] cursor-pointer ${
                   trackMode === 'decoupled'
                     ? 'bg-[#9cc4ff] border-[#222a36] text-[#222a36] font-semibold'
-                    : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]'
+                    : 'bg-[#f6f6f4] border-[#222a36]/25 text-[#222a36]'
                 }`}
               >
                 Decoupled Dual-Track
@@ -245,8 +245,8 @@ export const SovereignReclamationWidget: React.FC<{ embedded?: boolean }> = ({ e
                 onClick={() => setTrackMode('collapsed')}
                 className={`px-2.5 py-1 border font-sans text-[10px] uppercase tracking-[0.06em] cursor-pointer ${
                   trackMode === 'collapsed'
-                    ? 'bg-[#fa3636] border-[#222a36] text-[#edece8] font-semibold'
-                    : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]'
+                    ? 'bg-[#fa3636] border-[#222a36] text-[#f6f6f4] font-semibold'
+                    : 'bg-[#f6f6f4] border-[#222a36]/25 text-[#222a36]'
                 }`}
               >
                 Conflated Status Quo
@@ -255,7 +255,7 @@ export const SovereignReclamationWidget: React.FC<{ embedded?: boolean }> = ({ e
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="p-3.5 border border-[#222a36] border-t-2 border-t-[#9cc4ff] bg-[#edece8]">
+            <div className="p-3.5 border border-[#222a36] border-t-2 border-t-[#9cc4ff] bg-[#f6f6f4]">
               <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#222a36] font-semibold block mb-1">
                 Track A · Clinical Triage
               </span>
@@ -266,7 +266,7 @@ export const SovereignReclamationWidget: React.FC<{ embedded?: boolean }> = ({ e
               </p>
             </div>
 
-            <div className="p-3.5 border border-[#222a36] border-t-2 border-t-[#fa3636] bg-[#edece8]">
+            <div className="p-3.5 border border-[#222a36] border-t-2 border-t-[#fa3636] bg-[#f6f6f4]">
               <span className="font-sans text-[10px] uppercase tracking-[0.08em] text-[#fa3636] font-semibold block mb-1">
                 Track B · Evidentiary Audit
               </span>
@@ -291,15 +291,15 @@ export const SovereignReclamationWidget: React.FC<{ embedded?: boolean }> = ({ e
                   onClick={() => setActiveStageIdx(idx)}
                   className={`py-1.5 px-1 border font-mono text-[10px] text-center cursor-pointer transition-colors ${
                     activeStageIdx === idx
-                      ? 'bg-[#222a36] border-[#222a36] text-[#edece8] font-semibold'
-                      : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]/70 hover:border-[#222a36]'
+                      ? 'bg-[#222a36] border-[#222a36] text-[#f6f6f4] font-semibold'
+                      : 'bg-[#f6f6f4] border-[#222a36]/25 text-[#222a36]/70 hover:border-[#222a36]'
                   }`}
                 >
                   {st.step}
                 </button>
               ))}
             </div>
-            <div className="p-3 bg-[#edece8] border border-[#222a36]/25 text-xs">
+            <div className="p-3 bg-[#f6f6f4] border border-[#222a36]/25 text-xs">
               <strong className="font-mono text-[#fa3636] uppercase mr-2">
                 {RECLAMATION_STAGES[activeStageIdx].step} · {RECLAMATION_STAGES[activeStageIdx].name}:
               </strong>

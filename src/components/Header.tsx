@@ -26,10 +26,10 @@ export const Header: React.FC<HeaderProps> = ({
     NAV_ITEMS.find((n) => n.id === currentTab)?.folio || 'p. 1 — Front page';
 
   return (
-    <header className="no-print sticky top-0 z-40 bg-[#edece8] transition-colors text-[#222a36]">
+    <header className="no-print sticky top-0 z-40 bg-[#f6f6f4] transition-colors text-[#222a36]">
       {/* Main Header Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
-        {/* Left: Twin-stroke brand mark + Hedvig Letters Serif wordmark + Red edition numeral */}
+        {/* Left: Twin-stroke brand mark + EB Garamond wordmark + Red edition numeral */}
         <button
           type="button"
           onClick={() => onSelectTab('frontispiece')}
@@ -43,8 +43,8 @@ export const Header: React.FC<HeaderProps> = ({
           </span>
 
           <span className="flex items-start gap-1">
-            <span className="font-display font-normal text-[21px] sm:text-[24px] tracking-[-0.015em] text-[#222a36] leading-none">
-              Demo<em className="italic">pocrisy</em>
+            <span className="font-display font-medium text-[24px] sm:text-[27px] tracking-[-0.015em] text-[#222a36] leading-none">
+              Demo<em className="italic font-normal">pocrisy</em>
             </span>
             <span className="font-sans text-[9.5px] font-semibold tracking-[0.08em] uppercase text-[#fa3636] leading-none mt-0.5">
               I
@@ -87,13 +87,13 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenSearch}
-            className="flex items-center gap-2 px-3 sm:px-4 h-9 text-[12px] sm:text-[12.5px] font-sans font-medium text-[#edece8] bg-[#222a36] hover:bg-[#fa3636] border border-[#222a36] hover:border-[#fa3636] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="flex items-center gap-2 px-3 sm:px-4 h-9 text-[12px] sm:text-[12.5px] font-sans font-medium text-[#f6f6f4] bg-[#222a36] hover:bg-[#fa3636] border border-[#222a36] hover:border-[#fa3636] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             aria-label="Open Scholarly Concordance Search"
           >
             <Search className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline">Search archive</span>
             <span className="sm:hidden">Search</span>
-            <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-[#edece8]/15 text-[#edece8] border border-[#edece8]/30 leading-none">
+            <kbd className="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-[#f6f6f4]/15 text-[#f6f6f4] border border-[#f6f6f4]/30 leading-none">
               ⌘K
             </kbd>
           </button>

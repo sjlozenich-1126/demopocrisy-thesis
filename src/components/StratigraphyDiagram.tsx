@@ -49,7 +49,7 @@ export const StratigraphyDiagram: React.FC = () => {
         <p className="text-[11px] font-sans uppercase tracking-[0.12em] text-[#fa3636] font-semibold mb-2">
           Interactive Analytical Atlas · Eight Empirical Plates (2020–2026)
         </p>
-        <h1 className="text-[28px] sm:text-[36px] lg:text-[42px] font-display text-[#222a36] font-normal tracking-[-0.015em] leading-[1.12] mb-3">
+        <h1 className="text-[30px] sm:text-[38px] lg:text-[46px] font-display text-[#222a36] font-normal tracking-[-0.015em] leading-[1.08] mb-3">
           Stratigraphy, Competency Bypass, Jurisprudence, Lab Audit &amp; Telemetry
         </h1>
         <p className="text-sm sm:text-base italic text-[#222a36]/70 max-w-3xl leading-relaxed">
@@ -66,8 +66,8 @@ export const StratigraphyDiagram: React.FC = () => {
             onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-3 sm:px-3.5 py-2 border font-sans text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer ${
               activeTab === tab.id
-                ? 'bg-[#222a36] border-[#222a36] text-[#edece8] font-medium'
-                : 'bg-[#edece8] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
+                ? 'bg-[#222a36] border-[#222a36] text-[#f6f6f4] font-medium'
+                : 'bg-[#f6f6f4] border-[#222a36]/25 text-[#222a36]/75 hover:text-[#222a36] hover:border-[#222a36]'
             }`}
           >
             {tab.icon}
@@ -77,7 +77,7 @@ export const StratigraphyDiagram: React.FC = () => {
       </div>
 
       {/* Active Plate Content */}
-      <div className="bg-[#edece8] border border-[#222a36]/30 border-t-[2px] border-t-[#222a36] p-4 sm:p-7">
+      <div className="bg-[#f6f6f4] border border-[#222a36]/30 border-t-[2px] border-t-[#222a36] p-4 sm:p-7">
         {activeTab === 'motifs' && <FailureMotifsWidget embedded />}
         {activeTab === 'bypass' && <CompetencyBypassWidget embedded />}
         {activeTab === 'stratigraphy' && <StratigraphicExcavationWidget embedded />}
