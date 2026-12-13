@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Bookmark, Printer } from 'lucide-react';
+import { ArrowRight, Bookmark, ChevronRight, Printer } from 'lucide-react';
 import { RESEARCH_METADATA } from '../data/thesisContent';
 
 interface EditorialTitlePageProps {
@@ -391,10 +391,20 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
           </button>
         </div>
 
-        {/* Colophon */}
-        <div className="mt-10 pt-6 border-t border-[#222a36] flex flex-wrap items-center justify-between gap-2 font-sans text-[10.5px] uppercase tracking-[0.12em] text-[#222a36]/70">
-          <span>London · The Hogarth Press &amp; The Institute of Psycho-Analysis</span>
-          <span>Seattle-Bremerton Archive · 2021–2026</span>
+        {/* Bottom Monograph Description & Chapter I Action */}
+        <div className="mt-10 pt-6 border-t border-[#222a36] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="font-sans text-[10.5px] sm:text-[11px] uppercase tracking-[0.1em] text-[#222a36]/75 leading-relaxed">
+            A Forensic Systems Monograph on Due Process Displacement in King County Judicial Proceedings (2021–2026)
+          </p>
+
+          <button
+            type="button"
+            onClick={onStartReading}
+            className="no-print self-end sm:self-auto flex items-center gap-1.5 text-[11px] font-sans uppercase tracking-[0.07em] px-3 sm:px-4 py-2 border border-[#222a36] text-[#222a36] bg-[#f6f6f4] hover:bg-[#9cc4ff]/35 transition-colors cursor-pointer font-medium shrink-0 whitespace-nowrap"
+          >
+            <span>Chapter I</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
         </div>
       </section>
     </div>

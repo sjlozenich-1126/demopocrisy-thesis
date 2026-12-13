@@ -16,7 +16,7 @@ import { PolicyOfTruthModal } from './components/PolicyOfTruthModal';
 import { AnnotationModal } from './components/AnnotationModal';
 import { PrintExportModal } from './components/PrintExportModal';
 import { ReadingSettingsBar } from './components/ReadingSettingsBar';
-import { CHAPTERS, Annotation, RESEARCH_METADATA } from './data/thesisContent';
+import { CHAPTERS, Annotation } from './data/thesisContent';
 import { CASE_ANALYSES } from './data/caseAnalyses';
 
 export default function App() {
@@ -166,63 +166,132 @@ export default function App() {
       </main>
 
       {/* Archival Broadsheet Footer */}
-      <footer className="no-print border-t-[2px] border-[#222a36] bg-[#f6f6f4] py-8 sm:py-10 px-4 sm:px-8 text-xs font-serif text-[#222a36]/75">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-1.5 text-left w-full md:w-auto">
-            <p className="font-sans font-semibold text-[9.5px] sm:text-[10px] tracking-[0.06em] uppercase text-[#222a36] leading-snug">
-              {RESEARCH_METADATA.editionTitle} Volume I
+      <footer className="no-print border-t-[2px] border-[#222a36] bg-[#f6f6f4] py-9 sm:py-11 px-4 sm:px-8 text-[#222a36]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 items-start">
+          {/* Column 1: Edition */}
+          <div className="text-left space-y-2 min-w-0">
+            <p className="font-sans text-[10px] font-medium uppercase tracking-[0.12em] text-[#222a36]/60">
+              Edition
             </p>
-            <p className="text-[12px] italic text-[#222a36]/70">
+            <div className="font-sans font-semibold text-[10.5px] sm:text-[11px] tracking-[0.04em] uppercase text-[#222a36] leading-[1.45] max-w-sm">
+              <p>
+                THE COMPREHENSIVE AND COHERENT EDITION OF THE FORENSIC, SYSTEMIC, AND PSYCHOANALYTIC WORKS
+              </p>
+              <p className="mt-0.5">VOLUME I</p>
+            </div>
+            <p className="font-serif italic text-[12.5px] text-[#222a36]/75 pt-0.5">
               Published in the format of the Hogarth Press / James Strachey Critical Apparatus
-            </p>
-            <p className="text-[11px] font-mono text-[#222a36]/75 tabular-nums">
-              Dataset Mean Discrepancy Score: <span className="text-[#fa3636] font-semibold">D̄ = {RESEARCH_METADATA.meanDiscrepancy}</span>/100 · 9 Case Analyses · 150 Court Filings (2021–2026)
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-start md:justify-end gap-x-4 gap-y-2.5 font-sans text-[12px] font-medium text-[#222a36]/75 w-full md:w-auto">
-            <button
-              onClick={() => setCurrentTab('frontispiece')}
-              className="hover:text-[#fa3636] border-b border-transparent hover:border-[#fa3636] transition-colors cursor-pointer"
-            >
-              Frontispiece
-            </button>
-            <button
-              onClick={() => setCurrentTab('chapters')}
-              className="hover:text-[#fa3636] border-b border-transparent hover:border-[#fa3636] transition-colors cursor-pointer"
-            >
-              The Monograph
-            </button>
-            <button
-              onClick={() => setCurrentTab('analysis')}
-              className="hover:text-[#fa3636] border-b border-transparent hover:border-[#fa3636] transition-colors cursor-pointer"
-            >
-              Case Analysis
-            </button>
-            <button
-              onClick={() => setCurrentTab('filings')}
-              className="hover:text-[#fa3636] border-b border-transparent hover:border-[#fa3636] transition-colors cursor-pointer"
-            >
-              Court Filings
-            </button>
-            <button
-              onClick={() => setCurrentTab('stratigraphy')}
-              className="hover:text-[#fa3636] border-b border-transparent hover:border-[#fa3636] transition-colors cursor-pointer"
-            >
-              Atlas
-            </button>
-            <button
-              onClick={() => setIsPolicyOfTruthOpen(true)}
-              className="hover:text-[#fa3636] border-b border-transparent hover:border-[#fa3636] transition-colors cursor-pointer"
-            >
-              Policy of Truth (Ground 0)
-            </button>
-            <button
-              onClick={() => setIsPrintModalOpen(true)}
-              className="hover:text-[#fa3636] border-b border-transparent hover:border-[#fa3636] transition-colors cursor-pointer"
-            >
-              Print / Export
-            </button>
+          {/* Column 2: Author & Contributor */}
+          <div className="text-left space-y-2 min-w-0">
+            <p className="font-sans text-[10px] font-medium uppercase tracking-[0.12em] text-[#222a36]/60">
+              Author &amp; Contributor
+            </p>
+            <div className="font-sans text-[12.5px] text-[#222a36] leading-[1.55]">
+              <p>Shane J. Lozenich, Author &amp; Litigant</p>
+              <p>Seattle Municipal Courts &amp; King County Superior Courts</p>
+            </div>
+            <div className="pt-1">
+              <a
+                href="mailto:demopocrisyrepository@gmail.com"
+                className="inline-flex items-center gap-1.5 font-sans text-[12.5px] font-medium text-[#222a36] hover:text-[#fa3636] transition-colors"
+              >
+                <span aria-hidden="true">→</span>
+                <span className="border-b border-[#222a36] hover:border-[#fa3636] pb-[1px]">
+                  Email Me
+                </span>
+              </a>
+            </div>
+          </div>
+
+          {/* Column 3: Navigation */}
+          <div className="text-left space-y-2 min-w-0">
+            <p className="font-sans text-[10px] font-medium uppercase tracking-[0.12em] text-[#222a36]/60">
+              Navigation
+            </p>
+            <div className="space-y-1 font-sans text-[12.5px] text-[#222a36]">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentTab('frontispiece');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="hover:text-[#fa3636] transition-colors cursor-pointer"
+                >
+                  Frontispiece
+                </button>
+                <span className="text-[#222a36]/55" aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentTab('chapters');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="hover:text-[#fa3636] transition-colors cursor-pointer"
+                >
+                  The Monograph
+                </button>
+                <span className="text-[#222a36]/55" aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentTab('analysis');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="hover:text-[#fa3636] transition-colors cursor-pointer"
+                >
+                  Case Analysis
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentTab('filings');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="hover:text-[#fa3636] transition-colors cursor-pointer"
+                >
+                  Court Filings
+                </button>
+                <span className="text-[#222a36]/55" aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCurrentTab('stratigraphy');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="hover:text-[#fa3636] transition-colors cursor-pointer"
+                >
+                  Atlas
+                </button>
+                <span className="text-[#222a36]/55" aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  onClick={() => setIsPolicyOfTruthOpen(true)}
+                  className="hover:text-[#fa3636] transition-colors cursor-pointer"
+                >
+                  Policy of Truth (Ground 0)
+                </button>
+              </div>
+            </div>
+
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => setIsPrintModalOpen(true)}
+                className="inline-flex items-center gap-1.5 font-sans text-[12.5px] font-medium text-[#222a36] hover:text-[#fa3636] transition-colors cursor-pointer"
+              >
+                <span aria-hidden="true">→</span>
+                <span className="border-b border-[#222a36] hover:border-[#fa3636] pb-[1px]">
+                  Print / Export
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </footer>
