@@ -103,12 +103,14 @@ export default function App() {
         marginaliaCount={CHAPTERS[activeChapterIndex].marginalia.length}
       />
 
-      {/* Reading Control Ribbon (Space 1 under Header) */}
-      <ReadingSettingsBar
-        marginaliaVisible={marginaliaVisible}
-        onToggleMarginalia={() => setMarginaliaVisible(!marginaliaVisible)}
-        onPrint={() => setIsPrintModalOpen(true)}
-      />
+      {/* Reading Control Ribbon on sub-pages */}
+      {currentTab !== 'frontispiece' && (
+        <ReadingSettingsBar
+          marginaliaVisible={marginaliaVisible}
+          onToggleMarginalia={() => setMarginaliaVisible(!marginaliaVisible)}
+          onPrint={() => setIsPrintModalOpen(true)}
+        />
+      )}
 
       {/* Main View Area */}
       <main className="flex-1 pb-16 min-w-0">
@@ -121,6 +123,9 @@ export default function App() {
               setCurrentTab('filings');
             }}
             onOpenPolicyOfTruth={() => setIsPolicyOfTruthOpen(true)}
+            marginaliaVisible={marginaliaVisible}
+            onToggleMarginalia={() => setMarginaliaVisible(!marginaliaVisible)}
+            onPrint={() => setIsPrintModalOpen(true)}
           />
         )}
 

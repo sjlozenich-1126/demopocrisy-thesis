@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Bookmark, Printer } from 'lucide-react';
 import { RESEARCH_METADATA } from '../data/thesisContent';
 
 interface EditorialTitlePageProps {
@@ -7,6 +7,9 @@ interface EditorialTitlePageProps {
   onExploreAnalyses: () => void;
   onExploreFilings: () => void;
   onOpenPolicyOfTruth: () => void;
+  marginaliaVisible: boolean;
+  onToggleMarginalia: () => void;
+  onPrint: () => void;
 }
 
 export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
@@ -14,81 +17,86 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
   onExploreAnalyses,
   onExploreFilings,
   onOpenPolicyOfTruth,
+  marginaliaVisible,
+  onToggleMarginalia,
+  onPrint,
 }) => {
   return (
     <div className="bg-[#f6f6f4] text-[#222a36]">
-      {/* SPACE 2 JUST UNDER THE HEADER BAR: Balanced Broadsheet Hero (Headline Left + Docket Corpus Panel Right) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-7 sm:pt-11 pb-10 sm:pb-14 border-b border-[#222a36]">
-        {/* Hero Headline & Right Corpus Queue Split (mirrors reference layout) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-6 sm:pb-8">
-          <div className="lg:col-span-8 min-w-0">
-            <h1 className="font-display font-normal text-[42px] sm:text-[58px] md:text-[66px] lg:text-[74px] leading-[1.03] tracking-[-0.02em] text-[#222a36]">
-              Mapping{' '}
-              <em className="italic font-normal text-[#fa3636]">administrative</em>
-              <br className="hidden sm:inline" />{' '}
-              substitution.
-            </h1>
+      {/* FRONTISPIECE HERO: Centered Monograph Title Plate + Utility Rule + Two-Column Broadsheet */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-10 sm:pb-14 border-b border-[#222a36]">
+        {/* Centered Title Block (matches attached layout in current #f6f6f4 / #222a36 / #fa3636 palette) */}
+        <div className="text-center pb-8 sm:pb-10">
+          <p className="font-sans text-[11.5px] sm:text-[13px] md:text-[14px] font-semibold uppercase tracking-[0.22em] text-[#222a36] mb-4 sm:mb-5">
+            The Comprehensive &amp; Coherent Edition
+          </p>
 
-            <p className="mt-4 font-serif italic text-[15.5px] sm:text-[18.5px] text-[#222a36]/75 max-w-2xl leading-relaxed">
-              Systemic Mapping and Procedural Analysis of Due Process Failures in King County Judicial Proceedings (2021–2026)
-            </p>
-          </div>
+          <h1 className="font-display font-normal text-[28px] sm:text-[32px] md:text-[34px] lg:text-[46px] xl:text-[52px] leading-[1.12] tracking-[-0.015em] text-[#222a36] w-full mx-auto">
+            Systemic Mapping and Procedural Analysis of{' '}
+            <br className="hidden md:inline" />
+            Due Process Failures in King County Judicial{' '}
+            <br className="hidden md:inline" />
+            Proceedings (2021–2026)
+          </h1>
 
-          {/* Compact Right Corpus Queue Widget (mirrors THE DECK QUEUE layout) */}
-          <div className="lg:col-span-4 min-w-0 border-t-[1.5px] border-b-[1.5px] border-[#222a36] py-3.5 space-y-3">
-            <div className="flex items-center justify-between font-sans text-[10px] font-semibold uppercase tracking-[0.11em]">
-              <span className="text-[#222a36]/75">The Docket Corpus</span>
-              <span className="inline-flex items-center gap-1.5 text-[#fa3636]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#fa3636]" aria-hidden="true" />
-                <span>2021–2026</span>
-              </span>
-            </div>
+          <div
+            className="w-56 sm:w-96 md:w-[460px] lg:w-[520px] h-[1px] bg-[#222a36]/40 mx-auto mt-5 mb-4"
+            aria-hidden="true"
+          />
 
-            <div className="flex items-start gap-3.5">
-              <span className="font-display font-normal text-[44px] leading-[0.88] text-[#222a36] tabular-nums shrink-0">
-                9
-              </span>
-              <p className="font-serif italic text-[13px] leading-snug text-[#222a36]/80">
-                proceedings audited across Municipal, Superior &amp; Federal dockets. Zero jury trials held.
-              </p>
-            </div>
-
-            {/* 9-Docket Chronological Dot Timeline */}
-            <div className="pt-1">
-              <div className="relative flex items-center justify-between py-1">
-                <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[1px] bg-[#222a36]/35" />
-                {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((dotIdx) => (
-                  <span
-                    key={dotIdx}
-                    className={`relative z-10 w-2 h-2 rounded-full border border-[#222a36] ${
-                      dotIdx >= 7 ? 'bg-[#fa3636] border-[#fa3636]' : 'bg-[#222a36]'
-                    }`}
-                  />
-                ))}
-              </div>
-              <div className="flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.06em] text-[#222a36]/65 mt-0.5">
-                <span>Mar 2021</span>
-                <span>Feb 2026</span>
-              </div>
-            </div>
-
-            <p className="font-serif text-[12px] text-[#222a36]/75">
-              Mean discrepancy: <em className="italic">D̄ = 89.75 / 100</em> · 150 filings
-            </p>
-          </div>
+          <p className="font-sans text-[11.5px] sm:text-[13px] md:text-[14px] font-semibold uppercase tracking-[0.24em] text-[#222a36]">
+            Volume I
+          </p>
         </div>
 
-        {/* Attribution & Figure Caption Bar (bottom edge of Space 2 hero) */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-6 border-b border-[#222a36] font-sans text-[10.5px] uppercase tracking-[0.09em] text-[#222a36]/75">
-          <span>
+        {/* Double Hairline Broadsheet Rule */}
+        <div className="w-full pointer-events-none" aria-hidden="true">
+          <div className="border-t-[1.5px] border-[#222a36]" />
+          <div className="h-[2px] bg-transparent" />
+          <div className="border-b border-[#222a36]" />
+        </div>
+
+        {/* Attribution & Reading Controls Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2.5 border-b border-[#222a36]">
+          <span className="font-sans text-[10px] sm:text-[10.5px] uppercase tracking-[0.09em] text-[#222a36]/75">
             <strong className="font-semibold text-[#222a36]">Shane J. Lozenich</strong>{' '}
             <em className="font-serif italic normal-case tracking-normal text-[12.5px] text-[#222a36]/70 ml-1">
               author &amp; primary litigant
             </em>
           </span>
-          <span className="font-mono text-[10px]">
-            FIG. 1 — NINE PROCEEDINGS, ZERO JURY TRIALS
-          </span>
+
+          <div className="no-print flex items-center gap-3.5 sm:gap-4 font-sans text-[11px] font-medium text-[#222a36]/80">
+            <button
+              type="button"
+              onClick={onToggleMarginalia}
+              className={`inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                marginaliaVisible
+                  ? 'text-[#222a36]'
+                  : 'text-[#222a36]/60 hover:text-[#222a36]'
+              }`}
+            >
+              <Bookmark
+                className={`w-3 h-3 shrink-0 ${
+                  marginaliaVisible ? 'text-[#fa3636]' : 'text-[#222a36]/60'
+                }`}
+              />
+              <span>
+                {marginaliaVisible ? 'Marginalia Visible' : 'Marginalia Hidden'}
+              </span>
+            </button>
+
+            <span className="text-[#222a36]/30" aria-hidden="true">·</span>
+
+            <button
+              type="button"
+              onClick={onPrint}
+              className="inline-flex items-center gap-1.5 text-[#222a36] hover:text-[#fa3636] transition-colors cursor-pointer whitespace-nowrap"
+              title="Print or export archival edition"
+            >
+              <Printer className="w-3 h-3 text-[#fa3636] shrink-0" />
+              <span>Print / Export</span>
+            </button>
+          </div>
         </div>
 
         {/* 12-Column Broadsheet Standfirst + Table of Contents Split */}
