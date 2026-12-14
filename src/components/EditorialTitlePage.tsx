@@ -162,7 +162,7 @@ export const EditorialTitlePage: React.FC<EditorialTitlePageProps> = ({
                     onClick={onStartReading}
                     className="w-full flex items-baseline gap-2 text-left hover:text-[#fa3636] transition-colors cursor-pointer min-w-0"
                   >
-                    <span className="truncate">The Monograph (Ch. I–VIII)</span>
+                    <span className="truncate">The Monograph (Ch. I–IX)</span>
                     <span className="flex-1 toc-leader h-3 min-w-[16px]" />
                     <span className="shrink-0 font-mono text-xs text-[#222a36]/75 tabular-nums">
                       01

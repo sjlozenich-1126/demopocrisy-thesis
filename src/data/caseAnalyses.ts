@@ -236,7 +236,7 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
       'Independent forensic audit of clinical overrides of biological data',
       'Enforceable informed-consent thresholds',
     ],
-    relatedChapterIndices: [0, 1, 2, 3, 5],
+    relatedChapterIndices: [0, 1, 2, 3, 6],
     executiveSummary: [
       'In March 2021, Shane Jonathan Lozenich was arrested near his former residence in Seattle for an alleged violation of a domestic-violence no-contact order and theft. The arrest was marked by the presence of an unidentified individual in full military camouflage, officers on scene who did not match those listed on the police report, and an unexplained one-hour detention in a fenced police vehicle lot before booking at King County Jail. The underlying facts, as described in the record and related accounts, involved a text message from a former roommate asking when belongings would be retrieved and a consensual $40 loan.',
       'A stand-in public defender immediately raised competency rather than investigating the status of the protective order or the consensual nature of the transaction. The case was dismissed without prejudice on March 24, 2021, while the defendant was absent, and referred for evaluation under RCW 71.05. What followed was an undocumented transfer from jail to Harborview Medical Center without a clear court order in the release papers, resulting in a 22-day involuntary psychiatric confinement that included forced medication, an unconsented chest X-ray, a lumbar puncture, and retention beyond the date on which Apple Health (Washington Medicaid) determined inpatient care was medically unnecessary. The episode marks an early and clear shift in this series of matters from ordinary criminal process into medicalized detention, in which competency framing substituted for factual investigation and bureaucratic slippage allowed involuntary treatment to proceed without documented judicial authorization or informed consent.'
@@ -382,7 +382,7 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
       'Automated cross-database purge upon dismissal',
       'Public registry of dismissed database errors',
     ],
-    relatedChapterIndices: [0, 1, 2, 3, 6],
+    relatedChapterIndices: [0, 1, 2, 3, 7],
     executiveSummary: [
       'On May 15, 2021, Shane Jonathan Lozenich was arrested in Seattle for an alleged violation of a domestic-violence no-contact order after attempting to retrieve important mail from his former residence. The encounter began with a contemporaneous text message from the homeowner—his former roommate—confirming that mail had arrived and would be left in the mailbox. Upon finding the mailbox empty, Lozenich began walking toward a bus stop. He was approached by a police vehicle; still carrying the acute trauma of two prior March 2021 arrests and a 22-day involuntary Harborview confinement, he walked away quickly and fled on foot through a hotel parking lot. Multiple police vehicles then executed a tactical containment, and he was handcuffed. He was held for two days.',
       'At a remote video arraignment on May 17, 2021, Judge Faye Chess dismissed the case without prejudice, relying on a prior redacted March 2021 competency evaluation rather than examining the exculpatory text message or verifying that the protective-order database flag was expired or misclassified. The court also issued a “Dismiss and Refer” order to Mental Health Court that was never functionally executed. What remains is an arrest record, an unexecuted diversion order, and a persistent administrative trace in state databases for a detention that produced no filed complaint and rested on a lagged system flag and an unverified 911 caller.'
@@ -509,7 +509,7 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
       'Mandatory warrants for digital device forensic extractions',
       'Public disclosure when non-uniformed agents execute arrests',
     ],
-    relatedChapterIndices: [0, 2, 3, 4, 6],
+    relatedChapterIndices: [0, 2, 3, 4, 7],
     executiveSummary: [
       'Case No. 21-1-04347-2 SEA occupies a central position in a multi-year sequence of proceedings involving Shane Jonathan Lozenich. On the evening of July 23, 2021, he was arrested near Columbia Street and 4th Avenue in downtown Seattle by personnel who arrived in unmarked vehicles, wore non-standard uniforms without visible agency insignia, and inquired about “Jonathan Nelson.” No Miranda warnings were administered. His iPhone 11 Pro was seized without a warrant. In subsequent proceedings a photocopy of an older man’s passport and Social Security card—documents the defendant maintains he never possessed—was introduced. On September 13, 2021, Judge Melinda Young signed a 45-day inpatient restoration order that referenced a competency evaluation that had not occurred, was entered without defense counsel present, and was approved “on the record” without a hearing. After a nearly two-month delay Lozenich was transferred to Western State Hospital, where he received a mandatory COVID booster and 20 mg of olanzapine justified by reference to a 2017 DSHS food-assistance visit; he was released early as restored on January 5, 2022.',
       'Despite regaining competency in mid-2022, the State did not bring the case to trial within the applicable speedy-trial window. The matter entered a multi-year competency loop marked by repeated restoration orders and DSHS bed-wait delays. In February 2026, forensic evaluator Dr. Jamie Leavey determined that competency had been restored following adherent outpatient treatment, reversing the clinical narrative that had sustained the case since 2021. The core evidence of the alleged digital threats has not been produced in authenticated form, and the proceedings have remained pending for more than four years.'
@@ -780,7 +780,7 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
       'Absolute 180-day hard cap on pretrial competency evaluations',
       'Special counsel review for prosecutions involving executive officials',
     ],
-    relatedChapterIndices: [0, 3, 4, 6],
+    relatedChapterIndices: [0, 3, 4, 7],
     executiveSummary: [
       'Case No. 22-1-04242-3 SEA is a politically sensitive felony prosecution that has remained unresolved for years without trial, conviction, or plea. On August 10, 2022, Shane Jonathan Lozenich was arrested at his SCIDpda apartment in Seattle’s Chinatown-International District. Accounts describe an individual identifying himself as a King County social worker knocking persistently at the door while men in mixed Seattle police and military-style attire concealed themselves nearby, then executed a warrantless “ambush” arrest without Miranda warnings. Lozenich was interrogated in a public hallway without counsel, transported to King County Jail, and held in pretrial detention for nearly ten months under conditions that included illness from contaminated jail water, a violent assault by a former-Marine cellmate who fractured his nose and choked him, and placement in solitary confinement without a mattress or sheets. Medical staff documented the injuries; no charges were filed against the attacker and defense counsel was not notified.',
       'The foundational evidence—an alleged threatening voicemail left on the Governor’s office line—has never been produced in discovery as a recording or verified transcription. Early clinical evaluations framed the defendant’s reports of Voice-to-Skull (V2K) technological harassment and concerns about missing family members and neighbors as “delusional themes.” A 45-day restoration order was reportedly signed one day before the scheduled hearing. On May 5, 2023, Lozenich was released with credit for time served, without dismissal, conviction, or plea, and placed into an outpatient competency restoration pathway. In February 2026, Dr. Jamie Leavey concluded that competency had been restored, that the defendant was highly engaged, and that he possessed the capacity to understand the proceedings and assist in his defense. The case remains pending.'
@@ -904,7 +904,7 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
       'Mandatory acceptance of certified third-party emergency rental relief',
       'Cross-linking civil housing and criminal proceedings for unified defense',
     ],
-    relatedChapterIndices: [0, 3, 6, 7],
+    relatedChapterIndices: [0, 3, 7, 8],
     executiveSummary: [
       'Case No. 25-2-17456-5 SEA is the civil counterpart to the preceding criminal sequence and the mechanism that ended Lozenich’s tenancy in a SCIDpda-managed mixed-income building in Seattle’s Chinatown-International District. After signing a lease in 2022 while employed at a nearby art studio and paying rent on time, Lozenich was subjected to a warrantless arrest inside the secure building in August 2022 and detained for ten months. The resulting loss of employment produced rent arrears. While he remained incarcerated, Telecare Corp. offered to pay the back rent in full and assigned a case manager; SCIDpda management refused to issue an invoice or accept the third-party funds, forcing Telecare to close its assistance file and converting a curable default into an apparently uncurable one.',
       'After release in May 2023, Lozenich resumed monthly rent payments from gig work and added $250 per month under a structured repayment plan, retaining money-order receipts. When management later claimed months remained unpaid, he submitted matching receipts and received no substantive response. A rent-increase letter (the standard form used for lease renewals) was slipped under his door; he treated it as a renewal, and management continued accepting post-breach payments while returning a validated money order tendered to satisfy the remaining balance.',
@@ -1040,7 +1040,7 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
       'Prohibition of immunity shields in special-purpose public corporations',
       'Strict adherence to the Policy of Truth sovereign counter-architecture',
     ],
-    relatedChapterIndices: [6, 7],
+    relatedChapterIndices: [7, 8],
     executiveSummary: [
       'The legal matter of Shane Lozenich vs. The City of Seattle (Case No. 26-2-01443-4 SEA) is a Quiet Title action filed on January 8, 2026, and serves as a primary petition for the recognition of the Seattle-Bremerton Majorat, a hereditary estate and sovereign security corridor. Presided over in King County Superior Court, the case originated from a Petition for Declaratory Judgment and to Quiet Title filed on January 8, 2026. The petitioner seeks a judicial determination of his rights as legal heir to the Majorat and the enforcement of restrictive covenants that purportedly limit external governmental jurisdiction within the designated area. The petition positions this legal action as a “corrective instrument” intended to resolve systemic failures, including due process breakdowns and the inability of domestic institutions to address technologically facilitated harm. Ultimately, the action serves as a challenge to the legitimacy of the judicial system, requiring the court to establish its lawful foundation regarding the administration of the designated territory.'
     ],
@@ -1077,7 +1077,7 @@ export const CASE_ANALYSES: CaseAnalysisDossier[] = [
       'Evidentiary hearing safeguards prior to with-prejudice dismissal of hereditary estate claims',
       'Cross-jurisdictional coordination between state quiet-title records and federal contract jurisdiction',
     ],
-    relatedChapterIndices: [6, 7],
+    relatedChapterIndices: [7, 8],
     executiveSummary: [
       'The legal matter of Shane Jonathan Lozenich v. The United States of America et al (Case No. 2:26-cv-00261-TL) involves a civil action filed in the United States District Court for the Western District of Washington. The case, initiated on January 14, 2026, sought to enforce a high-value settlement agreement and protect hereditary land rights. However, the court ultimately dismissed the action on February 9, 2026, without leave to refile, determining that the plaintiff failed to state a claim upon which relief could be granted. Specifically, the presiding judge, Hon. Tana Lin, ruled that the documents presented did not constitute a valid, binding contract with the United States.'
     ],

@@ -607,6 +607,99 @@ export const CHAPTERS: Chapter[] = [
     id: "chapter-6",
     number: "6",
     romanNumeral: "VI",
+    title: "The 7-Step Cycle of Dissonance: Operational Sequence of Due-Process Displacement",
+    germanSubtitle: "Der 7-Schritte-Zyklus der Dissonanz: Operative Sequenz der Verdrängung des rechtsstaatlichen Verfahrens",
+    epistemicLayer: "Epistemic/Cognitive",
+    summaryDeck: "A behavioral sequence derived from the 19 structural failure modes identified across the Lozenich case network—modeling how the justice system processes friction, neutralizes constitutional safeguards, and preserves institutional authority from initial contact to procedural termination.",
+    sections: [
+      {
+        title: "Operational Sequence: Reverse-Engineering the 19 Failure Modes",
+        paragraphs: [
+          "The preceding chapters established the four explanatory layers through which due-process displacement can be read: institutional incentive, epistemic inversion, the bureaucratic unconscious, and the trajectory of reclamation. What remains is the operational sequence itself—the repeatable behavioral pattern by which the system converts constitutional friction into administrative continuity. That sequence is the 7-Step Cycle of Dissonance.",
+          "The cycle was not imposed a priori. It was reverse-engineered from the 19 structural failure modes documented in the Network Analysis Report and then tested against the seven primary dockets that form the empirical core of this thesis. Each step names a discrete defensive maneuver. Together they describe a closed loop that begins with the introduction of dissonant material (evidence, testimony, or constitutional claim) and ends, when successful, with the reclamation of institutional narrative authority and the burial of the original claim beneath precedent and process."
+        ],
+        callout: {
+          title: "Key Metrics · Systemic Architecture",
+          text: "7 Cycle Phases · 19 Failure Modes · 7 Mapped Cases · Sole Bridge (SPD) 0.0040 · Root Cause / Reform 1 / 0",
+          citation: "Network Analysis Report · Oct 2026"
+        }
+      },
+      {
+        title: "I. From Friction to Sequence",
+        paragraphs: [
+          "Every constitutional claim that enters the King County judicial-medical apparatus arrives as dissonance. The apparatus does not treat dissonance as a prompt for adjudication; it treats it as a threat to continuity. The 7-Step Cycle is the set of maneuvers by which continuity is preserved.",
+          "The cycle is not conspiratorial. It is emergent. Each step is locally rational for the actors who execute it—prosecutors managing dockets, evaluators managing liability, clerks managing databases, judges managing calendars. The cumulative effect, however, is the systematic displacement of the adversarial trial and the conversion of liberty into process. This is the phenomenon we have termed as due-process displacement."
+        ],
+        callout: {
+          title: "The Continuity Axiom",
+          text: "The system does not fail when it loops. It succeeds at remaining the system.",
+          citation: "Operational Model §1"
+        }
+      },
+      {
+        title: "II. The Steps in Operational Detail",
+        paragraphs: [
+          "STEP 01 — Dissonance (Element): The cycle begins the moment material appears that cannot be smoothly absorbed. In the audited cases this material took multiple forms: physical evidence contradicting SPD CAD narratives, a defendant who insisted on trial rather than restoration, a federal filing that pierced the state procedural envelope. The system’s first registration is not 'claim to be adjudicated' but 'anomaly to be managed.'",
+          "STEP 02 — Legitimation: Within hours or days the anomaly is converted into an official object—most frequently an RCW 10.77 competency order. The order simultaneously (a) pauses the speedy-trial clock, (b) relocates the subject into a clinical rather than adversarial frame, and (c) generates a paper trail that subsequent actors will treat as authoritative. Legitimation is the first and most decisive transfer of epistemic power from the subject to the institution.",
+          "STEP 03 — Disqualification: Once the clinical or administrative frame is in place, the subject’s capacity to generate further dissonance is actively reduced. Appearances are limited, testimony is discounted as symptomatic, and physical presence can be replaced by remote or in-absentia proceedings. The claimant is transformed from rights-bearer into management problem.",
+          "STEP 04 — Mediation (Reactive): What follows is a dense sequence of status hearings, progress reports, and stipulated continuances. These activities consume calendar time and create the optical impression of process while systematically avoiding the original claim. Mediation in this sense is not bridge-building; it is temporal absorption.",
+          "STEP 05 — Dissonance (Collapse): Under the cumulative weight of detention, clinical reframing, and procedural delay, the original claim either expires or is abandoned. The friction that entered at Step 01 has been metabolized. No trial has occurred; the system has nevertheless moved the matter to a terminal state.",
+          "STEP 06 — Precedent: The sequence is now available as institutional memory. Future cases presenting similar dissonance can be routed more efficiently through the same pathway. What began as an emergency response hardens into operational default. This is how local failure modes become systemic architecture.",
+          "STEP 07 — Reclamation: Finally the institution reclaims narrative sovereignty. The official record—database entries, evaluation reports, minute entries—stands as the authoritative account. The subject’s version is preserved, if at all, as a pathological or non-compliant counter-narrative. Coherence is restored; the loop is closed."
+        ],
+        table: {
+          caption: "Table 6.1: Structural Findings Across the 7-Step Cycle of Dissonance",
+          headers: ["Category / Subject Area", "Findings"],
+          rows: [
+            ["Nature of the Model", "The Cycle is descriptive, not moral. Each individual step is locally rational. The pathology is systemic and cumulative."],
+            ["Origin of Friction", "Step 01 (Dissonance – Element) is the only step that originates outside the institution. Everything that follows is an internal defensive response."],
+            ["Critical Power Transfer", "The most critical transfer of power occurs at Step 02 (Legitimation). Once the anomaly has been converted into an official administrative object (especially an RCW 10.77 order), epistemic authority has already shifted. Interruption is far more difficult after this point."],
+            ["Character of Precedent", "“Precedent” in Step 06 is operational precedent, not doctrinal precedent. It does not require appellate ratification; it only requires repetition until it becomes the default pathway."],
+            ["Empirical Explanation", "The Cycle explains the monograph’s core empirical findings (zero jury trials, 365+ cumulative pretrial days, high discrepancy scores, SPD as sole bridge) as the measurable outputs of a repeatable sequence rather than as isolated anomalies."],
+            ["Point of Intervention", "Parallel Review and the Ground-0 archival anchor are designed to strike the Cycle between Steps 01 and 03—before legitimation and disqualification have fully transferred the power to define what counts as real."]
+          ]
+        }
+      },
+      {
+        title: "III. Why the Cycle Matters",
+        paragraphs: [
+          "Every subsequent case analysis in this volume can be read as a traversal of the cycle. The discrepancy scores, the network betweenness of the Seattle Police Department as sole bridge, the 365+ cumulative detention days, and the zero jury trials are not isolated anomalies; they are the measurable outputs of a repeatable sequence.",
+          "The cycle also supplies the diagnostic criterion for intervention. Parallel Review, the Ground-0 archival anchor, and the re-inflation of the evidential Z-axis are designed precisely to interrupt the loop at its most vulnerable points—primarily between Steps 01–03, before legitimation and disqualification have fully transferred epistemic power.",
+          "What the 7-Step Cycle ultimately reveals is that the system under examination does not malfunction when it fails to produce trials. It functions according to a different success criterion: the preservation of institutional continuity under conditions of constitutional friction. Understanding that criterion is the necessary precondition for any coherent theory of reform or reclamation."
+        ]
+      }
+    ],
+    marginalia: [
+      {
+        id: "m-20",
+        anchorText: "due-process displacement",
+        type: "precedent",
+        note: "The systemic substitution of adversarial adjudication and evidentiary testing with administrative, clinical, and database-driven procedures. It occurs when the formal guarantees of due process (speedy trial, confrontation, jury, presentation of evidence) remain nominally intact on paper yet are functionally displaced by recursive competency loops, template orders, jurisdictional fragmentation, and the elevation of institutional records over physical evidence. The result is that liberty is converted into process while the appearance of legality is preserved.",
+        author: "Critical Apparatus",
+        pageRef: "Ch. VI · §I"
+      },
+      {
+        id: "m-21",
+        anchorText: "constitutional friction",
+        type: "forensic",
+        note: "Any material, claim, or action that cannot be smoothly absorbed by the existing administrative narrative and therefore generates resistance within the system. Typical forms include physical evidence that contradicts CAD or clinical entries, a defendant’s insistence on trial rather than restoration, a federal filing that pierces state procedural envelopes, or any assertion of rights that forces the speedy-trial clock to run. Constitutional friction is the originating stimulus of the 7-Step Cycle of Dissonance.",
+        author: "Critical Apparatus",
+        pageRef: "Ch. VI · Intro"
+      },
+      {
+        id: "m-22",
+        anchorText: "administrative continuity",
+        type: "psychoanalytic",
+        note: "The institutional priority of preserving the uninterrupted operation, internal coherence, and narrative authority of the justice-medical apparatus. Continuity is maintained by converting dissonant claims into manageable administrative objects, absorbing time through procedural activity, and ultimately reclaiming the official record. Under this criterion, the system 'succeeds' when it remains the system—even if no trial occurs and the original constitutional claim is never adjudicated.",
+        author: "Critical Apparatus",
+        pageRef: "Ch. VI · Intro"
+      }
+    ]
+  },
+  {
+    id: "chapter-7",
+    number: "7",
+    romanNumeral: "VII",
     title: "Forensic Medical Audit: Laboratory Overrides & Biological Data Discordance",
     germanSubtitle: "Forensisch-medizinische Analyse: Der Widerspruch des Labors",
     epistemicLayer: "Epistemic/Cognitive",
@@ -659,9 +752,9 @@ export const CHAPTERS: Chapter[] = [
     ]
   },
   {
-    id: "chapter-7",
-    number: "7",
-    romanNumeral: "VII",
+    id: "chapter-8",
+    number: "8",
+    romanNumeral: "VIII",
     title: "Network Topology & The 57-Node Institutional Chokepoint Analysis",
     germanSubtitle: "Die Netzwerkanalyse: Chokepoints und das Schweigen der Behörden",
     epistemicLayer: "Institutional Incentive",
@@ -716,9 +809,9 @@ export const CHAPTERS: Chapter[] = [
     ]
   },
   {
-    id: "chapter-8",
-    number: "8",
-    romanNumeral: "VIII",
+    id: "chapter-9",
+    number: "9",
+    romanNumeral: "IX",
     title: "Sovereign Counter-Architecture: The Policy of Truth & The Parallel Review Framework",
     germanSubtitle: "Die Gegenarchitektur: Das Wahrheitsgebot und die Parallele Revision",
     epistemicLayer: "Forward Trajectory",

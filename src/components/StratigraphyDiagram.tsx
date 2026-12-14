@@ -34,9 +34,9 @@ const ATLAS_TABS: { id: AtlasTab; label: string; icon: React.ReactNode }[] = [
   { id: 'stratigraphy', label: 'Plate III · Stratigraphy (Ch. III)', icon: <Layers className="w-3.5 h-3.5" /> },
   { id: 'telemetry', label: 'Plate IV · Telemetry (Ch. IV)', icon: <BarChart3 className="w-3.5 h-3.5" /> },
   { id: 'jurisprudence', label: 'Plate V · Jurisprudence (Ch. V)', icon: <Scale className="w-3.5 h-3.5" /> },
-  { id: 'labAudit', label: 'Plate VI · CSF Lab Audit (Ch. VI)', icon: <FlaskConical className="w-3.5 h-3.5" /> },
-  { id: 'network', label: 'Plate VII · 57-Node Graph (Ch. VII)', icon: <Network className="w-3.5 h-3.5" /> },
-  { id: 'reclamation', label: 'Plate VIII · Z-Axis Volume (Ch. VIII)', icon: <Compass className="w-3.5 h-3.5" /> },
+  { id: 'labAudit', label: 'Plate VI · CSF Lab Audit (Ch. VII)', icon: <FlaskConical className="w-3.5 h-3.5" /> },
+  { id: 'network', label: 'Plate VII · 57-Node Graph (Ch. VIII)', icon: <Network className="w-3.5 h-3.5" /> },
+  { id: 'reclamation', label: 'Plate VIII · Z-Axis Volume (Ch. IX)', icon: <Compass className="w-3.5 h-3.5" /> },
 ];
 
 export const StratigraphyDiagram: React.FC = () => {
@@ -53,7 +53,7 @@ export const StratigraphyDiagram: React.FC = () => {
           Stratigraphy, Competency Bypass, Jurisprudence, Lab Audit &amp; Telemetry
         </h1>
         <p className="text-sm sm:text-base italic text-[#222a36]/70 max-w-3xl leading-relaxed">
-          All eight forensic visualization instruments embedded across Chapters I–VIII of the Comprehensive and Coherent Edition Volume I—accessible together here for cross-docket inspection, topological filtering, and quantitative auditing.
+          All eight forensic visualization instruments embedded across Chapters I–IX of the Comprehensive and Coherent Edition Volume I—accessible together here for cross-docket inspection, topological filtering, and quantitative auditing.
         </p>
       </div>
 

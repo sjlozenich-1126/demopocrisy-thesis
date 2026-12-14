@@ -124,10 +124,10 @@ export const PrintExportModal: React.FC<PrintExportModalProps> = ({
               }`}
             >
               <span className="block font-semibold text-[#222a36] font-sans text-[11px] uppercase tracking-[0.06em]">
-                All Monograph Essays (Ch. I–VIII)
+                All Monograph Essays (Ch. I–IX)
               </span>
               <span className="block text-xs mt-0.5">
-                Full 8-chapter thesis &amp; marginalia notes
+                Full 9-chapter thesis &amp; marginalia notes
               </span>
             </button>
 

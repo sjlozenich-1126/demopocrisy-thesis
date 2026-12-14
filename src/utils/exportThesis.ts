@@ -166,7 +166,7 @@ export function buildHtmlDocument(scope: ExportScope, activeChapterIndex: number
     scopeTitle = `Chapter ${chap.number}: ${chap.title}`;
     bodyContent = renderChapterHtml(chap);
   } else if (scope === 'all-chapters') {
-    scopeTitle = 'Monograph Essays (Chapters I–VIII)';
+    scopeTitle = 'Monograph Essays (Chapters I–IX)';
     bodyContent = CHAPTERS.map(renderChapterHtml).join('\n');
   } else if (scope === 'dockets') {
     scopeTitle = 'Nine-Dossier Case Analyses (2021–2026)';
